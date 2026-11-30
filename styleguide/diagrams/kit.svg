@@ -17,6 +17,16 @@
     When the installed release is a minor release or more ahead, scripts/symbols.mjs lists the drawing as a warning;
     check it against that release, then raise data-checked. A drawing without one stops the script. The stamped
     file leaves the attribute out.
+    The drawing also says what it shows, and scripts/symbols.mjs checks it; any problem stops the build:
+      data-diagram="flowchart" or "layers" on the root: what kind of drawing it is.
+      <g data-node="<id>">: each part, its shapes and the text that names it (a node without text stops the script).
+        Ids in kebab-case, unique in the drawing.
+      <g data-edge="<name>" data-from="<id>" data-to="<id>" data-kind="main|secondary">: each connection, its line,
+        arrowhead and label. data-from and data-to name nodes, several with spaces where a bracket gathers them or a
+        line fans out. Every .link, .head, .link-muted and .head-muted sits in one.
+      data-kind="main" also marks a node that is the drawing's subject. The accent is allowed only inside
+        data-kind="main"; callout numbers (.on, digits only) anywhere. A main edge uses .link and .head, a secondary
+        one .link-muted and .head-muted (or .hair and .solid, for a dependency).
     Keep it small: it is there to name the drawing, not to take room from it.
     It is what the drawing keeps when it leaves the page (pd build writes each symbol as a file of its own).
     Connectors run straight wherever source and target can line up: move the parts, not the line. Only a real

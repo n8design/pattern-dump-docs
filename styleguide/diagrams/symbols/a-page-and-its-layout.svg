@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" data-checked="0.8.0" viewBox="0 0 732 452">
+<svg xmlns="http://www.w3.org/2000/svg" data-diagram="flowchart" data-checked="0.8.0" viewBox="0 0 732 452">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
@@ -30,39 +30,65 @@
     .on-solid { fill: var(--color-surface); font-family: "Archivo", system-ui, sans-serif; font-size: 16px; font-weight: 800 }
     .title { fill: var(--color-heading); font-family: "Archivo", system-ui, sans-serif; font-size: 15px; font-weight: 800 }
   </style>
-  <text class="small" x="24" y="58">site/pages/articles/hello.md</text>
-  <text class="small" x="24" y="112">frontmatter</text>
-  <text class="label" x="24" y="140">title</text>
-  <text class="label" x="24" y="164">description</text>
-  <text class="label" x="24" y="204">date</text>
-  <text class="label" x="24" y="228">tags</text>
-  <text class="label" x="24" y="252">categories</text>
-  <text class="small" x="24" y="282">markdown</text>
-  <text class="label" x="24" y="300">body</text>
-  <path class="link" d="M132 128H144V170H132"/>
-  <path class="link" d="M144 147H424"/>
-  <path class="head" d="M432 147l-10 -5v10z"/>
-  <text class="small" x="272" y="139" text-anchor="middle">declared by the layout</text>
-  <path class="link-muted" d="M132 190H144V258H132"/>
-  <path class="link-muted" d="M144 223H424"/>
-  <path class="head-muted" d="M432 223l-10 -5v10z"/>
-  <text class="small" x="272" y="215" text-anchor="middle">reserved, for Pattern Dump</text>
-  <path class="link-muted" d="M72 295H424"/>
-  <path class="head-muted" d="M432 295l-10 -5v10z"/>
-  <rect class="line" x="400.5" y="36.5" width="308" height="340"/>
-  <text class="small" x="416" y="56">pages/frame</text>
-  <text class="label" x="416" y="82">organisms/site-header</text>
-  <path class="hair" d="M400 94H709"/>
-  <rect class="line" x="416.5" y="104.5" width="276" height="212"/>
-  <text class="small" x="432" y="122">layouts/article</text>
-  <path class="hair" d="M416 132H693"/>
-  <text class="label" x="436" y="152">title, description</text>
-  <text class="label" x="436" y="228">page.date, page.tags</text>
-  <text class="label" x="436" y="264">page.related</text>
-  <text class="small" x="548" y="264">a query's result</text>
-  <text class="label" x="436" y="300">body</text>
-  <path class="hair" d="M400 330H709"/>
-  <text class="label" x="416" y="358">organisms/site-footer</text>
+  <g data-node="page">
+    <text class="small" x="24" y="58">site/pages/articles/hello.md</text>
+    <text class="small" x="24" y="112">frontmatter</text>
+    <text class="small" x="24" y="282">markdown</text>
+  </g>
+  <g data-node="declared-keys">
+    <text class="label" x="24" y="140">title</text>
+    <text class="label" x="24" y="164">description</text>
+  </g>
+  <g data-node="reserved-keys">
+    <text class="label" x="24" y="204">date</text>
+    <text class="label" x="24" y="228">tags</text>
+    <text class="label" x="24" y="252">categories</text>
+  </g>
+  <g data-node="body">
+    <text class="label" x="24" y="300">body</text>
+  </g>
+  <g data-edge="declared" data-from="declared-keys" data-to="layout-declared" data-kind="main">
+    <path class="link" d="M132 128H144V170H132"/>
+    <path class="link" d="M144 147H424"/>
+    <path class="head" d="M432 147l-10 -5v10z"/>
+    <text class="small" x="272" y="139" text-anchor="middle">declared by the layout</text>
+  </g>
+  <g data-edge="reserved" data-from="reserved-keys" data-to="layout-reserved" data-kind="secondary">
+    <path class="link-muted" d="M132 190H144V258H132"/>
+    <path class="link-muted" d="M144 223H424"/>
+    <path class="head-muted" d="M432 223l-10 -5v10z"/>
+    <text class="small" x="272" y="215" text-anchor="middle">reserved, for Pattern Dump</text>
+  </g>
+  <g data-edge="body" data-from="body" data-to="layout-body" data-kind="secondary">
+    <path class="link-muted" d="M72 295H424"/>
+    <path class="head-muted" d="M432 295l-10 -5v10z"/>
+  </g>
+  <g data-node="frame">
+    <rect class="line" x="400.5" y="36.5" width="308" height="340"/>
+    <text class="small" x="416" y="56">pages/frame</text>
+    <text class="label" x="416" y="82">organisms/site-header</text>
+    <path class="hair" d="M400 94H709"/>
+    <path class="hair" d="M400 330H709"/>
+    <text class="label" x="416" y="358">organisms/site-footer</text>
+  </g>
+  <g data-node="layout">
+    <rect class="line" x="416.5" y="104.5" width="276" height="212"/>
+    <text class="small" x="432" y="122">layouts/article</text>
+    <path class="hair" d="M416 132H693"/>
+  </g>
+  <g data-node="layout-declared">
+    <text class="label" x="436" y="152">title, description</text>
+  </g>
+  <g data-node="layout-reserved">
+    <text class="label" x="436" y="228">page.date, page.tags</text>
+  </g>
+  <g data-node="layout-related">
+    <text class="label" x="436" y="264">page.related</text>
+    <text class="small" x="548" y="264">a query's result</text>
+  </g>
+  <g data-node="layout-body">
+    <text class="label" x="436" y="300">body</text>
+  </g>
   <rect class="line" x="24.5" y="396.5" width="360" height="36"/>
   <path class="line" d="M220 396V432M284 396V432"/>
   <text class="small" x="36" y="409">Title</text>

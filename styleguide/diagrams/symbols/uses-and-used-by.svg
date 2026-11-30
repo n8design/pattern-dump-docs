@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" data-checked="0.8.0" viewBox="0 0 732 448">
+<svg xmlns="http://www.w3.org/2000/svg" data-diagram="flowchart" data-checked="0.8.0" viewBox="0 0 732 448">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
@@ -29,36 +29,60 @@
     .on-solid { fill: var(--color-surface); font-family: "Archivo", system-ui, sans-serif; font-size: 16px; font-weight: 800 }
     .title { fill: var(--color-heading); font-family: "Archivo", system-ui, sans-serif; font-size: 15px; font-weight: 800 }
   </style>
-  <text class="label" x="160" y="56" text-anchor="middle">layouts/doc</text>
-  <text class="label" x="160" y="152" text-anchor="middle">pages/frame</text>
-  <text class="label" x="160" y="248" text-anchor="middle">organisms/site-header</text>
-  <text class="label" x="160" y="344" text-anchor="middle">molecules/site-nav</text>
-  <path class="link-muted" d="M154 70V124"/>
-  <path class="head-muted" d="M154 132l-5 -10h10z"/>
-  <path class="link-muted" d="M166 132V78"/>
-  <path class="head-muted" d="M166 70l-5 10h10z"/>
-  <text class="small" x="144" y="106" text-anchor="end">uses</text>
-  <text class="small" x="176" y="106">used by</text>
-  <text class="small" x="144" y="202" text-anchor="end">uses</text>
-  <text class="small" x="176" y="202">used by</text>
-  <text class="small" x="144" y="298" text-anchor="end">uses</text>
-  <text class="small" x="176" y="298">used by</text>
-  <path class="link-muted" d="M154 166V220"/>
-  <path class="head-muted" d="M154 228l-5 -10h10z"/>
-  <path class="link" d="M166 228V174"/>
-  <path class="head" d="M166 166l-5 10h10z"/>
-  <path class="link" d="M154 262V316"/>
-  <path class="head" d="M154 324l-5 -10h10z"/>
-  <path class="link-muted" d="M166 324V270"/>
-  <path class="head-muted" d="M166 262l-5 10h10z"/>
-  <path class="hair" d="M260 244H372"/>
-  <rect class="line" x="372.5" y="196.5" width="336" height="96"/>
-  <text class="small" x="388" y="218">Relationships of organisms/site-header</text>
-  <path class="hair" d="M372 230H709"/>
-  <text class="label" x="388" y="256">Uses</text>
-  <text class="label" x="484" y="256">molecules/site-nav</text>
-  <text class="label" x="388" y="280">Used by</text>
-  <text class="label" x="484" y="280">pages/frame</text>
+  <g data-node="doc">
+    <text class="label" x="160" y="56" text-anchor="middle">layouts/doc</text>
+  </g>
+  <g data-node="frame">
+    <text class="label" x="160" y="152" text-anchor="middle">pages/frame</text>
+  </g>
+  <g data-node="site-header">
+    <text class="label" x="160" y="248" text-anchor="middle">organisms/site-header</text>
+  </g>
+  <g data-node="site-nav">
+    <text class="label" x="160" y="344" text-anchor="middle">molecules/site-nav</text>
+  </g>
+  <g data-edge="doc-uses-frame" data-from="doc" data-to="frame" data-kind="secondary">
+    <path class="link-muted" d="M154 70V124"/>
+    <path class="head-muted" d="M154 132l-5 -10h10z"/>
+    <text class="small" x="144" y="106" text-anchor="end">uses</text>
+  </g>
+  <g data-edge="frame-used-by-doc" data-from="frame" data-to="doc" data-kind="secondary">
+    <path class="link-muted" d="M166 132V78"/>
+    <path class="head-muted" d="M166 70l-5 10h10z"/>
+    <text class="small" x="176" y="106">used by</text>
+  </g>
+  <g data-edge="frame-uses-site-header" data-from="frame" data-to="site-header" data-kind="secondary">
+    <path class="link-muted" d="M154 166V220"/>
+    <path class="head-muted" d="M154 228l-5 -10h10z"/>
+    <text class="small" x="144" y="202" text-anchor="end">uses</text>
+  </g>
+  <g data-edge="site-header-used-by-frame" data-from="site-header" data-to="frame" data-kind="main">
+    <path class="link" d="M166 228V174"/>
+    <path class="head" d="M166 166l-5 10h10z"/>
+    <text class="small" x="176" y="202">used by</text>
+  </g>
+  <g data-edge="site-header-uses-site-nav" data-from="site-header" data-to="site-nav" data-kind="main">
+    <path class="link" d="M154 262V316"/>
+    <path class="head" d="M154 324l-5 -10h10z"/>
+    <text class="small" x="144" y="298" text-anchor="end">uses</text>
+  </g>
+  <g data-edge="site-nav-used-by-site-header" data-from="site-nav" data-to="site-header" data-kind="secondary">
+    <path class="link-muted" d="M166 324V270"/>
+    <path class="head-muted" d="M166 262l-5 10h10z"/>
+    <text class="small" x="176" y="298">used by</text>
+  </g>
+  <g data-edge="relationships" data-from="site-header" data-to="relationships" data-kind="secondary">
+    <path class="hair" d="M260 244H372"/>
+  </g>
+  <g data-node="relationships">
+    <rect class="line" x="372.5" y="196.5" width="336" height="96"/>
+    <text class="small" x="388" y="218">Relationships of organisms/site-header</text>
+    <path class="hair" d="M372 230H709"/>
+    <text class="label" x="388" y="256">Uses</text>
+    <text class="label" x="484" y="256">molecules/site-nav</text>
+    <text class="label" x="388" y="280">Used by</text>
+    <text class="label" x="484" y="280">pages/frame</text>
+  </g>
   <rect class="line" x="24.5" y="392.5" width="340" height="36"/>
   <path class="line" d="M200 392V428M264 392V428"/>
   <text class="small" x="36" y="405">Title</text>
