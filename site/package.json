@@ -5,9 +5,9 @@
   "description": "The website: pages only. Its look comes from the style guide package (../styleguide).",
   "type": "module",
   "scripts": {
-    "predev": "node ../scripts/releases.mjs",
+    "predev": "node ../scripts/releases.mjs && node ../scripts/symbols.mjs",
     "dev": "pd dev",
-    "prebuild": "node ../scripts/releases.mjs",
+    "prebuild": "node ../scripts/releases.mjs && node ../scripts/symbols.mjs",
     "build": "pd build"
   },
   "devDependencies": {

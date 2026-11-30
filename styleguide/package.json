@@ -33,10 +33,13 @@
   },
   "scripts": {
     "lint:css": "stylelint \"src/styles/**/*.scss\" \"themes/**/*.scss\"",
+    "predev": "node ../scripts/symbols.mjs",
     "dev": "pd dev --port 4300",
+    "preaudit": "node ../scripts/symbols.mjs",
     "audit": "pd audit",
     "typecheck": "tsc --noEmit",
     "build:scripts": "tsc",
+    "prebuild": "node ../scripts/symbols.mjs",
     "build": "pd build"
   },
   "devDependencies": {

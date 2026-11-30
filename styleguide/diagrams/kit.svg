@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
   <!--
-    The drawing kit for the site's diagrams and charts. Copy the style block into a new symbol in assets/symbols/
-    unchanged, and draw with these classes only. Pattern Dump turns each rule into attributes when it inlines the
-    symbol, so a rule here may set presentation properties only, and colours only as var(--color-*).
+    The drawing kit for the site's diagrams and charts. Copy the style block into a new drawing in
+    diagrams/symbols/ unchanged, and draw with these classes only; scripts/symbols.mjs stamps it into assets/symbols/.
+    Pattern Dump turns each rule into attributes when it inlines the symbol, so a rule here may set presentation
+    properties only, and colours only as colour tokens (the var() of a color custom property, as below).
     Every symbol is 732 wide: 684 for the drawing (the text column) and 24 on either side, which the page
     pulls back into the gutter (base/doc-image.scss). Labels set no font-weight, so the page can make them bolder.
     Fonts: labels in Atkinson Hyperlegible Mono, titles in Archivo upright, as the page's headings.
@@ -10,7 +11,12 @@
     instead, bottom left: one compact row in a .line box, names in .small above the values, left to right:
       Title    the thing drawn, a short name ("Component to site"), not a sentence: that is the caption's job
       Scale    1 : 1, since every drawing is made at the column's width
-      Version  the Pattern Dump version the drawing is true for ("PD 0.7.0"), so a release can find what to check
+      Version  "PD {{version}}", written as that: scripts/symbols.mjs puts in the installed Pattern Dump's version,
+               the one the home page names, before every pd dev and pd build. Never a number typed in
+    The drawing's root <svg> carries data-checked="x.y.z": the release a person last checked the drawing against.
+    When the installed release is a minor release or more ahead, scripts/symbols.mjs lists the drawing as a warning;
+    check it against that release, then raise data-checked. A drawing without one stops the script. The stamped
+    file leaves the attribute out.
     Keep it small: it is there to name the drawing, not to take room from it.
     It is what the drawing keeps when it leaves the page (pd build writes each symbol as a file of its own).
     Connectors run straight wherever source and target can line up: move the parts, not the line. Only a real
