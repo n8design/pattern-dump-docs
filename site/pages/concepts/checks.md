@@ -56,7 +56,7 @@ In a browser
 
 The same checks answer in four places, depending on whether a finding is about a component or a site page, and whether you are working on one thing or looking at all of them.
 
-![A grid of two rows and two columns. Rows: Components and Site pages. Columns: while you work, and over the whole project. Components while you work: the Diagnostics tab, for the component on the Stage, counted on the tab. Components over the whole project: pd audit and the Audit tab, every component and variant; an error makes pd audit exit with 1. Site pages while you work: pd dev, a page that can't be built, and warnings in the terminal. Site pages over the whole project: pd build, every page before writing; an error means nothing is written. pd build is marked in the accent colour.](#where-findings-show "Findings by subject and by moment. Only the right-hand column fails anything: pd audit for the components, pd build for the site.")
+<pd-figures-where-findings-show caption="Findings by subject and by moment. Only the right-hand column fails anything: pd audit for the components, pd build for the site." />
 
 The Diagnostics tab
 : The findings of the component on the Stage, grouped by where they come from, the worst group first. Its marker counts the errors, else the warnings. The checks that need a rendered page, such as colour contrast, run there while the tab is open.
