@@ -29,3 +29,146 @@
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
 }
+
+// Enlarge (src/scripts/figure-enlarge.ts): a drawing whose smallest text falls below 12 px at the default text size
+// gets an "Enlarge" button on a row of its own between the drawing and the caption, and opens full size in a dialog.
+//
+// The row is reserved before the script runs, so the caption doesn't move: for the kit's drawings (732 wide, 684 of it
+// the column, smallest text 12) the text is under 12 px exactly when the column is narrower than 684 / 16 rem. That is a
+// container query in rem, so it follows the reader's text size as the script does. Only with scripting, so without it
+// the figure is as Pattern Dump wrote it. The state the script computes (data-enlarge-state) wins: it knows the
+// drawings that aren't the kit's size.
+$enlarge-row: tokens.$touch-target;
+
+.doc-figure:has(> .doc-image) { container: doc-figure / inline-size; }
+
+@media (scripting: enabled) {
+  @container doc-figure (width < 42.75rem) {
+    .doc-figure:not([data-enlarge-state]) > .doc-image { margin-block-end: $enlarge-row; }
+  }
+
+  // A phone held sideways draws the drawing screen-wide (base/doc-image.scss): wide enough, no row.
+  @media (orientation: landscape) and (height < 30rem) and (width >= 45.75rem) {
+    .doc-figure:not([data-enlarge-state]) > .doc-image { margin-block-end: 0; }
+  }
+}
+
+.doc-figure[data-enlarge-state="on"] > .doc-image { cursor: zoom-in; }
+
+.doc-figure-enlarge {
+  display: flex;
+  align-items: center;
+  block-size: $enlarge-row;
+}
+
+.doc-figure[data-enlarge-state="off"] > .doc-figure-enlarge { display: none; }
+
+// Set like the footer's X-ray button: a word in the link colour, underlined on hover; the whole row's height to tap.
+.doc-figure-enlarge-button {
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.9375em;
+  cursor: pointer;
+}
+.doc-figure-enlarge-button:hover { text-decoration: underline; }
+.doc-figure-enlarge-button:focus-visible { outline: 0.125rem solid var(--color-primary); outline-offset: 0.125rem; }
+
+// The dialog: a full-screen sheet in the page's surface. A bar with the drawing's title, the hint and Close (the
+// menu's X, TASTE.md section 1), then the drawing at its natural size in an area that scrolls both ways. Pinch-zoom is
+// the browser's, untouched. Clear of the notch with the safe-area insets where the page uses them. The page behind
+// doesn't scroll: overscroll-behavior on the dialog, its backdrop and the scroll area.
+.figure-dialog:modal {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+}
+.figure-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.figure-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.figure-dialog-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title close"
+    "hint close";
+  align-items: center;
+  column-gap: tokens.$space-md;
+  padding-block: max(tokens.$space-sm, env(safe-area-inset-top)) tokens.$space-sm;
+  padding-inline: max(tokens.$space-md, env(safe-area-inset-left)) max(tokens.$space-md, env(safe-area-inset-right));
+  border-block-end: tokens.$hairline solid var(--color-hairline);
+}
+
+.figure-dialog-title {
+  grid-area: title;
+  margin: 0;
+  color: var(--color-heading);
+  font-family: tokens.$font-heading;
+  font-size: 1rem;
+  font-weight: var(--font-weight-heading);
+  line-height: 1.3;
+}
+
+.figure-dialog-hint {
+  grid-area: hint;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.figure-dialog-form { grid-area: close; }
+
+// The menu button's look (organisms/site-header): a control's edge at 3:1, no fill, a touch target's size.
+.figure-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: tokens.$touch-target;
+  block-size: tokens.$touch-target;
+  padding: 0;
+  border: tokens.$hairline solid var(--color-border);
+  background: none;
+  color: var(--color-heading);
+  cursor: pointer;
+}
+.figure-dialog-close:focus-visible { outline: 0.125rem solid var(--color-primary); outline-offset: 0.125rem; }
+.figure-dialog-close-icon { inline-size: 1.25rem; block-size: 1.25rem; }
+
+.figure-dialog-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-block-end: env(safe-area-inset-bottom);
+}
+.figure-dialog-scroll:focus-visible { outline: 0.125rem solid var(--color-primary); outline-offset: -0.125rem; }
+
+.figure-dialog-image {
+  display: block;
+  max-inline-size: none;
+  background: var(--color-surface-subtle);
+}
+
+// Sideways, the bar is one line: the hint beside the title.
+@media (orientation: landscape) and (height < 30rem) {
+  .figure-dialog-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title hint close";
+  }
+}

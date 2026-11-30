@@ -1,6 +1,6 @@
 ---
 title: Frame
-requireScript: [copy-button]
+requireScript: [copy-button, figure-enlarge]
 ---
 
 The frame every layout fills: the header (`organisms/site-header`: the name, the sections and the search), the main
@@ -21,4 +21,6 @@ The frame is at least as tall as the viewport, so a short page keeps its footer 
 `{{#> pages-frame }} … {{/pages-frame}}`.
 
 It loads `src/scripts/copy-button.ts` (`requireScript`) for every page, since any page's markdown can hold a code
-block: the script draws each code block's Copy button as an icon (`base/code-block.scss`).
+block: the script draws each code block's Copy button as an icon (`base/code-block.scss`). For the same reason it loads
+`src/scripts/figure-enlarge.ts`: any page can hold a drawing, and a drawing too small to read gets Enlarge
+(`atoms/figure`).
