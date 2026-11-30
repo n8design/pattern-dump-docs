@@ -42,7 +42,7 @@ An unquoted name counts when it starts with a letter and goes on with letters, d
 
 Each edge reads two ways. Down the graph, a component uses what it includes. Up the graph, it is used by what includes it. The Relationships tab in the workbench's Inspector shows both for the component on the Stage.
 
-![Four of this site's components in a column, each including the next: layouts/doc, pages/frame, organisms/site-header and molecules/site-nav. Between each pair, an arrow down marked uses and an arrow up marked used by. Beside organisms/site-header, its Relationships: uses molecules/site-nav, used by pages/frame.](#uses-and-used-by "Part of this site's include graph. Each include reads both ways: organisms/site-header uses the site navigation and is used by the frame, which every layout of this site includes.")
+![Four of this site's components in a column, each including the next: layouts/doc, pages/frame, organisms/site-header and molecules/site-nav. Between each pair, an arrow down marked uses and an arrow up marked used by. Beside organisms/site-header, its Relationships: uses molecules/site-nav, used by pages/frame. The main paths are the two arrows at organisms/site-header; the other arrows are secondary.](#uses-and-used-by "Part of this site's include graph. Each include reads both ways: organisms/site-header uses the site navigation and is used by the frame, which every layout of this site includes.")
 
 On this site, [`organisms/site-header`](pattern:organisms/site-header) uses [`molecules/site-nav`](pattern:molecules/site-nav) and is used by `pages/frame`. Change the navigation, and the tab of `molecules/site-nav` names the header as its user, the first step up to every layout.
 
