@@ -7,6 +7,8 @@
     .solid { fill: var(--color-text) }
     .link { fill: none; stroke: var(--color-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke }
     .head { fill: var(--color-accent) }
+    .link-muted { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+    .head-muted { fill: var(--color-text-muted) }
     .detail { fill: none; stroke: var(--color-accent); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke }
     .bar { fill: none; stroke: var(--color-text); stroke-width: 8 }
     .bar-on { fill: none; stroke: var(--color-accent); stroke-width: 8 }
@@ -31,20 +33,24 @@
   <text class="label" x="160" y="152" text-anchor="middle">pages/frame</text>
   <text class="label" x="160" y="248" text-anchor="middle">organisms/site-header</text>
   <text class="label" x="160" y="344" text-anchor="middle">molecules/site-nav</text>
-  <path class="link" d="M154 70V124"/>
-  <path class="head" d="M154 132l-5 -10h10z"/>
-  <path class="line" d="M166 132V78"/>
-  <path class="solid" d="M166 70l-5 10h10z"/>
+  <path class="link-muted" d="M154 70V124"/>
+  <path class="head-muted" d="M154 132l-5 -10h10z"/>
+  <path class="link-muted" d="M166 132V78"/>
+  <path class="head-muted" d="M166 70l-5 10h10z"/>
   <text class="small" x="144" y="106" text-anchor="end">uses</text>
   <text class="small" x="176" y="106">used by</text>
-  <path class="link" d="M154 166V220"/>
-  <path class="head" d="M154 228l-5 -10h10z"/>
-  <path class="line" d="M166 228V174"/>
-  <path class="solid" d="M166 166l-5 10h10z"/>
+  <text class="small" x="144" y="202" text-anchor="end">uses</text>
+  <text class="small" x="176" y="202">used by</text>
+  <text class="small" x="144" y="298" text-anchor="end">uses</text>
+  <text class="small" x="176" y="298">used by</text>
+  <path class="link-muted" d="M154 166V220"/>
+  <path class="head-muted" d="M154 228l-5 -10h10z"/>
+  <path class="link" d="M166 228V174"/>
+  <path class="head" d="M166 166l-5 10h10z"/>
   <path class="link" d="M154 262V316"/>
   <path class="head" d="M154 324l-5 -10h10z"/>
-  <path class="line" d="M166 324V270"/>
-  <path class="solid" d="M166 262l-5 10h10z"/>
+  <path class="link-muted" d="M166 324V270"/>
+  <path class="head-muted" d="M166 262l-5 10h10z"/>
   <path class="hair" d="M260 244H372"/>
   <rect class="line" x="372.5" y="196.5" width="336" height="96"/>
   <text class="small" x="388" y="218">Relationships of organisms/site-header</text>
