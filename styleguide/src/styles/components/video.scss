@@ -46,14 +46,4 @@
 .video-play-sticker { fill: var(--color-surface); }
 .video-play-mark { fill: currentColor; }
 
-// The accessible name of the summary: read, not shown (the play button says it).
-.video-label {
-  position: absolute;
-  inline-size: 0.0625rem;
-  block-size: 0.0625rem;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .video[open] > .video-poster { display: none; }
