@@ -5,7 +5,7 @@
 // mono, with the same rules, and the accent only where a drawing would have it.
 //
 // <figure class="doc-figure">
-//   <div class="doc-table">                one table, or two side by side
+//   <div class="doc-table">                one table, or more, one above the other
 //     <table>…</table>
 //     <pd-atoms-title-block title="…" />   the name and the version, as a drawing's title block
 //   </div>
@@ -13,7 +13,8 @@
 // </figure>
 //
 // A table that would be wider than the column wraps in place, never scrolls: long names break where the page puts a
-// <wbr>, after a / or a ~. Two tables stand side by side when both fit, and one above the other when not.
+// <wbr>, after a / or a ~. Two tables stand one above the other at every width: their rows don't correspond, so side
+// by side they would read as one table.
 
 // The plate: as far into the gutter as a drawing's margin, so the table lines up with the text (24 / 684 of the column).
 .doc-table {
@@ -25,9 +26,6 @@
   background: var(--color-surface-subtle);
 }
 .doc-table > .title-block { grid-column: 1 / -1; justify-self: start; }
-
-// Two tables: side by side when each has 18rem, else one above the other.
-.doc-table:has(> table + table) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 
 .doc-table table {
   inline-size: 100%;
