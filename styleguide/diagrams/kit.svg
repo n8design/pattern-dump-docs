@@ -21,6 +21,13 @@
     It is what the drawing keeps when it leaves the page (pd build writes each symbol as a file of its own).
     Connectors run straight wherever source and target can line up: move the parts, not the line. Only a real
     height difference gets a lean, as one long segment at 15 degrees, like the logo; never a small step.
+    The accent marks the main path, or the single thing the drawing is about, and nothing else: .link and .head for
+    that path, .on for that label. Every other connector is .link-muted with .head-muted, in the muted line colour, so
+    what isn't the point stays legible but quiet. Never tell two kinds of connector apart by colour alone: arrowheads
+    and labels say which is which. One standing exception (TASTE.md section 8): callout numbers (.on) are always in the
+    accent.
+    Which is the point follows the caption. A figure about two things keeps both in the accent: collection-and-query,
+    whose subject is the folder listed twice, so the listing and the query alike.
     Several sources into one target: a bracket across them, in .link like the arrow it starts, and the arrow
     leaves from its middle.
     A label that names a lean (the 15-degree segment) sits on it, centred, and adds .knock (class="small knock"):
@@ -38,6 +45,8 @@
     .solid { fill: var(--color-text) }
     .link { fill: none; stroke: var(--color-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke }
     .head { fill: var(--color-accent) }
+    .link-muted { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+    .head-muted { fill: var(--color-text-muted) }
     .detail { fill: none; stroke: var(--color-accent); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke }
     .bar { fill: none; stroke: var(--color-text); stroke-width: 8 }
     .bar-on { fill: none; stroke: var(--color-accent); stroke-width: 8 }
@@ -69,6 +78,8 @@
   <path class="rule" d="M24 192H200"/>
   <path class="link" d="M24 216H120L125 236H192"/>
   <path class="head" d="M200 236l-10 -5v10z"/>
+  <path class="link-muted" d="M24 252H192"/>
+  <path class="head-muted" d="M200 252l-10 -5v10z"/>
   <rect class="solid" x="260" y="140" width="120" height="40"/>
   <text class="on-solid" x="320" y="166" text-anchor="middle">solid</text>
   <circle class="detail" cx="460" cy="160" r="36"/>
