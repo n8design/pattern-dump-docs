@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" data-checked="0.8.0" viewBox="0 0 732 432">
+<svg xmlns="http://www.w3.org/2000/svg" data-diagram="flowchart" data-checked="0.8.0" viewBox="0 0 732 432">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
@@ -28,31 +28,45 @@
     .on-solid { fill: var(--color-surface); font-family: "Archivo", system-ui, sans-serif; font-size: 16px; font-weight: 800 }
     .title { fill: var(--color-heading); font-family: "Archivo", system-ui, sans-serif; font-size: 15px; font-weight: 800 }
   </style>
-  <text class="small" x="24" y="58">acme-web/</text>
-  <text class="small" x="24" y="76">package.json: workspaces</text>
-  <rect class="line" x="24.5" y="96.5" width="300" height="104"/>
-  <text class="label" x="40" y="122">site/</text>
-  <text class="small" x="40" y="146">init --site ./styleguide</text>
-  <text class="small" x="40" y="166">pages, config: packages</text>
-  <text class="small" x="40" y="186">pd build: site/</text>
-  <rect class="line" x="24.5" y="240.5" width="300" height="104"/>
-  <text class="label" x="40" y="266">styleguide/</text>
-  <text class="small" x="40" y="290">init --with-site</text>
-  <text class="small" x="40" y="310">patterns, styles, themes, skin</text>
-  <text class="small" x="40" y="330">pd build: dist/</text>
-  <path class="hair" d="M174 200V232"/>
-  <path class="solid" d="M174 240l-5 -10h10z"/>
-  <text class="small" x="184" y="224">file:../styleguide</text>
-  <path class="link" d="M324 186H560"/>
-  <path class="head" d="M568 186l-10 -5v10z"/>
-  <text class="small" x="446" y="178" text-anchor="middle">site/site</text>
-  <path class="link" d="M324 330H480L513 208H560"/>
-  <path class="head" d="M568 208l-10 -5v10z"/>
-  <text class="small" x="402" y="322" text-anchor="middle">styleguide/dist</text>
-  <rect class="line" x="568.5" y="140.5" width="140" height="84"/>
-  <text class="label" x="584" y="166">_site/</text>
-  <text class="small" x="584" y="190">/ the site</text>
-  <text class="small" x="584" y="212">/workbench/</text>
+  <g data-node="repository">
+    <text class="small" x="24" y="58">acme-web/</text>
+    <text class="small" x="24" y="76">package.json: workspaces</text>
+  </g>
+  <g data-node="site">
+    <rect class="line" x="24.5" y="96.5" width="300" height="104"/>
+    <text class="label" x="40" y="122">site/</text>
+    <text class="small" x="40" y="146">init --site ./styleguide</text>
+    <text class="small" x="40" y="166">pages, config: packages</text>
+    <text class="small" x="40" y="186">pd build: site/</text>
+  </g>
+  <g data-node="styleguide">
+    <rect class="line" x="24.5" y="240.5" width="300" height="104"/>
+    <text class="label" x="40" y="266">styleguide/</text>
+    <text class="small" x="40" y="290">init --with-site</text>
+    <text class="small" x="40" y="310">patterns, styles, themes, skin</text>
+    <text class="small" x="40" y="330">pd build: dist/</text>
+  </g>
+  <g data-edge="dependency" data-from="site" data-to="styleguide" data-kind="secondary">
+    <path class="hair" d="M174 200V232"/>
+    <path class="solid" d="M174 240l-5 -10h10z"/>
+    <text class="small" x="184" y="224">file:../styleguide</text>
+  </g>
+  <g data-edge="site-build" data-from="site" data-to="published" data-kind="main">
+    <path class="link" d="M324 186H560"/>
+    <path class="head" d="M568 186l-10 -5v10z"/>
+    <text class="small" x="446" y="178" text-anchor="middle">site/site</text>
+  </g>
+  <g data-edge="styleguide-build" data-from="styleguide" data-to="published" data-kind="main">
+    <path class="link" d="M324 330H480L513 208H560"/>
+    <path class="head" d="M568 208l-10 -5v10z"/>
+    <text class="small" x="402" y="322" text-anchor="middle">styleguide/dist</text>
+  </g>
+  <g data-node="published">
+    <rect class="line" x="568.5" y="140.5" width="140" height="84"/>
+    <text class="label" x="584" y="166">_site/</text>
+    <text class="small" x="584" y="190">/ the site</text>
+    <text class="small" x="584" y="212">/workbench/</text>
+  </g>
   <rect class="line" x="24.5" y="376.5" width="380" height="36"/>
   <path class="line" d="M240 376V412M304 376V412"/>
   <text class="small" x="36" y="389">Title</text>
