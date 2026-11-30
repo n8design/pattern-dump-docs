@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Title block",
+  "description": "A figure's name and Pattern Dump's version, as in a drawing's title block. On a page: <pd-atoms-title-block title=\"…\" />.",
+  "type": "object",
+  "required": [
+    "title"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The thing shown, a short name (\"Data cascade\"), not a sentence: that is the caption's job"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "caption": "Each row goes over the one above it, key by key. A variant keeps what it doesn't set from its base (first table), and an include's arguments go over the included component's own data (second table)."
+}

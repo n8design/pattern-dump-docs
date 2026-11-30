@@ -1,4 +1,4 @@
 <figure class="doc-figure">
-  {{pd-image image alt=alt}}
+  {{#if @partial-block}}{{> @partial-block}}{{else}}{{pd-image image alt=alt}}{{/if}}
   <figcaption>{{caption}}</figcaption>
 </figure>
