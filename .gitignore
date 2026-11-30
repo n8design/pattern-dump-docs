@@ -165,3 +165,10 @@ _site
 
 # The releases page, written from the pinned pattern-dump's CHANGELOG.md (scripts/releases.mjs, predev and prebuild)
 site/pages/reference/releases.md
+
+# The diagrams, stamped with the installed Pattern Dump's version from styleguide/diagrams/symbols/ (scripts/symbols.mjs,
+# before pd dev, pd build and pd audit). The charts are written there by scripts/chart.mjs and stay committed.
+styleguide/assets/symbols/*.svg
+!styleguide/assets/symbols/benchmark-build-memory.svg
+!styleguide/assets/symbols/benchmark-build-time.svg
+!styleguide/assets/symbols/example-page-weight.svg

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 360">
+<svg xmlns="http://www.w3.org/2000/svg" data-checked="0.8.0" viewBox="0 0 732 432">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
@@ -28,32 +28,37 @@
     .on-solid { fill: var(--color-surface); font-family: "Archivo", system-ui, sans-serif; font-size: 16px; font-weight: 800 }
     .title { fill: var(--color-heading); font-family: "Archivo", system-ui, sans-serif; font-size: 15px; font-weight: 800 }
   </style>
-  <text class="small" x="192" y="48">while you work</text>
-  <text class="small" x="456" y="48">over the whole project</text>
-  <path class="hair" d="M24 64H708"/>
-  <text class="label" x="24" y="96">Components</text>
-  <text class="label" x="192" y="96">Diagnostics tab</text>
-  <text class="small" x="192" y="120">the component on the Stage</text>
-  <text class="small" x="192" y="140">counted on the tab</text>
-  <text class="label" x="456" y="96">pd audit, Audit tab</text>
-  <text class="small" x="456" y="120">every component and variant</text>
-  <text class="small" x="456" y="140">an error: pd audit exits 1</text>
-  <path class="hair" d="M24 168H708"/>
-  <text class="label" x="24" y="200">Site pages</text>
-  <text class="label" x="192" y="200">pd dev</text>
-  <text class="small" x="192" y="224">a page that can't be built</text>
-  <text class="small" x="192" y="244">warnings in the terminal</text>
-  <text class="label" x="456" y="200"><tspan class="on">pd build</tspan></text>
-  <text class="small" x="456" y="224">every page, before writing</text>
-  <text class="small" x="456" y="244">an error: nothing is written</text>
-  <path class="hair" d="M24 272H708"/>
-  <path class="hair" d="M176 32V272M440 32V272"/>
-  <rect class="line" x="24.5" y="304.5" width="340" height="36"/>
-  <path class="line" d="M200 304V340M264 304V340"/>
-  <text class="small" x="36" y="317">Title</text>
-  <text class="title" x="36" y="334">Where findings show</text>
-  <text class="small" x="212" y="317">Scale</text>
-  <text class="label" x="212" y="334">1 : 1</text>
-  <text class="small" x="276" y="317">Version</text>
-  <text class="label" x="276" y="334">PD 0.8.0</text>
+  <text class="small" x="24" y="58">acme-web/</text>
+  <text class="small" x="24" y="76">package.json: workspaces</text>
+  <rect class="line" x="24.5" y="96.5" width="300" height="104"/>
+  <text class="label" x="40" y="122">site/</text>
+  <text class="small" x="40" y="146">init --site ./styleguide</text>
+  <text class="small" x="40" y="166">pages, config: packages</text>
+  <text class="small" x="40" y="186">pd build: site/</text>
+  <rect class="line" x="24.5" y="240.5" width="300" height="104"/>
+  <text class="label" x="40" y="266">styleguide/</text>
+  <text class="small" x="40" y="290">init --with-site</text>
+  <text class="small" x="40" y="310">patterns, styles, themes, skin</text>
+  <text class="small" x="40" y="330">pd build: dist/</text>
+  <path class="hair" d="M174 200V232"/>
+  <path class="solid" d="M174 240l-5 -10h10z"/>
+  <text class="small" x="184" y="224">file:../styleguide</text>
+  <path class="link" d="M324 186H560"/>
+  <path class="head" d="M568 186l-10 -5v10z"/>
+  <text class="small" x="446" y="178" text-anchor="middle">site/site</text>
+  <path class="link" d="M324 330H480L513 208H560"/>
+  <path class="head" d="M568 208l-10 -5v10z"/>
+  <text class="small" x="402" y="322" text-anchor="middle">styleguide/dist</text>
+  <rect class="line" x="568.5" y="140.5" width="140" height="84"/>
+  <text class="label" x="584" y="166">_site/</text>
+  <text class="small" x="584" y="190">/ the site</text>
+  <text class="small" x="584" y="212">/workbench/</text>
+  <rect class="line" x="24.5" y="376.5" width="380" height="36"/>
+  <path class="line" d="M240 376V412M304 376V412"/>
+  <text class="small" x="36" y="389">Title</text>
+  <text class="title" x="36" y="406">Two inits, one repository</text>
+  <text class="small" x="252" y="389">Scale</text>
+  <text class="label" x="252" y="406">1 : 1</text>
+  <text class="small" x="316" y="389">Version</text>
+  <text class="label" x="316" y="406">PD {{version}}</text>
 </svg>

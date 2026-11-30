@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 448">
+<svg xmlns="http://www.w3.org/2000/svg" data-checked="0.8.0" viewBox="0 0 732 412">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
@@ -28,38 +28,42 @@
     .on-solid { fill: var(--color-surface); font-family: "Archivo", system-ui, sans-serif; font-size: 16px; font-weight: 800 }
     .title { fill: var(--color-heading); font-family: "Archivo", system-ui, sans-serif; font-size: 15px; font-weight: 800 }
   </style>
-  <text class="small" x="24" y="48">File, under src/patterns/</text>
-  <text class="small" x="252" y="48">Id</text>
-  <text class="small" x="512" y="48">Handle</text>
-  <text class="small" x="252" y="64">in links and messages</text>
-  <text class="small" x="512" y="64">in includes and pd- tags</text>
-  <path class="hair" d="M24 76H708"/>
-  <text class="label" x="24" y="100">atoms/</text>
-  <text class="label" x="40" y="128">button/</text>
-  <text class="label" x="56" y="156">button.hbs</text>
-  <text class="label" x="252" y="156">atoms/button  <tspan class="on">1</tspan></text>
-  <text class="label" x="512" y="156">atoms-button</text>
-  <text class="label" x="56" y="184">button~icon.hbs</text>
-  <text class="label" x="252" y="184">atoms/button~icon</text>
-  <text class="label" x="512" y="184">atoms-button~icon</text>
-  <text class="label" x="56" y="212">button~secondary.json</text>
-  <text class="label" x="252" y="212">atoms/button~secondary  <tspan class="on">3</tspan></text>
-  <text class="label" x="512" y="212">atoms-button~secondary</text>
-  <text class="label" x="24" y="240">molecules/</text>
-  <text class="label" x="40" y="268">search-field/</text>
-  <text class="label" x="56" y="296">search-field.hbs</text>
-  <text class="label" x="252" y="296">molecules/search-field</text>
-  <text class="label" x="512" y="296">molecules-search-field</text>
-  <text class="label" x="56" y="324">input/</text>
-  <text class="label" x="72" y="352">input.hbs</text>
-  <text class="label" x="252" y="352">molecules/search-field/input</text>
-  <text class="label" x="512" y="352">molecules-input  <tspan class="on">2</tspan></text>
-  <rect class="line" x="24.5" y="392.5" width="340" height="36"/>
-  <path class="line" d="M200 392V428M264 392V428"/>
-  <text class="small" x="36" y="405">Title</text>
-  <text class="title" x="36" y="422">Ids and handles</text>
-  <text class="small" x="212" y="405">Scale</text>
-  <text class="label" x="212" y="422">1 : 1</text>
-  <text class="small" x="276" y="405">Version</text>
-  <text class="label" x="276" y="422">PD 0.8.0</text>
+  <text class="small" x="24" y="60">site/pages/articles/</text>
+  <text class="label" x="24" y="92">index.md</text>
+  <text class="small" x="136" y="92">sort: date</text>
+  <text class="label" x="24" y="124">related.md</text>
+  <text class="small" x="136" y="124">2026-11-15</text>
+  <text class="label" x="24" y="156">hello.md</text>
+  <text class="small" x="136" y="156">2026-11-14</text>
+  <path class="link" d="M232 114H244V162H232"/>
+  <path class="link" d="M244 138H392"/>
+  <path class="head" d="M400 138l-10 -5v10z"/>
+  <text class="small" x="330" y="128" text-anchor="middle">listing</text>
+  <path class="link" d="M244 138H264L298 264H392"/>
+  <path class="head" d="M400 264l-10 -5v10z"/>
+  <text class="small knock" x="281" y="205" text-anchor="middle">query</text>
+  <rect class="line" x="400.5" y="40.5" width="308" height="140"/>
+  <text class="small" x="416" y="62">articles/index.md · page.listing</text>
+  <path class="hair" d="M400 74H708"/>
+  <text class="label" x="416" y="102">Related articles</text>
+  <text class="small" x="620" y="102">2026-11-15</text>
+  <text class="label" x="416" y="128">Hello, articles</text>
+  <text class="small" x="620" y="128">2026-11-14</text>
+  <text class="small" x="416" y="156">views/list, each page checked</text>
+  <text class="small" x="416" y="172">against components/listing-card</text>
+  <rect class="line" x="400.5" y="204.5" width="308" height="124"/>
+  <text class="small" x="416" y="226">articles/hello.md · page.related</text>
+  <path class="hair" d="M400 238H708"/>
+  <text class="label" x="416" y="268">Related articles</text>
+  <text class="small" x="620" y="268">2026-11-15</text>
+  <text class="small" x="416" y="296">views/compact, collections: same</text>
+  <text class="small" x="416" y="314">hello.md itself is left out</text>
+  <rect class="line" x="24.5" y="356.5" width="360" height="36"/>
+  <path class="line" d="M220 356V392M284 356V392"/>
+  <text class="small" x="36" y="369">Title</text>
+  <text class="title" x="36" y="386">Collection and query</text>
+  <text class="small" x="232" y="369">Scale</text>
+  <text class="label" x="232" y="386">1 : 1</text>
+  <text class="small" x="296" y="369">Version</text>
+  <text class="label" x="296" y="386">PD {{version}}</text>
 </svg>
