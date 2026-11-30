@@ -120,7 +120,7 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-search]")) {
     sections = document.createElement("fieldset");
     sections.className = "search-sections";
     const legend = document.createElement("legend");
-    legend.className = "search-sections-legend";
+    legend.className = "visually-hidden";
     legend.textContent = "Section";
     const row = document.createElement("div");
     row.className = "search-sections-row";

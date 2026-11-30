@@ -80,6 +80,7 @@
   inline-size: 1rem;
   block-size: 1rem;
 }
+// Hidden here, shown in the open phone menu (below), so a rule of its own and not the base layer's .visually-hidden.
 .site-header-link-name {
   position: absolute;
   inline-size: 0.0625rem;
@@ -120,16 +121,6 @@
   min-block-size: tokens.$touch-target;
   padding-inline: 0.75rem;
   @include tokens.field-box;
-}
-
-// Named for screen readers; the field, its placeholder and the icon say what it is on screen.
-.site-search-label {
-  position: absolute;
-  inline-size: 0.0625rem;
-  block-size: 0.0625rem;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 // Phosphor's MagnifyingGlass (TASTE.md section 1), in the muted text colour.
