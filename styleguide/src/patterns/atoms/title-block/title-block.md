@@ -17,7 +17,7 @@ The title is in Archivo, as the page's headings; the version in mono.
   (`src/helpers/pattern-dump-version.js`). It reads the same `package.json` as the home page and the drawings, so the
   version is never typed in and changes with every upgrade.
 
-There is no Scale, unlike the drawings: a table has no scale.
+There is no Scale, as in the drawings.
 
 It is a `<dl>`, a name and its value per cell, without the base layer's definition-list look (no hairline, no
 indent).

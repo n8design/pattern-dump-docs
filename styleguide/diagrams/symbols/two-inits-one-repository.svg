@@ -67,12 +67,10 @@
     <text class="small" x="584" y="190">/ the site</text>
     <text class="small" x="584" y="212">/workbench/</text>
   </g>
-  <rect class="line" x="24.5" y="376.5" width="380" height="36"/>
-  <path class="line" d="M240 376V412M304 376V412"/>
+  <rect class="line" x="24.5" y="376.5" width="316" height="36"/>
+  <path class="line" d="M240 376V412"/>
   <text class="small" x="36" y="389">Title</text>
   <text class="title" x="36" y="406">Two inits, one repository</text>
-  <text class="small" x="252" y="389">Scale</text>
-  <text class="label" x="252" y="406">1 : 1</text>
-  <text class="small" x="316" y="389">Version</text>
-  <text class="label" x="316" y="406">PD {{version}}</text>
+  <text class="small" x="252" y="389">Version</text>
+  <text class="label" x="252" y="406">PD {{version}}</text>
 </svg>

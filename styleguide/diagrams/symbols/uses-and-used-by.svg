@@ -83,12 +83,10 @@
     <text class="label" x="388" y="280">Used by</text>
     <text class="label" x="484" y="280">pages/frame</text>
   </g>
-  <rect class="line" x="24.5" y="392.5" width="340" height="36"/>
-  <path class="line" d="M200 392V428M264 392V428"/>
+  <rect class="line" x="24.5" y="392.5" width="276" height="36"/>
+  <path class="line" d="M200 392V428"/>
   <text class="small" x="36" y="405">Title</text>
   <text class="title" x="36" y="422">Uses and used by</text>
-  <text class="small" x="212" y="405">Scale</text>
-  <text class="label" x="212" y="422">1 : 1</text>
-  <text class="small" x="276" y="405">Version</text>
-  <text class="label" x="276" y="422">PD {{version}}</text>
+  <text class="small" x="212" y="405">Version</text>
+  <text class="label" x="212" y="422">PD {{version}}</text>
 </svg>

@@ -63,12 +63,10 @@
     <text class="label" x="572" y="348"><tspan class="on">4</tspan>  same markup</text>
   </g>
 
-  <rect class="line" x="24.5" y="312.5" width="340" height="36"/>
-  <path class="line" d="M200 312V348M264 312V348"/>
+  <rect class="line" x="24.5" y="312.5" width="276" height="36"/>
+  <path class="line" d="M200 312V348"/>
   <text class="small" x="36" y="325">Title</text>
   <text class="title" x="36" y="342">Component to site</text>
-  <text class="small" x="212" y="325">Scale</text>
-  <text class="label" x="212" y="342">1 : 1</text>
-  <text class="small" x="276" y="325">Version</text>
-  <text class="label" x="276" y="342">PD {{version}}</text>
+  <text class="small" x="212" y="325">Version</text>
+  <text class="label" x="212" y="342">PD {{version}}</text>
 </svg>

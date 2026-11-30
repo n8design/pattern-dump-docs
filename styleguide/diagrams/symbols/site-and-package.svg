@@ -67,12 +67,10 @@
     <text class="label on" x="284" y="226">3</text>
   </g>
 
-  <rect class="line" x="24.5" y="304.5" width="340" height="36"/>
-  <path class="line" d="M200 304V340M264 304V340"/>
+  <rect class="line" x="24.5" y="304.5" width="276" height="36"/>
+  <path class="line" d="M200 304V340"/>
   <text class="small" x="36" y="317">Title</text>
   <text class="title" x="36" y="334">Site and package</text>
-  <text class="small" x="212" y="317">Scale</text>
-  <text class="label" x="212" y="334">1 : 1</text>
-  <text class="small" x="276" y="317">Version</text>
-  <text class="label" x="276" y="334">PD {{version}}</text>
+  <text class="small" x="212" y="317">Version</text>
+  <text class="label" x="212" y="334">PD {{version}}</text>
 </svg>

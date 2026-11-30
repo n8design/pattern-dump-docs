@@ -111,12 +111,10 @@
     <rect class="line" x="528.5" y="318.5" width="180" height="32"/>
     <text class="label" x="540" y="339">report</text>
   </g>
-  <rect class="line" x="24.5" y="410.5" width="372" height="36"/>
-  <path class="line" d="M232 410V446M296 410V446"/>
+  <rect class="line" x="24.5" y="410.5" width="308" height="36"/>
+  <path class="line" d="M232 410V446"/>
   <text class="small" x="36" y="423">Title</text>
   <text class="title" x="36" y="440">Pattern Dump&#8217;s parts</text>
-  <text class="small" x="244" y="423">Scale</text>
-  <text class="label" x="244" y="440">1 : 1</text>
-  <text class="small" x="308" y="423">Version</text>
-  <text class="label" x="308" y="440">PD {{version}}</text>
+  <text class="small" x="244" y="423">Version</text>
+  <text class="label" x="244" y="440">PD {{version}}</text>
 </svg>
