@@ -1,0 +1,11 @@
+// Text for assistive tech only: in the accessibility tree and read out, not drawn. For a name or label that the
+// visible design leaves out, such as the drawing's title in a figure's "Enlarge" button (atoms/figure). Here, in the
+// base layer, so every component can use the one rule instead of its own copy.
+.visually-hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

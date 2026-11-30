@@ -22,6 +22,22 @@ The styles are this entry's (`atoms/figure.scss`), so a page that has a figure l
 - **A live example** (a `pattern` fence, `figure.doc-example`) is a figure too: numbered with the images, its caption
   set the same way. Its frame and variants are in the base layer (`base/doc-example.scss`).
 
+**Enlarge, for drawings on a narrow screen** (`src/scripts/figure-enlarge.ts`, loaded on every site page by
+`pages/frame`): a symbol image is drawn at the column's width, so on a phone its text shrinks. Per figure, the script
+works out the drawing's effective text size, its smallest text times its scale (rendered width over viewBox width).
+Below 12 px, at the default text size and scaled with the reader's, the figure gets an "Enlarge" button on a row of
+its own between the drawing and the caption; at or above it, nothing changes. It checks again on every resize and
+rotation. At 1280 px the kit's drawings are at their natural width, so desktop shows no button.
+
+- The button's name is "Enlarge" and the drawing's title (the value under "Title" in its title block, or a chart's
+  title). Tapping the drawing opens it too, for a pointer only: the drawing stays an image, not a second control.
+- It opens a full-screen `<dialog>` (`showModal()`): a bar with the title, "Rotate or pinch to zoom" and Close (the
+  menu's X, 2.75rem), and the drawing at its natural size in an area that scrolls both ways. The same symbol is used
+  again with `<use>`; nothing is copied. Pinch-zoom is left to the browser. Close, Esc and the back gesture close it,
+  and the focus goes back to the button. Sideways on a phone, the bar is one line.
+- The row is reserved before the script runs (a container query in `atoms/figure.scss`, the same rule for the kit's
+  drawings), so the caption doesn't move. Without scripting there is no row and no button.
+
 The template here only shows the figure in the workbench. In x-ray, every `figure.doc-figure` on a page is labelled
 `atoms/figure`.
 
