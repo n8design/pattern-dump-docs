@@ -8,9 +8,9 @@
     pulls back into the gutter (base/doc-image.scss). Labels set no font-weight, so the page can make them bolder.
     Fonts: labels in Atkinson Hyperlegible Mono, titles in Archivo upright, as the page's headings.
     A chart opens with a header (title, then a note in .small). A drawing keeps its name in a title block
-    instead, bottom left: one compact row in a .line box, names in .small above the values, left to right:
+    instead, bottom left: one compact row in a .line box, names in .small above the values, two cells (no Scale:
+    every drawing is made at the column's width, so it would always say 1 : 1), left to right:
       Title    the thing drawn, a short name ("Component to site"), not a sentence: that is the caption's job
-      Scale    1 : 1, since every drawing is made at the column's width
       Version  "PD {{version}}", written as that: scripts/symbols.mjs puts in the installed Pattern Dump's version,
                the one the home page names, before every pd dev and pd build. Never a number typed in
     The drawing's root <svg> carries data-checked="x.y.z": the release a person last checked the drawing against.

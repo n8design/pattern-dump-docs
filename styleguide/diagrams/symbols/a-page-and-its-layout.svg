@@ -89,12 +89,10 @@
   <g data-node="layout-body">
     <text class="label" x="436" y="300">body</text>
   </g>
-  <rect class="line" x="24.5" y="396.5" width="360" height="36"/>
-  <path class="line" d="M220 396V432M284 396V432"/>
+  <rect class="line" x="24.5" y="396.5" width="296" height="36"/>
+  <path class="line" d="M220 396V432"/>
   <text class="small" x="36" y="409">Title</text>
   <text class="title" x="36" y="426">A page and its layout</text>
-  <text class="small" x="232" y="409">Scale</text>
-  <text class="label" x="232" y="426">1 : 1</text>
-  <text class="small" x="296" y="409">Version</text>
-  <text class="label" x="296" y="426">PD {{version}}</text>
+  <text class="small" x="232" y="409">Version</text>
+  <text class="label" x="232" y="426">PD {{version}}</text>
 </svg>

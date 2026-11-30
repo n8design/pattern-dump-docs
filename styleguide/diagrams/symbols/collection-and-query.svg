@@ -74,12 +74,10 @@
     <text class="small" x="416" y="296">views/compact, collections: same</text>
     <text class="small" x="416" y="314">hello.md itself is left out</text>
   </g>
-  <rect class="line" x="24.5" y="356.5" width="360" height="36"/>
-  <path class="line" d="M220 356V392M284 356V392"/>
+  <rect class="line" x="24.5" y="356.5" width="296" height="36"/>
+  <path class="line" d="M220 356V392"/>
   <text class="small" x="36" y="369">Title</text>
   <text class="title" x="36" y="386">Collection and query</text>
-  <text class="small" x="232" y="369">Scale</text>
-  <text class="label" x="232" y="386">1 : 1</text>
-  <text class="small" x="296" y="369">Version</text>
-  <text class="label" x="296" y="386">PD {{version}}</text>
+  <text class="small" x="232" y="369">Version</text>
+  <text class="label" x="232" y="386">PD {{version}}</text>
 </svg>
