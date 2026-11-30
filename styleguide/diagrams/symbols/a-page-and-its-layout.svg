@@ -7,6 +7,8 @@
     .solid { fill: var(--color-text) }
     .link { fill: none; stroke: var(--color-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke }
     .head { fill: var(--color-accent) }
+    .link-muted { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+    .head-muted { fill: var(--color-text-muted) }
     .detail { fill: none; stroke: var(--color-accent); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke }
     .bar { fill: none; stroke: var(--color-text); stroke-width: 8 }
     .bar-on { fill: none; stroke: var(--color-accent); stroke-width: 8 }
@@ -41,12 +43,12 @@
   <path class="link" d="M144 147H424"/>
   <path class="head" d="M432 147l-10 -5v10z"/>
   <text class="small" x="272" y="139" text-anchor="middle">declared by the layout</text>
-  <path class="link" d="M132 190H144V258H132"/>
-  <path class="link" d="M144 223H424"/>
-  <path class="head" d="M432 223l-10 -5v10z"/>
+  <path class="link-muted" d="M132 190H144V258H132"/>
+  <path class="link-muted" d="M144 223H424"/>
+  <path class="head-muted" d="M432 223l-10 -5v10z"/>
   <text class="small" x="272" y="215" text-anchor="middle">reserved, for Pattern Dump</text>
-  <path class="link" d="M72 295H424"/>
-  <path class="head" d="M432 295l-10 -5v10z"/>
+  <path class="link-muted" d="M72 295H424"/>
+  <path class="head-muted" d="M432 295l-10 -5v10z"/>
   <rect class="line" x="400.5" y="36.5" width="308" height="340"/>
   <text class="small" x="416" y="56">pages/frame</text>
   <text class="label" x="416" y="82">organisms/site-header</text>
