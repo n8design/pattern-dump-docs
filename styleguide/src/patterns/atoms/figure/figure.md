@@ -22,6 +22,10 @@ The styles are this entry's (`atoms/figure.scss`), so a page that has a figure l
 - **A live example** (a `pattern` fence, `figure.doc-example`) is a figure too: numbered with the images, its caption
   set the same way. Its frame and variants are in the base layer (`base/doc-example.scss`).
 
+**A table as a figure** (`figures/`): included as a block, `{{#> atoms-figure caption=caption}}…{{/atoms-figure}}`,
+the figure holds the block in place of the image, with the same caption and number. The table's look is in the base
+layer (`base/doc-table.scss`).
+
 **Enlarge, for drawings on a narrow screen** (`src/scripts/figure-enlarge.ts`, loaded on every site page by
 `pages/frame`): a symbol image is drawn at the column's width, so on a phone its text shrinks. Per figure, the script
 works out the drawing's effective text size, its smallest text times its scale (rendered width over viewBox width).

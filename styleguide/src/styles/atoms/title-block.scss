@@ -1,0 +1,41 @@
+@use "../base/tokens";
+
+// The title block (atoms/title-block): a figure's name and Pattern Dump's version, set like the title block of a
+// drawing (diagrams/kit.svg). One compact row in a box ruled in the text colour, the names in small mono above the
+// values: the title in Archivo, the version in mono. For a figure in HTML, such as a table (base/doc-table.scss).
+.title-block {
+  display: inline-flex;
+  margin: 0;
+  border: 0.0625rem solid var(--color-text);
+  line-height: 1.2;
+}
+
+.title-block-cell {
+  padding: 0.1875rem 0.75rem 0.25rem;
+}
+.title-block-cell + .title-block-cell { border-inline-start: 0.0625rem solid var(--color-text); }
+
+.title-block dt {
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-muted);
+  font-family: tokens.$font-mono;
+  font-size: 0.75rem;
+}
+
+// Not the base layer's definition list: no hairline, no indent, no space between term and value.
+.title-block dd {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: inherit;
+  color: var(--color-text);
+  font-family: tokens.$font-mono;
+  font-size: 0.875rem;
+}
+
+.title-block .title-block-title {
+  color: var(--color-heading);
+  font-family: tokens.$font-heading;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-heading);
+}

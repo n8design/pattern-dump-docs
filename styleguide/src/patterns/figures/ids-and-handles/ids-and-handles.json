@@ -1,0 +1,3 @@
+{
+  "caption": "The id follows the folders, the handle keeps the first and last segments. A file named like its folder takes the folder's id (1), the folders between are dropped from the handle (2), and a variant keeps its name in both (3)."
+}

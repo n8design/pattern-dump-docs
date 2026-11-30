@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Data cascade",
+  "description": "The data a component renders with, layer over layer, for a variant and for an include, as a table figure. On a page: <pd-figures-data-cascade caption=\"…\" />.",
+  "type": "object",
+  "required": [
+    "caption"
+  ],
+  "properties": {
+    "caption": {
+      "type": "string",
+      "description": "The figure's caption: what to take from the two tables"
+    }
+  }
+}

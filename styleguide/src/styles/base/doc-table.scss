@@ -1,0 +1,100 @@
+@use "tokens";
+
+// A table as a figure: what a drawing with only rows and columns would show, written as HTML in the page so it can be
+// read, searched and copied. Set like the drawings (diagrams/kit.svg): on the same plate (base/doc-image.scss), in
+// mono, with the same rules, and the accent only where a drawing would have it.
+//
+// <figure class="doc-figure">
+//   <div class="doc-table">                one table, or two side by side
+//     <table>…</table>
+//     <pd-atoms-title-block title="…" />   the name and the version, as a drawing's title block
+//   </div>
+//   <figcaption>…</figcaption>             numbered with the images (atoms/figure)
+// </figure>
+//
+// A table that would be wider than the column wraps in place, never scrolls: long names break where the page puts a
+// <wbr>, after a / or a ~. Two tables stand side by side when both fit, and one above the other when not.
+
+// The plate: as far into the gutter as a drawing's margin, so the table lines up with the text (24 / 684 of the column).
+.doc-table {
+  display: grid;
+  align-items: start;
+  gap: 2rem 1rem;
+  margin-inline: calc(-100% * 24 / 684);
+  padding: 1.5rem calc(100% * 24 / 684);
+  background: var(--color-surface-subtle);
+}
+.doc-table > .title-block { grid-column: 1 / -1; justify-self: start; }
+
+// Two tables: side by side when each has 18rem, else one above the other.
+.doc-table:has(> table + table) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+
+.doc-table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: tokens.$font-mono;
+  font-size: 0.875rem;
+  line-height: 1.43;
+  // The last resort, at a large text size: a name with no <wbr> left to break at breaks anywhere rather than run out
+  // of the plate. Where the table fits, nothing breaks.
+  overflow-wrap: anywhere;
+}
+
+// A caption above the table, in the label size, as a drawing's table heading; the visually hidden one names a table
+// whose figure has a single table.
+.doc-table caption {
+  padding-block-end: 0.75rem;
+  color: var(--color-text);
+  text-align: start;
+}
+
+.doc-table th,
+.doc-table td {
+  padding: 0.25rem 0.625rem 0.25rem 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-body);
+  text-align: start;
+  vertical-align: top;
+}
+.doc-table :is(th, td):last-child { padding-inline-end: 0; }
+
+// The column heads and every note: small, in the muted text colour.
+.doc-table thead th,
+.doc-table small,
+.doc-table th[scope="rowgroup"] {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+.doc-table small { display: block; }
+
+// The rules: a hairline under the heads and between groups of rows, a double rule above the result (tfoot).
+.doc-table thead { border-block-end: 0.0625rem solid var(--color-text-muted); }
+.doc-table thead th { padding-block-end: 0.5rem; }
+.doc-table tbody + tbody { border-block-start: 0.0625rem solid var(--color-text-muted); }
+.doc-table tbody:first-of-type tr:first-child > *,
+.doc-table tbody + tbody tr:first-child > *,
+.doc-table tfoot tr:first-child > * { padding-block-start: 0.75rem; }
+.doc-table tbody tr:last-child > * { padding-block-end: 0.75rem; }
+.doc-table tfoot { border-block-start: 0.1875rem double var(--color-text); }
+.doc-table tfoot td { font-size: 1rem; font-weight: var(--font-weight-semibold); }
+
+// A row header in a tree: indented by its depth, style="--depth: 2".
+.doc-table th[scope="row"] { padding-inline-start: calc(var(--depth, 0) * 1rem); }
+
+// A table with heads on both axes (.doc-table-matrix): a hairline around every row and between the columns.
+.doc-table-matrix tbody tr { border-block-end: 0.0625rem solid var(--color-text-muted); }
+.doc-table-matrix tbody > tr > * { padding-block: 1rem; }
+// Its heads are words, not names: they keep whole and set the narrowest their column gets.
+.doc-table-matrix th { overflow-wrap: normal; }
+.doc-table-matrix :is(th, td) + :is(th, td) {
+  padding-inline-start: 1rem;
+  border-inline-start: 0.0625rem solid var(--color-text-muted);
+}
+
+// The accent: the one thing the figure is about (<strong>), and a callout's number, as in the drawings.
+.doc-table strong,
+.doc-table-callout {
+  color: var(--color-accent-ink);
+  font-weight: var(--font-weight-semibold);
+}
+.doc-table-callout { margin-inline-start: 1ch; }

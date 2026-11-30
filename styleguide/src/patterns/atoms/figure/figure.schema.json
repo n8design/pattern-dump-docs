@@ -1,17 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Figure",
-  "description": "An image with a caption, as Pattern Dump writes one from markdown: figure.doc-figure.",
+  "description": "An image with a caption, as Pattern Dump writes one from markdown: figure.doc-figure. Included as a block, {{#> atoms-figure caption=\"…\"}}…{{/atoms-figure}}, it holds the block instead of the image (figures/).",
   "type": "object",
   "required": [
-    "image",
-    "alt",
     "caption"
   ],
   "properties": {
     "image": {
       "type": "string",
-      "description": "The image, a raster image in the assets",
+      "description": "The image, a raster image in the assets; left out when the figure is included as a block",
       "x-pd-image": {
         "widths": [
           480,
@@ -23,7 +21,7 @@
     },
     "alt": {
       "type": "string",
-      "description": "What the image shows"
+      "description": "What the image shows; with the image only"
     },
     "caption": {
       "type": "string",

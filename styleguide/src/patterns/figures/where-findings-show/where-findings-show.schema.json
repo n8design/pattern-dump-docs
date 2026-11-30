@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Where findings show",
+  "description": "Where Pattern Dump's findings show, by subject and by moment, as a table figure. On a page: <pd-figures-where-findings-show caption=\"…\" />.",
+  "type": "object",
+  "required": [
+    "caption"
+  ],
+  "properties": {
+    "caption": {
+      "type": "string",
+      "description": "The figure's caption: what to take from the table"
+    }
+  }
+}
