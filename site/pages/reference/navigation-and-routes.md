@@ -114,7 +114,7 @@ export default defineConfig({
 
 No other key is allowed. A layout gets each as `site.navigations.<name>`, resolved for the page: `{ label, route, current? }`, `{ label, href }` and `{ label, children, ancestor? }`. A name the skin lists and the config doesn't set is `null`.
 
-`partials/base` lists the names under `site.properties.navigations.properties`, each with a `description` or `title` at most; the shape of an entry is Pattern Dump's. A name in `required` must be set.
+`partials/document` lists the names under `site.properties.navigations.properties`, each with a `description` or `title` at most; the shape of an entry is Pattern Dump's. A name in `required` must be set.
 
 ### Problems
 
@@ -136,23 +136,23 @@ A page that doesn't exist
 : `…: "<p>" is not a page in the pages folder: did you mean "<x>"?`. A draft or scheduled page is not in the pages folder for `pd build`, so naming one fails the build.
 
 A name the skin doesn't list
-: `… <n> is not a navigation partials/base lists (it lists "a", "b"): did you mean "<x>"?`, or `… is set, but partials/base lists no navigations, so no layout can show it`.
+: `… <n> is not a navigation partials/document lists (it lists "a", "b"): did you mean "<x>"?`, or `… is set, but partials/document lists no navigations, so no layout can show it`.
 
-A shape in `partials/base`
+A shape in `partials/document`
 : `… the shape of a navigation is Pattern Dump's, so list the name only (a description at most)`.
 
 ## Site values
 
-`site.globals` is checked against `partials/base`'s schema, `properties.site`, at every depth and without conversion. A top-level key it declares and the config doesn't set is `null`.
+`site.globals` is checked against `partials/document`'s schema, `properties.site`, at every depth and without conversion. A top-level key it declares and the config doesn't set is `null`.
 
-`site.globals` without `partials/base`
-: `site.globals is set, but there is no partials/base to declare what it holds`.
+`site.globals` without `partials/document`
+: `site.globals is set, but there is no partials/document to declare what it holds`.
 
-`partials/base` without `site`
-: `… but partials/base declares no site, so no layout can use it`.
+`partials/document` without `site`
+: `… but partials/document declares no site, so no layout can use it`.
 
 `site.globals` required but not set
-: `site.globals is required by partials/base`.
+: `site.globals is required by partials/document`.
 
 These are problems of the whole site: shown on every page, marked `data-pd-site`, and listed once by `pd build`. In `pd dev`, a change to `site.globals` alone is taken live and every page reloads; any other change to the config asks for a restart, and a save that changes nothing `pd dev` reads does neither.
 
