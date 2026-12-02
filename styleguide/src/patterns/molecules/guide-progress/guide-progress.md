@@ -12,8 +12,9 @@ at `/guide/` is the current one. `layouts/doc` asks the same helper and shows it
 no, so a page has the progress or the trail, never both. The loop inside only finds the step's position and the
 section's title once the helper has said yes.
 
-**How it is built without a counting helper.** Handlebars can't add, so the number is a CSS counter: the line resets
-`guide-step` to the page's index and the number's `::before` adds one. The total is `children.length`; a segment is
+**How it is built without a counting helper.** Handlebars can't add, so the number is a CSS counter: the line sets
+`--guide-step` to the page's index, its stylesheet resets the counter `guide-step` to it, and the number's `::before`
+adds one. The total is `children.length`; a segment is
 done when its index is at most the page's (`lte`).
 
 **For screen readers** the bar is an ordered list of the section's pages, the current one marked

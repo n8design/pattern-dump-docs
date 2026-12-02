@@ -7,7 +7,9 @@
 
 .guide-progress-line { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-muted); }
 
-// n = the page's index (reset on the line) plus one.
+// n = the page's index (--guide-step, set on the line by the template) plus one.
+.guide-progress-line { counter-reset: guide-step var(--guide-step); }
+
 .guide-progress-number::before {
   counter-increment: guide-step;
   content: counter(guide-step);
