@@ -151,6 +151,8 @@ my-design-system/
 │   │   │   ├── article/
 │   │   │   ├── categories/
 │   │   │   ├── category/
+│   │   │   ├── component/
+│   │   │   ├── components/
 │   │   │   ├── doc/
 │   │   │   ├── home/
 │   │   │   ├── listing/
@@ -165,7 +167,7 @@ my-design-system/
 │   │   │   ├── index.md
 │   │   │   └── example/
 │   │   ├── partials/
-│   │   │   ├── base/
+│   │   │   ├── document/
 │   │   │   ├── head/
 │   │   │   ├── term-index/
 │   │   │   └── term-listing/
@@ -175,6 +177,7 @@ my-design-system/
 │   │       ├── grid/
 │   │       └── list/
 │   ├── scripts/
+│   │   ├── component-nav.ts
 │   │   ├── globals.d.ts
 │   │   ├── search-field.ts
 │   │   └── site-search.ts
@@ -182,8 +185,7 @@ my-design-system/
 │       ├── atoms/
 │       ├── base/
 │       │   ├── _tokens.scss
-│       │   ├── document.scss
-│       │   └── page.scss
+│       │   └── document.scss
 │       ├── components/
 │       ├── layouts/
 │       ├── molecules/
@@ -210,7 +212,7 @@ Without the starter components, `atoms/`, `molecules/` and `pages/` under `src/p
 
 ### The site
 
-`pages/` holds the site's pages, one markdown file each: a home page, an about page, a guide page, a search page, and a folder of articles. The site is built from components like the rest: `layouts/` holds the nine layouts a page can take, `partials/` the frame, the head and the two parts the tag and category layouts share (`term-index` and `term-listing`), `views/` the four ways to list a folder of pages, and `components/` what the pages and layouts place, such as cards, a note, the search and the table of contents. Together, the layouts, partials and views are the site's skin. `.github/workflows/pages.yml` publishes the site to GitHub Pages. A later step of this guide shows what a page is made of.
+`pages/` holds the site's pages, one markdown file each: a home page, an about page, a guide page, a search page, and a folder of articles. The site is built from components like the rest: `layouts/` holds the eleven layouts a page can take, two of them for component pages (`site.kiosk`, commented out in the config), `partials/` the frame, the head and the two parts the tag and category layouts share (`term-index` and `term-listing`), `views/` the four ways to list a folder of pages, and `components/` what the pages and layouts place, such as cards, a note, the search and the table of contents. Together, the layouts, partials and views are the site's skin. `.github/workflows/pages.yml` publishes the site to GitHub Pages. A later step of this guide shows what a page is made of.
 
 ### The config
 
@@ -237,6 +239,7 @@ export default defineConfig({
     pagesDir: "./pages",
     outDir: "./site",
     workbenchUrl: "/workbench/",
+    lang: "en",
     categories: {
       notes: { label: "Notes", description: "Short articles about this site" },
     },
