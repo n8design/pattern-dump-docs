@@ -64,7 +64,7 @@ A variant is a file beside the template, `<name>~<variant>`. Its name is the tex
 : Markup of its own, with its own sidecars by the same name: `button~icon.json`, `button~icon.md`, `button~icon.schema.json`.
 
 `<name>~<variant>.json`
-: A data overlay: the base template with this data over the base's. It can have its own `.md` and `.schema.json` too. It needs a `<name>.hbs` to overlay; without one, it is left out, and `pd dev` reports it: `[dev-server] <variant path>: a data variant needs <base path> to overlay, and there is none, so it is left out`, shown in the Console as a warning.
+: A data overlay: the base template with this data over the base's. It can have its own `.md` and `.schema.json` too. It needs a `<name>.hbs` to overlay; without one, it is left out, and `pd dev` reports it: `[components] <variant path>: a data variant needs <base path> to overlay, and there is none, so it is left out`, shown in the Console as a warning.
 
 A component made of variants with markup of their own alone, with no `<name>.hbs`, gets a base that renders empty, titled from `<name>.md` when there is one, with its variants listed.
 
@@ -111,7 +111,7 @@ Its metadata is read from the `---` block at its top only: a `key:` line in the 
 
 A variant with no `.md`, or an empty one, takes the base's documentation, and keeps its own title, description and status.
 
-The scripts and symbol sets of everything a component includes load with it. A script is looked up as `<scripts folder>/<id>.ts`, the project's first; one that doesn't exist is reported once at startup, `[dev-server] requireScript "<raw>" on <component>: no <id>.ts in <dirs>`, and its address answers 404. A full address (`://`) in `globalScripts` is loaded as it is.
+The scripts and symbol sets of everything a component includes load with it. A script is looked up as `<scripts folder>/<id>.ts`, the project's first; one that doesn't exist is reported once at startup, `[ts] requireScript "<raw>" on <component>: no <id>.ts in <dirs>`, and its address answers 404. A full address (`://`) in `globalScripts` is loaded as it is.
 
 ### A symbol set
 
