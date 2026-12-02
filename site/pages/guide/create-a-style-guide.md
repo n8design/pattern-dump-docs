@@ -46,7 +46,7 @@ npm prints its own lines after `… npm install`. They are left out here.
 The default is in brackets. For yes or no, the capital letter is the default, and any answer that starts with `y` is yes.
 
 `A website on an existing style guide package?`
-: Leave it empty for a new style guide. An npm name or a folder here sets up a site on a style guide that already exists instead, a later step of this guide. Asked only without `--site` and without any of `--examples`, `--no-examples`, `--with-site`, `--without-site`, `--system-theme` or `--no-system-theme`.
+: Leave it empty for a new style guide. An npm name or a folder here sets up a site on a style guide that already exists instead, a later step of this guide. Asked only without `--styleguide` and without any of `--examples`, `--no-examples`, `--with-site`, `--without-site`, `--system-theme` or `--no-system-theme`.
 
 `Project name`
 : The `name` in `package.json`. The default is the `name` of a `package.json` already in the folder. Without one, it is the folder's name in lowercase, each run of characters outside `a-z0-9._~-` turned into `-`, and `-`, `.` and `_` trimmed from both ends. A name with nothing left becomes `design-system`.
@@ -84,7 +84,7 @@ npx pattern-dump@latest init my-design-system --yes --with-site --no-system-them
 
 The flags, each with the question it answers:
 
-`--site <package>`
+`--styleguide <package>`
 : The first question, `A website on an existing style guide package?`. A later step of this guide covers it.
 
 `--name <name>`
@@ -97,7 +97,7 @@ The flags, each with the question it answers:
 : `Include starter components`.
 
 `--with-site`, `--without-site`
-: `Include a website`. Until 0.8.0 the two were `--storefront` and `--no-storefront`. The old names still work until 1.0, which removes them, and `pd init` first prints which flag each one is now, such as `! --storefront is now --with-site`.
+: `Include a website`. Until 0.8.0 the two were `--storefront` and `--no-storefront`. Since 1.0 the old names fail, naming the new one: `--storefront is now --with-site`.
 
 `--search`, `--no-search`
 : `Include site search (Pagefind)`.
