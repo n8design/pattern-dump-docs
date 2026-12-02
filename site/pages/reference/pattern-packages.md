@@ -136,4 +136,4 @@ A key set in both must have the same value. Paths are compared normalised, so `.
 
 Since `themes` is merged before validation, a field with `themes.dir` but no `themes.default`, and a config without `themes.default`, fail with `missing required "themes.default"`.
 
-A site on a style guide in a folder of its own, made with `pd init --site`, uses it as a package: [A site on a style guide](/guide/a-site-on-a-style-guide/) shows the setup.
+A site on a style guide in a folder of its own, made with `pd init --styleguide`, uses it as a package: [A site on a style guide](/guide/a-site-on-a-style-guide/) shows the setup.
