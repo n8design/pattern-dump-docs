@@ -15,7 +15,7 @@ So a page is data for its layout. Its frontmatter is checked against the layout'
 
 A layout is a component directly under `layouts/`, named by its folder, or a component in `pages/` or `templates/` whose schema marks it with `x-pd-layout` and a name. A variant is never a layout. A page names its layout with `layout:`; without one it takes the `childLayout` of the nearest folder above it that sets one, else `layouts/page`, the default.
 
-Besides its layouts, a site needs a few components with fixed names: `partials/base` declares the values every layout reads as `site`, `partials/head` adds to the `<head>` (it is optional), and `components/toc` is the table of contents. Together with the listing views, these make up the skin, the part of a design system a site is built with.
+Besides its layouts, a site needs a few components with fixed names: `partials/document` declares the values every layout reads as `site`, `partials/head` adds to the `<head>` (it is optional), and `components/toc` is the table of contents. Together with the listing views, these make up the skin, the part of a design system a site is built with.
 
 This site's layouts are in its style guide: `layouts/doc`, which this page uses, `layouts/article`, `layouts/listing`, `layouts/home` and the pages for tags and categories. Each of them includes [`pages/frame`](pattern:pages/frame), the header, the main content and the footer, so every page of the site has the same frame.
 
@@ -82,6 +82,6 @@ export default defineConfig({
 });
 ```
 
-The layouts, the frame and the views all come from that package. `pd init --site <package>` starts a site the same way, on an existing style guide; `pd init --with-site` writes a site and a skin beside a new design system.
+The layouts, the frame and the views all come from that package. `pd init --styleguide <package>` starts a site the same way, on an existing style guide; `pd init --with-site` writes a site and a skin beside a new design system.
 
 A live example on a site page goes the same way: it is the component's preview from the workbench, `/preview/<id>`, in an `iframe`. There is no second renderer for the site: `pd build` asks the same server for every route and writes what it gets.
