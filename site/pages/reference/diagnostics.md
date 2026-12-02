@@ -66,7 +66,7 @@ The accessibility rules that need a browser run in the preview only while the ta
 
 ## The Console
 
-A handle collision is pushed to the Console as an error, `Handle collision: "<h>" is held by <incumbentPath>; <quarantinedPath> is quarantined until one is renamed`, printed by `pd dev` as `[dev-server] HANDLE_COLLISION: …` and listed in `CONFLICTS.generated.md` in Pattern Dump's scratch folder. The quarantined component is left out of the tree, but its page still answers, with the diagnostic.
+A handle collision is pushed to the Console as an error, `Handle collision: "<h>" is held by <incumbentPath>; <quarantinedPath> is quarantined until one is renamed`, printed by `pd dev` as `[components] HANDLE_COLLISION: …` and listed in `CONFLICTS.generated.md` in Pattern Dump's scratch folder. The quarantined component is left out of the tree, but its page still answers, with the diagnostic.
 
 The Console also has a warning level, for a data variant left out for want of a template and a preview whose height depends on its frame's. A warning line starts with `Warning: `, and an error is red.
 
@@ -102,4 +102,4 @@ In a browser
 
 A component's finding at impact critical or serious is an error, moderate or minor a warning. A colour-contrast finding carries the foreground, the background, the ratio and the ratio expected.
 
-`pd dev` also reports flattened templates, near-copies of one template among the project's components, as `[dev-server] FLATTENED: …`. That is a separate report, not a diagnostic: it shows in no tab, no audit report and no exit code.
+`pd dev` also reports flattened templates, near-copies of one template among the project's components, as `[components] FLATTENED: …`. That is a separate report, not a diagnostic: it shows in no tab, no audit report and no exit code.
