@@ -264,10 +264,10 @@ Any problem in a query's options makes it list nothing and fails the page. On th
 
 ## `site.collections` (deprecated)
 
-`site.collections` is the older way to list a folder on every page. A skin lists folder paths under `site.properties.collections.properties` in the schema of `partials/base`, and every page gets `site.collections.<name>`, the folder's entries sorted as its `index.md` says. It still works, with a warning on every page, said once per build:
+`site.collections` is the older way to list a folder on every page. A skin lists folder paths under `site.properties.collections.properties` in the schema of `partials/document`, and every page gets `site.collections.<name>`, the folder's entries sorted as its `index.md` says. It still works, with a warning on every page, said once per build:
 
 ```txt
-warning: partials/base lists site.collections (<names>), which is deprecated: declare a query on the layouts that show it instead (x-pd-query on a sub-key of page, such as page.latest with { "collections": ["<first>"], "sort": "date", "limit": 3 })
+warning: partials/document lists site.collections (<names>), which is deprecated: declare a query on the layouts that show it instead (x-pd-query on a sub-key of page, such as page.latest with { "collections": ["<first>"], "sort": "date", "limit": 3 })
 ```
 
 A listed collection with no folder
