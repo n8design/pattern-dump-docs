@@ -20,16 +20,16 @@ npm run dev
 The `dev` script that `pd init` wrote runs `pd dev`. When it is ready, it prints where to open the site and the workbench:
 
 ```text
-[dev-server] SCSS compiled (dependency tracker ready)
-[dev-server] Listening at http://127.0.0.1:4000
-[dev-server] Website:   http://live.localhost:4000/
-[dev-server] Workbench: http://pd.localhost:4000/
-[dev-server] MCP:       http://mcp.localhost:4000/ (or http://localhost:4000/mcp)
-[dev-server] Search: the index is built by pd build, so the site's search finds nothing in pd dev
-[dev-server] Ready in 250ms, 28 components
+<pd> pattern-dump 1.0.0 · http://127.0.0.1:4000
+[sass] SCSS compiled (dependency tracker ready)
+[site] Website:   http://live.localhost:4000/
+[pd] Workbench: http://pd.localhost:4000/
+[mcp] MCP:       http://mcp.localhost:4000/ (or http://localhost:4000/mcp)
+[site] Search: the index is built by pd build, so the site's search finds nothing in pd dev
+[pd] Ready in 250ms, 30 components
 ```
 
-npm's own lines, printed first, are left out here. The last line counts the components `pd dev` found, variants not included: the starter's four (the button, the search field, its input and the example page) and the site's 24 (seven components, nine layouts, four partials and four views).
+`pd dev` clears the screen once at start, so npm's own lines stay in the scrollback above it. The first line names the version and the address, and each line after it starts with where it comes from, such as `[sass]` or `[site]`. The last line counts the components `pd dev` found, variants not included: the starter's four (the button, the search field, its input and the example page) and the site's 26 (seven components, eleven layouts, four partials and four views).
 
 Open the workbench at `http://pd.localhost:4000/` in a browser. `pd dev` listens on `127.0.0.1` only, so only your own machine reaches it.
 
@@ -80,7 +80,7 @@ With a site, as in this project, one `pd dev` runs both, told apart by host name
 `http://mcp.localhost:4000/`
 : The MCP server, where an agent such as Claude Code asks about your project: what a component accepts, where it is used, what a change reaches. `http://localhost:4000/mcp` is the same server, for a client that doesn't resolve `*.localhost` names. [MCP server](/reference/mcp/) shows how a client connects.
 
-The `Search:` line at startup comes with site search: the site's search finds pages once `pd build` has indexed them. A project without a site prints `[dev-server] Workbench: http://localhost:<port>/` in place of the `Website:` and `Workbench:` lines, and `live.localhost` is not one of its names.
+The `Search:` line at startup comes with site search: the site's search finds pages once `pd build` has indexed them. A project without a site prints `[pd] Workbench: http://localhost:<port>/` in place of the `Website:` and `Workbench:` lines, and `live.localhost` is not one of its names.
 
 ## Find your way around
 
@@ -125,7 +125,7 @@ The simulation is a filter on the preview (an SVG `feColorMatrix`), so your mark
 Some changes are not taken while `pd dev` runs:
 
 The config
-: A change to anything in `pattern-dump.config.ts` but `site.globals` prints `[dev-server] <file> changed: restart pd dev to load it (only site.globals is taken without a restart)` in the terminal, where `<file>` is the config file, and the workbench shows it as an error notice, without `[dev-server] `. A config that no longer loads leaves `pd dev` running with the config it has.
+: A change to anything in `pattern-dump.config.ts` but `site.globals` prints `[pd] <file> changed: restart pd dev to load it (only site.globals is taken without a restart)` in the terminal, where `<file>` is the config file, and the workbench shows it as an error notice, without `[pd] `. A config that no longer loads leaves `pd dev` running with the config it has.
 
 Pattern packages
 : Installing, updating or adding one.
