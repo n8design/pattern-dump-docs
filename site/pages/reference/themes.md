@@ -13,16 +13,16 @@ Pattern Dump compiles theme files with Sass and autoprefixer. `@use` loads an in
 `pd dev` serves a theme's CSS at `/_pd/themes/<name>.css`. Asset references in it are rewritten as in component CSS. An edit of a theme's `.scss` in `pd dev` recompiles it and refreshes the open preview.
 
 A theme fails to compile at startup
-: `[dev-server] Theme compile error (<name>):`, followed by the error. Such a theme is served empty.
+: `[sass] Theme compile error (<name>):`, followed by the error. Such a theme is served empty.
 
 A theme fails to compile after an edit in `pd dev`
 : `SCSS error: <error>` in the workbench, as a build error, and no `Theme compile error` warning. The theme keeps its last compiled CSS.
 
 A theme is recompiled after an edit
-: `[dev-server] Theme updated: <name>`.
+: `[sass] Theme updated: <name>`.
 
 A theme file is added while `pd dev` runs
-: `[dev-server] Theme added: <name>`. The new theme is compiled, its swatches are read, and it takes its place in the picker's order.
+: `[sass] Theme added: <name>`. The new theme is compiled, its swatches are read, and it takes its place in the picker's order.
 
 ## Configuration
 
@@ -40,18 +40,18 @@ The [configuration reference](/reference/configuration/#themes) lists these keys
 `themes.default`
 : A string.
 : The theme every preview starts with. With no `themes` object, the default is the `default` of the first package, in package order, that has `themes`.
-: Any other value: `"themes.default" must be a string`. A default that matches no theme warns: `[dev-server] themes.default "<name>" matches no theme; available: <a, b>`. With no theme folder at all: `[dev-server] themes.default "<name>" matches no theme; no theme folder is configured or provided by a package`.
+: Any other value: `"themes.default" must be a string`. A default that matches no theme warns: `[sass] themes.default "<name>" matches no theme; available: <a, b>`. With no theme folder at all: `[sass] themes.default "<name>" matches no theme; no theme folder is configured or provided by a package`.
 
 `themes.switch`
 : `"attribute"` or `"stylesheet"`.
 : The project's own `themes.switch` wins over a pattern package's. Without it, the switch is `"stylesheet"` when any package with themes says so, else `"attribute"`. It applies to every theme, the packages' included.
-: When a package asks for another switch than the project's, `pd dev` writes a note at start, one per package: `[dev-server] themes.switch is "<switch>", and the pattern package <package> asks for "<value>": the project's setting is used`. `<switch>` is the project's value, `<value>` the package's. Until 0.10.0 a package's `"stylesheet"` won over the project's setting.
+: When a package asks for another switch than the project's, `pd dev` writes a note at start, one per package: `[sass] themes.switch is "<switch>", and the pattern package <package> asks for "<value>": the project's setting is used`. `<switch>` is the project's value, `<value>` the package's. Until 0.10.0 a package's `"stylesheet"` won over the project's setting.
 : Any other value: `"themes.switch" must be "attribute" or "stylesheet"`.
 
 `themes.order`
 : A list of theme names. No default.
 : The themes it names come first in the theme picker, in its order. The rest follow sorted by name, with numbers by their value, so `teal2` comes before `teal10`. Without it, every theme is sorted by name.
-: A name no theme has is left out of the order, and the rest of the order still holds. `pd dev` warns at start: `[dev-server] themes.order names "<name>", and no theme has that name: it is left out of the order`.
+: A name no theme has is left out of the order, and the rest of the order still holds. `pd dev` warns at start: `[sass] themes.order names "<name>", and no theme has that name: it is left out of the order`.
 : Any other value: `"themes.order" must be a list of strings`.
 
 `themes.swatch.slots`
