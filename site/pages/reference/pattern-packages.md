@@ -54,7 +54,7 @@ A package without the field
 
 ### At startup
 
-`pd dev` prints a line per package, `[dev-server] pattern package <name>@<version>`, with ` (peer)` for a peer, and `: an installed copy, not watched` or `: linked, nothing in it to watch` where that applies; the version defaults to `0.0.0`. A package is used from its real folder, links resolved, and counts as linked when that folder isn't inside a `node_modules`. A linked package is watched like the project's own files; an installed copy is not. Installing, updating or adding a package needs a restart of `pd dev`.
+`pd dev` prints a line per package, `[components] pattern package <name>@<version>`, with ` (peer)` for a peer, and `: an installed copy, not watched` or `: linked, nothing in it to watch` where that applies; the version defaults to `0.0.0`. A package is used from its real folder, links resolved, and counts as linked when that folder isn't inside a `node_modules`. A linked package is watched like the project's own files; an installed copy is not. Installing, updating or adding a package needs a restart of `pd dev`.
 
 ## The `patternDump` field
 
@@ -91,7 +91,7 @@ The field is read as written, not validated. Unknown fields are ignored without 
 The project comes first, then the packages, in the order the config names them, each followed directly by its peers, depth first.
 
 Components
-: The same handle in the project and a package: the project's wins. Between two packages, the earlier one's. Both are logged, `[dev-server] <id> overrides <package>'s component of the same handle ("<handle>")`. Two components with one handle in the same source are a collision. "Hide packages" in the Nav Rail hides the packages' components from the tree and the galleries; they stay usable, and reachable by address. The control shows only when the tree has package components.
+: The same handle in the project and a package: the project's wins. Between two packages, the earlier one's. Both are logged, `[components] <id> overrides <package>'s component of the same handle ("<handle>")`. Two components with one handle in the same source are a collision. "Hide packages" in the Nav Rail hides the packages' components from the tree and the galleries; they stay usable, and reachable by address. The control shows only when the tree has package components.
 
 Classes
 : A class belongs to the first stylesheet that defines it, the project's first. The base layer is written packages first, so the project's own base rules come last and win.
