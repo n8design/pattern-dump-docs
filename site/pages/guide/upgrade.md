@@ -1,15 +1,15 @@
 ---
 title: Upgrade
-description: Move Pattern Dump to a new version: the exact npm version your project pins, what to read first, and what changed in 0.10, 0.9, 0.8.2, 0.8.1, 0.8 and 0.7.
+description: Move Pattern Dump to a new version: the exact npm version your project pins, what to read first, and what changed in 1.0, 0.10, 0.9, 0.8.2, 0.8.1, 0.8 and 0.7.
 layout: doc
 order: 10
 ---
 
-`pd init` pins `pattern-dump` to the exact version that ran it, such as `0.10.0`, with no `^`. A new release never arrives on its own: your project changes version when you move the pin, and only then.
+`pd init` pins `pattern-dump` to the exact version that ran it, such as `1.0.0`, with no `^`. A new release never arrives on its own: your project changes version when you move the pin, and only then.
 
 ## Move the pin
 
-Read the release's upgrade notes first: a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". The sections below sum up the last six.
+Read the release's upgrade notes first: a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". The sections below sum up the last seven.
 
 Then install the new version, exactly, in the project folder:
 
@@ -17,7 +17,7 @@ Then install the new version, exactly, in the project folder:
 npm install --save-dev --save-exact pattern-dump@<version>
 ```
 
-`<version>` is the release, such as `0.10.0`, and `--save-exact` keeps the pin exact in `package.json`. In a repository with a style guide and a site as two projects, as in [a site on a style guide](/guide/a-site-on-a-style-guide/), move the pin in both.
+`<version>` is the release, such as `1.0.0`, and `--save-exact` keeps the pin exact in `package.json`. In a repository with a style guide and a site as two projects, as in [a site on a style guide](/guide/a-site-on-a-style-guide/), move the pin in both.
 
 Restart `pd dev`, and run the audit and the build:
 
@@ -27,6 +27,65 @@ npm run build
 ```
 
 A release can check more than the one before. An audit or a build that passed can fail after an upgrade, in CI too, and the messages say what to change.
+
+## Upgrading to 1.0
+
+From 1.0 on, a breaking change waits for 2.0, so 1.0 removes every name that changed before it. Each old name fails with a message that names the new one, so nothing changes silently. Rename them, and the project runs as before.
+
+`storefront`
+: Now `site`, in the config.
+
+`storefront.site`
+: Now `site.globals`.
+
+`StorefrontConfig`, `StorefrontChecks`, `StorefrontTermPages`, `StorefrontTag`, `StorefrontCategory`, `StorefrontNavEntry`
+: Now `SiteConfig`, `SiteChecks`, `SiteTermPages`, `SiteTag`, `SiteCategory`, `SiteNavEntry`, the config's types.
+
+`pd init --storefront`, `--no-storefront`
+: Now `--with-site`, `--without-site`.
+
+`pd init --site <package>`
+: Now `--styleguide <package>`.
+
+`partials/base`
+: Now `partials/document`, in the skin.
+
+### The config
+
+A config with `storefront` fails to load. The message names the key, then each key under it by its new name:
+
+```txt
+pattern-dump.config.ts: invalid config
+  - storefront is now site: rename the key
+  - storefront.pagesDir is now site.pagesDir
+  - storefront.site is now site.globals
+```
+
+Rename `storefront` to `site`, and the `site` inside it to `globals`, as in [`storefront` is now `site`](#storefront-is-now-site) below. Every other key keeps its name. A key that `site` doesn't take gets `storefront.<key> is no key of site: a value every page shares goes under site.globals`.
+
+### `pd init`
+
+`--storefront` and `--no-storefront` fail, naming `--with-site` and `--without-site`. `--site`, with a value or without, fails too: a site on a style guide you have is `--styleguide <package>`, and a site beside a new design system is `--with-site`.
+
+### The page frame
+
+The frame every layout fills is `partials/document`, and Pattern Dump reads the site's schema there: its `site` property declares what `site.globals` may hold. A project that has `partials/base` and no `partials/document` fails every site page:
+
+```txt
+partials/base is now partials/document: rename the file
+```
+
+Rename the component's folder and files, `partials/base/base.hbs` (and its `.json`, `.md` and `.schema.json`) to `partials/document/document.hbs` and the others. Where the frame has a stylesheet, `styles/partials/base.scss` becomes `styles/partials/document.scss`, and every layout includes `{{#> partials-document}}` in place of `{{#> partials-base}}`. A skin whose layouts fill a frame under another name renames `partials/base` all the same: Pattern Dump reads the schema there. The base layer, `documentBase`, `styles/base/` and the base path keep their names.
+
+A skin that comes from a pattern package is renamed in that package, and a site on it moves both pins together.
+
+### What else can need an edit
+
+- The text below the front matter of the style guide's `src/patterns/index.md` is shown now: without `shell.start`, as the workbench's introduction, and `pd build` publishes it. Move notes not meant for readers out of it.
+- `pd dev` labels each line by its source, such as `[sass]` or `[components]`, not `[dev-server]`, and no longer prints `Listening at`. Its first line is `<pd> pattern-dump <version> · <address>`, and it ends its startup with `[pd] Ready in`. A script that waits for a line waits for the new one.
+- Each source's base layer reaches only the documents that show its components. A pattern package's base layer is at `/_pd/base/<package name>.css`, and a component that read its tokens from the skin's base layer needs them in its own design system's `documentBase`.
+- The examples' theme control is a radio group. A skin that styled its `select` styles the radio group.
+- Pattern Dump checks accessibility with axe-core 4.14.1. A build can stop on a finding it didn't have before; [Releases](/reference/releases/) lists the rules that changed.
 
 ## Upgrading to 0.10
 
@@ -116,13 +175,13 @@ export default defineConfig({
 });
 ```
 
-A config with the old names still loads, read as the new ones, with a warning per key, such as `[pd] warning: <config file>: storefront.site is now site.globals`. Both names at once is a problem, and the only one reported: `both "site" and "storefront" are set: storefront is the old name of site, keep site only`. The old names load until 1.0, which removes them.
+From 0.8 to 0.10, a config with the old names still loaded, read as the new ones, with a warning per key. 1.0 removed them: [Upgrading to 1.0](#upgrading-to-10) has the messages.
 
-The same goes for `pd init`: `--storefront` is now `--with-site` and `--no-storefront` is `--without-site`. The old flags still work until 1.0, and `pd init` first prints which flag each is now, such as `! --storefront is now --with-site`.
+The same goes for `pd init`: `--storefront` is now `--with-site` and `--no-storefront` is `--without-site`. The old flags worked until 1.0.
 
 Messages follow too: they name `site.*`, and terminal lines about site pages start with `[site]`, where they started with `[storefront]`.
 
-The config's types are named `Site…`, such as `SiteConfig`. Each `Storefront…` name is a deprecated alias of the same type, removed in 1.0, except `StorefrontConfig`: it is the shape of the old `storefront` key, with its globals under `site`.
+The config's types are named `Site…`, such as `SiteConfig`. The `Storefront…` names were deprecated aliases until 1.0, which removed them.
 
 ### Code colours on site pages
 
