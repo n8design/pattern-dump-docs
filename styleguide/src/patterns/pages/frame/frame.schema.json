@@ -9,7 +9,7 @@
   "properties": {
     "site": {
       "type": "object",
-      "description": "Values every page shares: storefront.site in the config",
+      "description": "Values every page shares: site.globals in the config",
       "required": [
         "title"
       ],

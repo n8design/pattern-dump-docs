@@ -39,9 +39,10 @@ const placeholder = "{{version}}";
 const checkedAttribute = /\s+data-checked="([^"]*)"/;
 const release = (text) => text.match(/^(\d+)\.(\d+)\.(\d+)$/)?.slice(1).map(Number);
 
+// The installed version may be a prerelease (1.0.0-rc.0): it is compared by its x.y.z.
 const { version } = createRequire(join(root, "package.json"))("pattern-dump/package.json");
-const installed = release(version ?? "");
-if (!installed) throw new Error(`scripts/symbols.mjs: the installed pattern-dump version "${version}" is not x.y.z`);
+const installed = release((version ?? "").replace(/-[0-9A-Za-z.-]+$/, ""));
+if (!installed) throw new Error(`scripts/symbols.mjs: the installed pattern-dump version "${version}" is not x.y.z or x.y.z-<prerelease>`);
 // Behind by a minor or a major release; a patch release alone doesn't count.
 const behind = ([major, minor]) => major < installed[0] || (major === installed[0] && minor < installed[1]);
 

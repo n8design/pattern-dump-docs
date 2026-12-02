@@ -9,13 +9,15 @@ import { dirname, join } from "node:path";
 // Its release date, from the same package's CHANGELOG.md ("## 0.8.1 (2026-11-22)"), for the home page's start row.
 // Resolved from the site's folder (pd runs here), not from this file, which pd bundles somewhere else.
 const changelog = readFileSync(join(dirname(createRequire(join(process.cwd(), "package.json")).resolve("pattern-dump/package.json")), "CHANGELOG.md"), "utf8");
+// A prerelease (1.0.0-rc.0) has no date yet: the home page then shows the version without one. A release needs it.
+const prerelease = patternDumpPackage.version.includes("-");
 const released = changelog.match(new RegExp(`^## ${patternDumpPackage.version.replaceAll(".", "\\.")} \\((\\d{4}-\\d{2}-\\d{2})\\)`, "m"))?.[1];
-if (!released) throw new Error(`pattern-dump.config.ts: no "## ${patternDumpPackage.version} (<date>)" heading in pattern-dump's CHANGELOG.md`);
+if (!released && !prerelease) throw new Error(`pattern-dump.config.ts: no "## ${patternDumpPackage.version} (<date>)" heading in pattern-dump's CHANGELOG.md`);
 // The site's language and date style, set once: site.lang and site.dates below write every page's and entry's dates
 // (page.dateText, an entry's dateText); the release date is no page's date, so it is written here, with the same two.
 const lang = "en-GB";
 const dates = { day: "numeric", month: "long", year: "numeric" } as const;
-const patternDumpReleased = new Intl.DateTimeFormat(lang, { ...dates, timeZone: "UTC" }).format(new Date(released));
+const patternDumpReleased = released ? new Intl.DateTimeFormat(lang, { ...dates, timeZone: "UTC" }).format(new Date(released)) : undefined;
 
 // The production build sets these (Cloudflare Pages, scripts/pages-cloudflare.mjs); the draft, local builds and CI
 // leave them unset. PD_SITE_URL is the site's address: canonical URLs, link previews and the sitemap are built from it,
@@ -55,7 +57,7 @@ export default defineConfig({
     },
     // Search: pd build indexes every page with Pagefind once this workspace has it (npm install --save-dev pagefind
     // -w @pattern-dump-docs/site); organisms/search, from the style guide, is the search field.
-    globals: { title: "Pattern Dump", footer: "Built with Pattern Dump.", author: { name: "Stefan Bauer", href: "https://n8d.at/", location: "Vienna, Austria" }, repository: { href: "https://github.com/n8design/pattern-dump" }, sponsor: { href: "https://github.com/sponsors/StfBauer" }, patternDumpVersion: patternDumpPackage.version, patternDumpReleased, ...(analyticsKey ? { analyticsKey } : {}) },
+    globals: { title: "Pattern Dump", footer: "Built with Pattern Dump.", author: { name: "Stefan Bauer", href: "https://n8d.at/", location: "Vienna, Austria" }, repository: { href: "https://github.com/n8design/pattern-dump" }, sponsor: { href: "https://github.com/sponsors/StfBauer" }, patternDumpVersion: patternDumpPackage.version, ...(patternDumpReleased ? { patternDumpReleased } : {}), ...(analyticsKey ? { analyticsKey } : {}) },
   },
   // The site only: its pages link into the style guide's own workbench at site.workbenchUrl.
   build: { workbench: false },
