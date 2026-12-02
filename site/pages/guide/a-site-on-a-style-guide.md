@@ -9,7 +9,7 @@ So far, the style guide and its site are one project. That suits a style guide w
 
 This step sets that up from scratch, in one repository: a style guide in `styleguide/`, a site in `site/`, and a root `package.json` that installs and builds both. The docs you are reading are built the same way.
 
-![A folder acme-web with a package.json naming two workspaces. Inside, site/, made with init --site ./styleguide, holds pages and a config naming the style guide as its package; a line marked file:../styleguide leads from it to styleguide/, made with init --with-site, which holds the patterns, styles, themes and skin. From site/, an arrow marked site/site leads to the root of a folder _site/; from styleguide/, an arrow marked styleguide/dist leads to _site/workbench/.](#two-inits-one-repository "Two projects, one repository, one published folder: the site at the root, the style guide's workbench under /workbench/.")
+![A folder acme-web with a package.json naming two workspaces. Inside, site/, made with init --styleguide ./styleguide, holds pages and a config naming the style guide as its package; a line marked file:../styleguide leads from it to styleguide/, made with init --with-site, which holds the patterns, styles, themes and skin. From site/, an arrow marked site/site leads to the root of a folder _site/; from styleguide/, an arrow marked styleguide/dist leads to _site/workbench/.](#two-inits-one-repository "Two projects, one repository, one published folder: the site at the root, the style guide's workbench under /workbench/.")
 
 ## The style guide
 
@@ -30,10 +30,10 @@ npx pattern-dump@latest init styleguide --with-site --no-git
 From the same folder, make the site on the style guide:
 
 ```sh
-npx pattern-dump@latest init site --site ./styleguide --no-git
+npx pattern-dump@latest init site --styleguide ./styleguide --no-git
 ```
 
-The path after `--site` is the style guide's folder, from where you run the command. `pd init` adds the style guide to the site's `package.json` as a `file:` dependency, `file:../styleguide`, relative to the site. Instead of a folder, `--site` also takes an npm name, such as `@acme/styleguide` or `@acme/styleguide@1.2.0`, for a style guide from a registry.
+The path after `--styleguide` is the style guide's folder, from where you run the command. `pd init` adds the style guide to the site's `package.json` as a `file:` dependency, `file:../styleguide`, relative to the site. Instead of a folder, `--styleguide` also takes an npm name, such as `@acme/styleguide` or `@acme/styleguide@1.2.0`, for a style guide from a registry.
 
 The site gets five files: `pattern-dump.config.ts`, `README.md`, `.gitignore`, and two pages, `pages/index.md` and `pages/about.md`. Its config names the style guide as its only package and writes no workbench of its own:
 

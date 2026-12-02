@@ -35,7 +35,7 @@
   <g data-node="site">
     <rect class="line" x="24.5" y="96.5" width="300" height="104"/>
     <text class="label" x="40" y="122">site/</text>
-    <text class="small" x="40" y="146">init --site ./styleguide</text>
+    <text class="small" x="40" y="146">init --styleguide ./styleguide</text>
     <text class="small" x="40" y="166">pages, config: packages</text>
     <text class="small" x="40" y="186">pd build: site/</text>
   </g>
