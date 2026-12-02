@@ -56,7 +56,7 @@ Some rules belong to no single component: resets, document defaults, `@font-face
 
 `:where()` gives the selector no specificity, so a component's own focus style, such as the starter button's, still wins.
 
-A file or folder that `documentBase` lists is in the base layer even when its path matches a component. An entry that matches no file warns at startup: `[dev-server] documentBase "<entry>" matches no stylesheet in <dir>`, where `<dir>` is the styles folder. The base layer is linked when the list isn't empty, or when a pattern package used with its styles lists something in a `documentBase` of its own.
+A file or folder that `documentBase` lists is in the base layer even when its path matches a component. An entry that matches no file warns at startup: `[sass] documentBase "<entry>" matches no stylesheet in <dir>`, where `<dir>` is the styles folder. The base layer is linked when the list isn't empty, or when a pattern package used with its styles lists something in a `documentBase` of its own.
 
 Rules that no component owns and `documentBase` doesn't list go into the base layer too. When there are any, `pd dev` sums them up in one line at startup, which names a report: `BASE-LAYER.generated.md`, in Pattern Dump's scratch folder, rewritten at every start. It lists each file with its number of such rules, most first.
 
@@ -118,16 +118,16 @@ The starter switches themes by attribute (`themes.switch: "attribute"`): every t
 
 A theme is compiled with Sass, like any stylesheet, so it can `@use` a module by a relative path, or an installed package by its name or a `pkg:` address. Its CSS is served at `/_pd/themes/<name>.css`.
 
-While `pd dev` runs, an edit to a theme compiles it again and refreshes the open preview, with `[dev-server] Theme CSS updated: <name>` in the terminal. These are the problems a theme can have:
+While `pd dev` runs, an edit to a theme compiles it again and refreshes the open preview, with `[sass] Theme updated: <name>` in the terminal. These are the problems a theme can have:
 
 A theme that fails to compile at startup
-: `[dev-server] Theme compile error (<name>):`, followed by the error. The theme is served empty.
+: `[sass] Theme compile error (<name>):`, followed by the error. The theme is served empty.
 
 A theme that fails to compile after an edit
 : `SCSS error: <error>` in the workbench, as a build error, where `<error>` is the compiler's message. The theme keeps the last CSS that compiled.
 
 A default that matches no theme
-: `[dev-server] themes.default "<name>" matches no theme; available: <a, b>`, at startup, where `<a, b>` are the themes it found, in alphabetical order. `themes.default` names the theme a preview starts with.
+: `[sass] themes.default "<name>" matches no theme; available: <a, b>`, at startup, where `<a, b>` are the themes it found, in alphabetical order. `themes.default` names the theme a preview starts with.
 
 ## What a preview links
 
