@@ -45,7 +45,7 @@ A config that is not an object
 
 `outDir`
 : A string. The only required top-level key.
-: The folder `pd build` writes the workbench to when neither `--out` nor `build.outDir` is given. It stays required with `build.workbench: false`, and `pd init --site` writes `outDir: "./dist"`, with a comment that nothing is written there.
+: The folder `pd build` writes the workbench to when neither `--out` nor `build.outDir` is given. It stays required with `build.workbench: false`, and `pd init --styleguide` writes `outDir: "./dist"`, with a comment that nothing is written there.
 
 ## Source folders
 
@@ -461,7 +461,7 @@ A value `Intl.DateTimeFormat` refuses
 `site.globals`
 : A plain object, with any keys.
 : The values every page shares. Layouts read them as `{{site.…}}`.
-: Checked against the `site` property of the schema of `partials/base`, at every depth, with no coercion. `navigations`, `collections` and `categories` have checks of their own. A top-level key that schema declares and the config doesn't set is passed as `null`.
+: Checked against the `site` property of the schema of `partials/document`, at every depth, with no coercion. `navigations`, `collections` and `categories` have checks of their own. A top-level key that schema declares and the config doesn't set is passed as `null`.
 : A global named `workbenchUrl` is a config problem, since Pattern Dump gives templates `site.workbenchUrl` itself: `"site.globals.workbenchUrl": templates get site.workbenchUrl from Pattern Dump (site.workbenchUrl, or pd dev's own workbench): remove this global and use site.workbenchUrl`.
 
 ### Categories and tags
@@ -598,24 +598,23 @@ A mount at the workbench's path, or inside it
 
 ## Names before 0.8.0
 
-Until 0.8.0 the site's key was `storefront`, and `site.globals` was `storefront.site`. A config with the old names still loads, read as the new ones. Before validation, Pattern Dump prints one warning per old key: `[pd] warning: <file>: storefront.<key> is now site.<key>`. The old names load until 1.0, which removes them.
+Until 0.8.0 the site's key was `storefront`, and `site.globals` was `storefront.site`. 1.0 no longer reads the old names: a config with `storefront` fails to load, and nothing else in it is checked until it is renamed. The first line names the key, then each key under it has a line of its own. [Upgrading to 1.0](/guide/upgrade/) shows the renamed config.
+
+The key itself
+: `storefront is now site: rename the key`.
+
+A key `site` takes
+: `storefront.<key> is now site.<key>`.
 
 The old shared values
-: `[pd] warning: <file>: storefront.site is now site.globals`.
+: `storefront.site is now site.globals`.
 
-An old `storefront` with no keys, or not an object
-: `[pd] warning: <file>: storefront is now site`.
+A key `site` doesn't take
+: `storefront.<key> is no key of site: a value every page shares goes under site.globals`.
 
-Both names set
-: `both "site" and "storefront" are set: storefront is the old name of site, keep site only`.
-: It is the only problem reported, and no warning is printed.
+The config's types are named `Site…`: `SiteConfig` (the `site` key, with `globals`), `SiteChecks`, `SiteTermPages`, `SiteTag`, `SiteCategory` and `SiteNavEntry`, exported from `pattern-dump`. The `Storefront…` names are gone in 1.0, and neither config type has a `storefront` key.
 
-`globals` under the old name
-: `"storefront.globals" is not a key of the old storefront: write the website under site, and its globals there`.
-
-The config's types are named `Site…`: `SiteConfig` (the `site` key, with `globals`), `SiteChecks`, `SiteTermPages`, `SiteTag`, `SiteCategory` and `SiteNavEntry`, exported from `pattern-dump`. Each `Storefront…` name is a deprecated alias of the same type, removed in 1.0. `StorefrontConfig` is deprecated but not an alias: it is the shape of the old `storefront` key, whose globals key is `site`.
-
-`defineConfig` takes `PatternDumpConfigInput`, with `site`: that is the type to write a config against. The exported `PatternDumpConfig` type is the loaded config, and it still has `storefront?: StorefrontConfig`.
+`defineConfig` takes `PatternDumpConfigInput`, with `site`: that is the type to write a config against. The exported `PatternDumpConfig` type is the loaded config.
 
 ## Changes while `pd dev` runs
 
