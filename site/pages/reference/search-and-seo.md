@@ -35,7 +35,7 @@ Most of it needs the site's address, `site.url`. Without it, a page gets only wh
 
 `pd build` indexes the site with the project's own Pagefind. Pattern Dump looks for `node_modules/pagefind/package.json` from the project root upward, so a Pagefind that another package brought counts too. The index is written to `_pd/search/` in the site's output, and the build report gets `search: { pages, files, bytes }`. Pagefind's own interfaces (`pagefind-ui`, `pagefind-modular-ui`, `pagefind-component-ui` and `pagefind-highlight`, as `.js` and `.css`) are not written.
 
-`pd dev` builds no index, and says so at start when search would be on: `[dev-server] Search: the index is built by pd build, so the site's search finds nothing in pd dev`.
+`pd dev` builds no index, and says so at start when search would be on: `[site] Search: the index is built by pd build, so the site's search finds nothing in pd dev`.
 
 A search problem stops `pd build`. With `site.search: true` and no Pagefind, it stops before anything is built.
 
