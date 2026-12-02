@@ -45,7 +45,7 @@ One name for two layouts makes neither a layout: `layout "<n>" is set twice: <fi
 `layouts/page`
 : The default layout, for a page that names none and takes none from a folder.
 
-`partials/base`
+`partials/document`
 : Declares `site`: what `site.globals` in the config may hold.
 
 `partials/head`
@@ -65,7 +65,7 @@ A layout's template gets every key its schema declares, `null` where the page se
 : The navigation, one level deep, with `current: true` on every entry whose route is the page's. [Navigation and routes](/reference/navigation-and-routes/#the-navigation) has its shape.
 
 `site`
-: The values of `site.globals`, checked against `partials/base`'s schema, with `navigations` when `partials/base` lists any, `categories` when it lists them, and `collections`, deprecated, when listed.
+: The values of `site.globals`, checked against `partials/document`'s schema, with `navigations` when `partials/document` lists any, `categories` when it lists them, and `collections`, deprecated, when listed.
 
 `page`
 : Pattern Dump's data for the page, below.
