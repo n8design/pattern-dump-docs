@@ -22,7 +22,7 @@ here and the site's `npm run dev` picks it up: the workspace link is a symlink, 
 ## The website
 
 The website is the repository's `site/` workspace: pages only, in `site/pages/`, and its own
-`pattern-dump.config.ts` (the site's name and footer, `storefront`). Every markdown file in `site/pages/` is a
+`pattern-dump.config.ts` (the site's name and footer, `site`). Every markdown file in `site/pages/` is a
 page, at the address its path names (`site/pages/about.md` is `/about/`). `npm run dev` at the root serves it:
 
 | Address | Serves |
@@ -56,12 +56,12 @@ returns by itself. How `pd-` tags work:
 | `src/styles/base/colors.scss` | every colour, as tokens with a light and a dark value ("Deep gunmetal, Lime & Berry": berry in light, lime in dark) |
 | `.stylelintrc.json` | the style rules `npm run build` checks first: no `px`, colours only from the tokens, no radius, shadows, gradients or `backdrop-filter` |
 | `src/patterns/organisms/search/` | the site's search, on the search page |
-| `src/patterns/partials/base/` | only the schema of `storefront.site`: Pattern Dump reads it there |
+| `src/patterns/partials/document/` | only the schema of `site.globals`: Pattern Dump reads it there |
 | `src/patterns/partials/head/` | what the skin adds to every page's `<head>` (the icon) |
 | `src/patterns/components/note/` | the component the examples page (`site/pages/examples.md`) shows |
 | `src/patterns/views/` | the ways a listing can be shown: `list`, `grid`, `featured`, `compact` |
 | `src/patterns/components/*-card/` | the card each view shows a page as; its schema says which fields a page needs |
-| `../site/pattern-dump.config.ts` | `storefront`: the website's name and footer (`site`), and where it is published |
+| `../site/pattern-dump.config.ts` | `site`: the website's name and footer (`globals`), and where it is published |
 
 `site/pages/articles/` is a collection: its `index.md` (layout `listing`, `sort: date`) lists every page in the folder,
 newest first, by its `date`, in the listing layout's default view (`list`). Copy `hello.md` to write another; `draft: true` keeps one out of the
@@ -73,7 +73,7 @@ and changed per page under the query's name (`related:`, with `limit: 5` indente
 
 A page that doesn't exist shows a built-in 404 page; write `site/pages/404.md` to change it. A page that moved
 can forward from its old address (`redirectFrom: [/old/]`), and `index: false` keeps a page out of search
-engines. All of it is in the [storefront guide](https://github.com/n8design/pattern-dump/blob/main/docs/guide/storefront.md).
+engines. All of it is in the [site guide](https://github.com/n8design/pattern-dump/blob/main/docs/guide/storefront.md).
 
 ### Build it
 
@@ -100,7 +100,7 @@ GitHub Pages on every push to `main`, at a custom domain or as a project page.
    `185.199.110.153` and `185.199.111.153`; for a subdomain (`www.example.com`), a `CNAME` record to
    `<your-user>.github.io`, without the repository name.
 4. **Enforce HTTPS** in the same settings, once GitHub offers it (it can take up to a day).
-5. **`storefront.url`** in `site/pattern-dump.config.ts`: the same address, for canonical URLs, link previews and
+5. **`site.url`** in `site/pattern-dump.config.ts`: the same address, for canonical URLs, link previews and
    the sitemap.
 
 The workflow writes no `CNAME` file: with a GitHub Actions deploy, the custom domain is the setting in

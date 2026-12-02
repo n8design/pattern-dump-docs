@@ -29,7 +29,7 @@
     },
     "nav": {
       "type": "array",
-      "description": "The site's navigation: the storefront fills it from the pages, one level deep",
+      "description": "The site's navigation: Pattern Dump fills it from the pages, one level deep",
       "items": {
         "type": "object",
         "required": [

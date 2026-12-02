@@ -45,7 +45,7 @@
         {
           "route": "/guide/publish/",
           "title": "Publish the site",
-          "description": "Build the storefront and deploy it with GitHub Pages."
+          "description": "Build the site and deploy it with GitHub Pages."
         }
       ]
     },
