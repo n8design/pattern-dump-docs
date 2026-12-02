@@ -95,7 +95,7 @@ An object. Default `{ strategy: "parallel", dir: "<sourceDir>/styles" }`.
 `documentBase`
 : A list of paths relative to `styles.dir`. `"."` is the whole tree.
 : Turns on the base layer, `/_pd/base.css`, which is linked first in every preview. It is linked when the project's list is not empty, or when a package used with its styles declares a non-empty `styles.documentBase`.
-: An entry that matches no file warns at startup: `[dev-server] documentBase "<entry>" matches no stylesheet in <dir>`. For a package's entry the warning ends with ` (<package>)`.
+: An entry that matches no file warns at startup: `[sass] documentBase "<entry>" matches no stylesheet in <dir>`. For a package's entry the warning ends with ` (<package>)`.
 : Base-layer rules that no component owns and the list doesn't name are summed up in one line at startup. `BASE-LAYER.generated.md` in the scratch folder lists each file that has such rules, with the number of them, most first. It is rewritten at every start.
 
 ## Themes
@@ -110,18 +110,18 @@ An object. Default `{ strategy: "parallel", dir: "<sourceDir>/styles" }`.
 `themes.default`
 : A string.
 : The theme previews start with. With no `themes` object, the default is the `default` of the first package, in package order, that has `themes`.
-: A default that matches no theme warns: `[dev-server] themes.default "<name>" matches no theme; available: <a, b>`. With no theme folder at all: `[dev-server] themes.default "<name>" matches no theme; no theme folder is configured or provided by a package`.
+: A default that matches no theme warns: `[sass] themes.default "<name>" matches no theme; available: <a, b>`. With no theme folder at all: `[sass] themes.default "<name>" matches no theme; no theme folder is configured or provided by a package`.
 
 `themes.switch`
 : `"attribute"` or `"stylesheet"`.
-: The project's `themes.switch` wins over a pattern package's. Without it, the switch is `"stylesheet"` when any package with themes says so, else `"attribute"`. When a package asks for another switch than the project's, `pd dev` writes a note at start, one per package: `[dev-server] themes.switch is "<switch>", and the pattern package <package> asks for "<value>": the project's setting is used`.
+: The project's `themes.switch` wins over a pattern package's. Without it, the switch is `"stylesheet"` when any package with themes says so, else `"attribute"`. When a package asks for another switch than the project's, `pd dev` writes a note at start, one per package: `[sass] themes.switch is "<switch>", and the pattern package <package> asks for "<value>": the project's setting is used`.
 : `"attribute"` links every theme stylesheet. With `"attribute"`, the theme picker sets `data-theme` on the preview's `<body>`. `"stylesheet"` links only the active theme, as `<link data-pd-theme="<name>">`. With `"stylesheet"`, the theme picker changes that link's `href`.
 : Any other value: `"themes.switch" must be "attribute" or "stylesheet"`.
 
 `themes.order`
 : A list of strings. No default.
 : The order of the theme picker: the themes it names come first, in its order, and the rest follow sorted by name, with numbers by their value (`teal2` before `teal10`). Without it, every theme is sorted by name. [Themes](/reference/themes/#the-theme-picker) has the picker.
-: A name no theme has is left out, and the rest of the order still holds: `[dev-server] themes.order names "<name>", and no theme has that name: it is left out of the order`, a warning at start.
+: A name no theme has is left out, and the rest of the order still holds: `[sass] themes.order names "<name>", and no theme has that name: it is left out of the order`, a warning at start.
 : Any other value: `"themes.order" must be a list of strings`.
 
 `themes.swatch.slots`
@@ -138,7 +138,7 @@ An object. Default `{ strategy: "parallel", dir: "<sourceDir>/styles" }`.
 `assets.dir`
 : A string or a list.
 : `/assets/<folder name>/<rest>` is served from the root with that folder name, also with one root. Any other `/assets/<path>` is looked up in the first root. Asset roots are the project's, in the order of `assets.dir`, then each package's `assets`, in package order. `../…/<root name>/` at any depth, and `/<root name>/` at the start of a URL, are rewritten to `/assets/<root name>/`. The rewrite applies in markup, in component and base-layer CSS, and in theme CSS. A root named `assets` is not rewritten for root-absolute references. Of two roots with the same folder name, the first wins.
-: `pd dev` then warns: `[dev-server] assets: <root> is hidden by <by>, which has the same folder name; its files are not served`.
+: `pd dev` then warns: `[images] assets: <root> is hidden by <by>, which has the same folder name; its files are not served`.
 : `pd build` leaves the hidden root out.
 
 `assets.css`
@@ -182,7 +182,7 @@ A raster image in an image slot is written as WebP variants. A raster image in a
 `dataDir`
 : A string.
 : Every `*.json` in it is read in name order, dotfiles left out, and the files are deep-merged. Packages' data folders come first and the project's last, so a later value wins.
-: A missing folder warns: `[dev-server] dataDir not found: <path>`.
+: A missing folder warns: `[components] dataDir not found: <path>`.
 : The JSON reloads while `pd dev` runs.
 
 `helpers`
@@ -618,16 +618,16 @@ The config's types are named `Site…`: `SiteConfig` (the `site` key, with `glob
 
 ## Changes while `pd dev` runs
 
-`pd dev` watches the config file, not the modules it imports. A change to `site.globals` alone is taken live, and every page reloads. Any other change, with or without `site.globals`, isn't taken until `pd dev` restarts. A config that no longer loads leaves `pd dev` running with the config it has. A change that needs a restart and a config that no longer loads also show in the workbench as an error notice: the same message, without `[dev-server] `.
+`pd dev` watches the config file, not the modules it imports. A change to `site.globals` alone is taken live, and every page reloads. Any other change, with or without `site.globals`, isn't taken until `pd dev` restarts. A config that no longer loads leaves `pd dev` running with the config it has. A change that needs a restart and a config that no longer loads also show in the workbench as an error notice: the same message, without its label.
 
 A change to `site.globals` alone
-: `[dev-server] Config changed: <file>, site.globals → page-changed (every page)`.
+: `[reload] Config changed: <file>, site.globals → page-changed (every page)`.
 
 Any other change
-: `[dev-server] <file> changed: restart pd dev to load it (only site.globals is taken without a restart)`.
+: `[pd] <file> changed: restart pd dev to load it (only site.globals is taken without a restart)`.
 
 A save that changes nothing `pd dev` reads
-: Comments, whitespace or key order: `[dev-server] Config saved: <file>, nothing pd dev reads changed`.
+: Comments, whitespace or key order: `[pd] Config saved: <file>, nothing pd dev reads changed`.
 
 A config that no longer loads
-: `[dev-server] <file> cannot be loaded, so pd dev keeps running with the config it has: <error>`.
+: `[pd] <file> cannot be loaded, so pd dev keeps running with the config it has: <error>`.
