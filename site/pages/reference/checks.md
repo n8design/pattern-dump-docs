@@ -105,7 +105,7 @@ pd build: the skin reads custom properties nothing defines, so nothing was writt
 
 ## Accessibility
 
-Every page and the 404 page are checked with axe-core 4.11.4, against the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-practice`, on worker threads, each page in its own jsdom window. The report comes back in page order, the same with any number of workers.
+Every page and the 404 page are checked with axe-core 4.14.1, against the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-practice`, on worker threads, each page in its own jsdom window. The report comes back in page order, the same with any number of workers.
 
 The rules split into two tiers. A rule runs in jsdom when its failing test page is a violation and its passing page clean in jsdom; every other rule runs only in a browser, with `--browser`.
 
