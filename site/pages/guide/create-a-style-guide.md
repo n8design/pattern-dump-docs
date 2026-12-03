@@ -202,7 +202,7 @@ my-design-system/
 └── tsconfig.json
 ```
 
-Without the starter components, `atoms/`, `molecules/` and `pages/` under `src/patterns/` are left out, with their styles and `search-field.ts`. The site's files stay.
+Without the starter components, `atoms/`, `molecules/` and `pages/` under `src/patterns/` are left out, with their styles, `search-field.ts` and `src/patterns/index.md`. The site's files stay.
 
 ### The components
 
@@ -212,7 +212,7 @@ Without the starter components, `atoms/`, `molecules/` and `pages/` under `src/p
 
 ### The site
 
-`pages/` holds the site's pages, one markdown file each: a home page, an about page, a guide page, a search page, and a folder of articles. The site is built from components like the rest: `layouts/` holds the eleven layouts a page can take, two of them for component pages (`site.kiosk`, commented out in the config), `partials/` the frame, the head and the two parts the tag and category layouts share (`term-index` and `term-listing`), `views/` the four ways to list a folder of pages, and `components/` what the pages and layouts place, such as cards, a note, the search and the table of contents. Together, the layouts, partials and views are the site's skin. `.github/workflows/pages.yml` publishes the site to GitHub Pages. A later step of this guide shows what a page is made of.
+`pages/` holds the site's pages, one markdown file each: a home page, an about page, a guide page, a search page, and a folder of articles. The site is built from components like the rest: `layouts/` holds the eleven layouts a page can take, two of them for [Kiosk (component pages)](/reference/kiosk/) (`site.kiosk`, commented out in the config), `partials/` the frame, the head and the two parts the tag and category layouts share (`term-index` and `term-listing`), `views/` the four ways to list a folder of pages, and `components/` what the pages and layouts place, such as cards, a note, the search and the table of contents. Together, the layouts, partials and views are the site's skin. `.github/workflows/pages.yml` publishes the site to GitHub Pages. A later step of this guide shows what a page is made of.
 
 ### The config
 
@@ -302,6 +302,17 @@ Pattern Dump checks the config each time it loads it, and lists every problem at
 ```
 
 `pattern-dump` is pinned to the exact version that ran `init`, with no `^`, and so is Pagefind. The `build` script comes with the site. `allowScripts` names `esbuild` and `@parcel/watcher`, whose install scripts Pattern Dump needs.
+
+`typecheck` checks the behaviour scripts in `src/scripts`, and `build:scripts` compiles them to `lib/scripts/`, as `.js` with `.d.ts` beside them; `pd dev` compiles them itself and needs neither. For another package in your repository to import the compiled scripts, add `lib/scripts` to the package's `files`, beside the folders its `patternDump` field names, and export them from `package.json`:
+
+```json
+{
+  "exports": {
+    "./package.json": "./package.json",
+    "./scripts/*": "./lib/scripts/*"
+  }
+}
+```
 
 `patternDump` names the same folders as the config, so the design system is a pattern package from the start. Its `default` theme is the config's, and the two must agree: change the default in one, and change it in the other too. Otherwise `pd` stops with `<config file>: the config and the project's own package manifest disagree`, and a line for each field, such as `  - "themes.default" is "system" in pattern-dump.config.ts, but "patternDump.themes.default" is "light" in package.json: name it in one of them, or give both the same value`. When the folder has a `package.json` already, `pd init` doesn't add the field.
 
