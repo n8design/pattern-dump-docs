@@ -18,6 +18,8 @@ Every `.md` file in `site.pagesDir` is a page, at the address its path names: fi
 
 A page's route is its path without `.md`, with `index` dropped, between slashes. A file or folder whose name starts with `.` is skipped, and `404.md` at the top is the 404 page. There is no `slug`, `permalink` or `url` key; such a key is an ordinary layout key.
 
+`site.pagesDir` is not a `pages` folder among the patterns, such as the starter's `src/patterns/pages/`: that one holds page-sized components shown in the workbench, while `site.pagesDir` holds the site's pages. A markdown file from outside the pages folder can be a page too, at the route [`site.pages`](/reference/configuration/#pages-from-other-folders) gives it.
+
 A file or folder name is lowercase letters, digits and hyphens, and a page's file ends in `.md`:
 
 A folder with another name
@@ -101,18 +103,43 @@ export default defineConfig({
 });
 ```
 
-`site.globals.navigations` holds named lists. An entry is one of three:
+`site.globals.navigations` holds named lists. An entry is one of four:
 
 `{ page, label? }`
 : A page, by its path in the pages folder. The label defaults to the page's title, else its route.
 
+`{ page, label?, children }`
+: A page that is a parent too: the page's link, with its children below it. `children` is a list of entries, or `"folder"`, which lists the folder's pages in their navigation order, so a page added to the folder appears with no change to the config.
+: `"folder"` works only on a folder's `index.md`, and is one level deep, as the navigation is: a subfolder is its `index.md`, a link with nothing below it. A page with `nav: false` is left out, and so is a draft in `pd build`.
+
 `{ href, label }`
-: A link: `http(s)://`, `mailto:` or a path from the root (`/…`, not `//host`). Never current.
+: A link: `http(s)://`, `mailto:` or a path from the root (`/…`, not `//host`). Never current, except an entry for the path of [Kiosk (component pages)](/reference/kiosk/), `site.kiosk.path`, which is current on the overview and on every component page. The component pages aren't in the pages folder, so this is how a navigation links them.
 
 `{ label, children }`
 : A group, nested to any depth.
 
-No other key is allowed. A layout gets each as `site.navigations.<name>`, resolved for the page: `{ label, route, current? }`, `{ label, href }` and `{ label, children, ancestor? }`. A name the skin lists and the config doesn't set is `null`.
+```ts
+export default defineConfig({
+  site: {
+    globals: {
+      navigations: {
+        footer: [
+          {
+            page: "guides/index.md",
+            children: "folder",
+          },
+          {
+            href: "/components/",
+            label: "Components",
+          },
+        ],
+      },
+    },
+  },
+});
+```
+
+No other key is allowed. A layout gets each as `site.navigations.<name>`, resolved for the page: `{ label, route, current? }`, `{ label, route, children, ancestor? }`, `{ label, href }` and `{ label, children, ancestor? }`. An entry with children above the page's own has `ancestor: true`. An entry can have both a `route` and `children`, so a layout that treats "has children" as "is a group" loses the parent's link. A name the skin lists and the config doesn't set is `null`.
 
 `partials/document` lists the names under `site.properties.navigations.properties`, each with a `description` or `title` at most; the shape of an entry is Pattern Dump's. A name in `required` must be set.
 
@@ -121,13 +148,22 @@ No other key is allowed. A layout gets each as `site.navigations.<name>`, resolv
 Each message starts with the entry's path, such as `site.globals.navigations.<n>[i].children[j]: `.
 
 An entry of no kind
-: `… needs "page", "href" or "children": an entry is one of { page }, { href, label } or { label, children }`.
+: `… needs "page", "href" or "children": an entry is one of { page }, { page, children }, { href, label } or { label, children }`.
 
 `page` and `href` together
 : `… has "page" and "href": …`.
 
 A link or group without a label
 : `… needs a "label"`.
+
+`"folder"` without a page
+: `….children is "folder", which lists a folder's pages: it needs the folder's index.md as "page", such as { page: "guides/index.md", children: "folder" }`.
+
+`"folder"` on a page that is not an `index.md`
+: `….children is "folder", which lists a folder's pages: it works only on a folder's index.md, and "<p>" is not one`.
+
+`children` that is neither
+: `….children must be a list of entries, or "folder" on a folder's index.md (got <value>)`.
 
 Another key
 : `…: "<k>" is not a key of a navigation entry: did you mean "<x>"?`.
