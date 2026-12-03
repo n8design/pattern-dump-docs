@@ -205,11 +205,17 @@ These are problems of the whole site: shown on every page, marked `data-pd-site`
 An old route that is a page
 : `<file>:<line>: redirectFrom "<r>" is the page <file>: a route can't both be a page and forward to one`.
 
+An old route that is a folder route's file
+: `<file>:<line>: redirectFrom "<r>" is the file of the route <folder>: list "<folder>" instead`, for `/guide/index.html`, which is the file of `/guide/`.
+
 An old route claimed twice
-: `… is also claimed by <file>: one old route forwards to one page`.
+: `… is also claimed by <file>: one old route forwards to one page`, with ` (as "<r>")` after the file when the other page writes it differently.
+
+An old route at the 404 page
+: `<file>:<line>: redirectFrom "<r>" is the site's 404 page, which Pattern Dump writes`.
 
 An old route Pattern Dump serves
-: `redirectFrom "<r>" is under <prefix>, which Pattern Dump serves itself`, under `/preview/`, `/_pd/`, `/assets/`, `/api/` or `/source/`; at or under a workbench on the same host, the workbench's message.
+: `redirectFrom "<r>" is under <prefix>, which Pattern Dump serves itself`, under `/preview/`, `/_pd/`, `/assets/`, `/api/`, `/source/` or `/_pagefind/`; at or under a workbench on the same host, the workbench's message.
 
 `redirectFrom` on the 404 page
 : `<path>:<line>: the 404 page can't have redirectFrom: it is served for every address that has no page`.
