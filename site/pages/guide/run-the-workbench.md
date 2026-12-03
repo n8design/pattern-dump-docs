@@ -123,7 +123,7 @@ The `Search:` line at startup comes with site search: the site's search finds pa
 
 ## Find your way around
 
-![The workbench with the Nav Rail on the left, a note component on the Stage in the middle, its documentation in the Inspector on the right, and the Console below the Stage.](/assets/screenshots/workbench-overview.webp "The four regions of the workbench, here on this site's own style guide: Nav Rail, Stage, Inspector and Console.")
+![The workbench with the Nav Rail on the left, a note component on the Stage in the middle, its documentation in the Inspector on the right, and the Dock below the Stage.](/assets/screenshots/workbench-overview.webp "The four regions of the workbench, here on this site's own style guide: Nav Rail, Stage, Inspector and Dock.")
 
 The workbench has four regions:
 
@@ -136,14 +136,16 @@ Stage
 : The preview of the component you select, or the gallery of a folder: its public components, each in a preview of its own. A component sits 1rem in from the Stage's edge, on its theme's background; a full layout or a partial fills it. `shell.inset` sets the space.
 
 Inspector
-: Three tabs. Docs shows the component's documentation, with live examples. Relationships shows what the component includes, what includes it, and which stylesheets style it. Audit holds the audit of every component and every variant, the same report `pd audit` writes.
+: Three tabs. Docs shows the component's documentation, with live examples. Relationships shows what the component includes, what includes it, and which stylesheets style it; for a layout of a site, it also lists the pages that render with it. Audit holds the audit of every component and every variant, the same report `pd audit` writes.
 
-Console
-: The Diagnostics tab lists what Pattern Dump finds in the component on the Stage, the accessibility checks that need a browser included; those run only while the tab is open. Messages from `pd dev` show in the Console too: a warning starts with `Warning: `, such as a data variant left out because it has no template to overlay, and an error is shown in red.
+Dock
+: Six tabs. Source shows the component's template, Data its `.json` file and Schema its `.schema.json` file; Data and Schema show only when the component has the file. Each has a button that copies it. HTML shows the markup the component renders. Diagnostics lists what Pattern Dump finds in the component on the Stage, the accessibility checks that need a browser included; those run only while the tab is open. The Console tab shows the messages from `pd dev`: a warning starts with `Warning: `, such as a data variant left out because it has no template to overlay, and an error is shown in red.
 
 The Nav Rail's viewport controls size the preview: Fit, Fit content, Mobile, Tablet and Desktop. Beside them, Full height switches the preview on the Stage between filling the Stage and being as tall as its content, for this view only. The choice is in the address, as `?layout=full` or `?layout=centered`, so a link shows the same view. It is dropped when you open another component, and nothing is saved. The [preview layout](/reference/component-files/#preview-layout) sets how a component is shown by default.
 
 The filters in the Nav Rail show or hide parts of the tree: Show private, Show deprecated and Show removed, and Show packages when the project uses pattern packages.
+
+Two buttons at the foot of the Nav Rail, under Interface, show and hide the Inspector and the Dock. The workbench keeps your choice in the browser. On a first visit in a wide window, both are open.
 
 Every view has its own address, so a link, a reload and the browser's Back button work. A Pattern Lab link, such as `/#/atoms/button`, opens the same view. An address that names no component or folder says so, and lists the closest matches.
 
@@ -151,7 +153,7 @@ The workbench opens with nothing on the Stage until you pick a component. To ope
 
 ## Switch themes
 
-The theme picker switches the previews between your themes, and only them: the Nav Rail, the Inspector and the Console keep their own look, which follows your system's light or dark setting. The starter has two, `light` and `dark`, and `light` is the default, set by `themes.default` in the config. A theme applies to the preview on the Stage and to every preview in a folder's gallery.
+The theme picker switches the previews between your themes, and only them: the Nav Rail, the Inspector and the Dock keep their own look, which follows your system's light or dark setting. The starter has two, `light` and `dark`, and `light` is the default, set by `themes.default` in the config. A theme applies to the preview on the Stage and to every preview in a folder's gallery.
 
 ![The theme picker open at the top of the Nav Rail, with a strip of swatches for each of three themes, and a button on the Stage.](/assets/screenshots/workbench-theme-picker.webp "The theme picker opens above Accessibility in the Nav Rail. This site's style guide has three themes; the starter has two.")
 
