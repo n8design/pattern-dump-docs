@@ -78,7 +78,7 @@ In a preview, themes are linked after the base layer and `assets.css`, before th
 
 A swatch value comes from compiled rules whose selector is exactly `[data-theme=<name>]`, quoted or not. `:root` and every other selector are not read. A theme that sets its values on `:root` alone shows no swatches unless it has a `.theme.json`.
 
-When `<name>.theme.json` exists beside the `.theme.scss`, it is the only swatch source, with the slots as its keys without `--` (`bodyBackground` for `--bodyBackground`). A slot missing from it shows no colour. A `.theme.json` that isn't valid JSON warns `[pd] extractThemeTokens: failed to parse <path>:` and the CSS is read instead.
+When `<name>.theme.json` exists beside the `.theme.scss`, it is the only swatch source, with the slots as its keys without `--` (`bodyBackground` for `--bodyBackground`). A slot missing from it shows no colour. A `.theme.json` that isn't valid JSON warns `[sass] extractThemeTokens: failed to parse <path>:`, followed by the parse error, and the CSS is read instead.
 
 After an edit of a theme's `.scss` in `pd dev`, its swatches are read again with the project's slots, also for a linked package's theme. An edit of a `.theme.json` alone doesn't refresh the swatches.
 
@@ -103,6 +103,58 @@ A component opened on the Stage while another theme than the default is picked i
 Code is highlighted with two fixed syntax themes, `pd-monokai-light` in light mode and `pd-mcm-dark` in dark mode, which are not configurable. Their colours decide each token's kind. A token carries the class `pd-code-<kind>`, where `<kind>` is `comment`, `string`, `keyword`, `storage`, `constant`, `value`, `tag`, `attribute`, `function`, `support`, `property`, `parameter` or `expression`, and plain text carries no class. The block is `<pre class="shiki">`, with no inline style.
 
 `/_pd/code.css` colours the tokens: it sets each kind's custom property, `--pd-code-<kind>`, on `:root` to `light-dark()` of Pattern Dump's light and dark colours, and colours `.shiki` with `--pd-code-text` and each `.pd-code-<kind>` with its property. All of it is in the cascade layer `pd-code`, so any rule of a site's wins: a site that wants its own colours sets the properties from its tokens. Pattern Dump links `/_pd/code.css` into a site page with a code block, as its first stylesheet, before the skin's head, and `pd build` writes it into the site's `_pd/`, with or without the workbench. The workbench links it too, and its code-block ground keeps the syntax themes' own background colours.
+
+What each kind colours:
+
+`text`
+: Everything else: the block's own colour, on `.shiki`, since its tokens carry no class.
+
+`comment`, `string`
+: Comments and strings.
+
+`keyword`
+: Keywords, such as `import`, `return`, `if` and a Handlebars `#each`.
+
+`storage`
+: Declarations, such as `const`, `function` and `interface`.
+
+`constant`
+: Numbers, `true` and `null`.
+
+`value`
+: CSS keyword values, such as `auto`, `none` and `system-ui`.
+
+`tag`, `attribute`
+: HTML tag names and attribute names.
+
+`function`
+: Function, class and type names.
+
+`support`
+: CSS property names and built-in types.
+
+`property`
+: JSON keys.
+
+`parameter`
+: A function's parameters.
+
+`expression`
+: A Handlebars `{{expression}}`.
+
+A site sets the kinds from its own tokens, and a kind it leaves alone keeps Pattern Dump's colour:
+
+```scss
+:root {
+  --pd-code-keyword: var(--color-code-keyword);
+  --pd-code-string: var(--color-code-string);
+  --pd-code-comment: var(--color-code-comment);
+}
+```
+
+The file colours tokens only: the block's background, padding and font are the skin's (`pre.shiki`, `.shiki-container`).
+
+Light and dark follow the page's `color-scheme`. The defaults are `light-dark()` pairs, so they take the dark colours where the page, or the block, has `color-scheme: dark`. A light and dark toggle must set `color-scheme` as well as its own attribute, such as `[data-theme="dark"] { color-scheme: dark; }`: a toggle that only switches the skin's colours leaves the code in the colours of the page's `color-scheme`. A site whose code blocks are dark in both modes gives them `color-scheme: dark`, or sets the properties from its dark tokens.
 
 Pattern Dump's default colours reach 4.5:1 contrast against its own block grounds, in the workbench and on site pages that keep the defaults. On a site that sets its own values, those decide.
 
