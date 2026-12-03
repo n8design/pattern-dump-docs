@@ -71,6 +71,15 @@ Every finding has a kind, written in capitals, which tells you what to fix:
 `STYLE_BORROWED`
 : An info: the template uses a class another component owns without including it, as in the picture above.
 
+`PROPERTY_UNDECLARED`
+: A warning: a rule reads a custom property without a fallback, and no stylesheet or theme declares it. Give it a fallback, declare it, or list it in `styles.allowProperties` when a script or the site sets it.
+
+`INLINE_STYLE`
+: A warning: a `style` attribute in the template sets something other than custom properties. An inline style is the component's API, such as `style="--dialog-width: 75vw"`; the rest belongs in the stylesheet.
+
+`CLOSED_DIALOG`
+: An info: the component renders only closed dialogs, so its preview is empty. Give its data an open state to show it.
+
 No findings means no defects a machine can find without a browser, not that a component is fully accessible or correct. Colour contrast, for one, needs a rendered page.
 
 ## Run `pd audit`
@@ -92,7 +101,7 @@ Per component
 Scope
 : What the audit covers and what it doesn't.
 
-The audit leaves out three things the Diagnostics tab shows: `STYLE_BORROWED`, the accessibility checks that need a browser, and a misplaced layout marker. A quarantined component is in it, as an entry with its `HANDLE_COLLISION` error.
+The audit leaves out four things the Diagnostics tab shows: `STYLE_BORROWED`, `CLOSED_DIALOG`, the accessibility checks that need a browser, and a misplaced layout marker. `PROPERTY_UNDECLARED` warnings aren't among its findings either: the report lists them after the findings, with their own total, outside the defect count. A quarantined component is in it, as an entry with its `HANDLE_COLLISION` error.
 
 After the report come the audit's own lines:
 
