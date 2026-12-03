@@ -61,9 +61,25 @@ An image with a title on a line of its own, `![Alt](/assets/photo.jpg "Caption")
 
 ### Dark versions
 
-A file named `<name>-dark.<ext>` next to an image, from the assets or beside the page, makes the image a `<picture>`. Its `<source media="(prefers-color-scheme: dark)">` holds the dark file, in the same widths as WebP variants for a raster image, with its own `width` and `height`. The light image is the `<img>`. With a caption, the `<figure>` wraps the `<picture>`. `pd build` writes the variants of both. A `-dark` file named in the markdown itself shows alone.
+A file named `<name>-dark.<ext>` next to an image, from the assets or beside the page, makes the image a `<picture>`. Its `<source media="(prefers-color-scheme: dark)">` holds the dark file, in the same widths as WebP variants for a raster image, with its own `width` and `height`. The light image is the `<img>`. With a caption, the `<figure>` wraps the `<picture>`. `pd build` writes the variants of both. A `-dark` file named in the markdown itself shows alone. Dark versions, and the lazy `sizes="auto, <sizes>"`, are for images in a page's markdown only, not for an image a layout writes with `pd-image`.
+
+### Lazy images and the skin's rule
+
+A lazy image's `sizes` starts with `auto`: the browser picks the variant for the width the image is laid out at, so it never fetches more than the column needs. Chrome and Edge 126 and later, and Firefox 150 and later, support it. Other browsers skip `auto` and use the sizes after it, so those must still be right.
+
+The `width` and `height` attributes set an image's aspect ratio. For an image to shrink with its column and keep that ratio, the skin needs a rule such as this one, which the starter's skin has, and the same for `.doc-image`, a symbol image:
+
+```css
+img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+```
 
 ### Problems
+
+A file in the pages folder that is neither a page nor an image
+: `<file> is not a page or an image: only .md files and images (PNG, JPEG, GIF, WebP or SVG) belong in the pages folder (other files go in the project's assets)`.
 
 An image without alt text
 : `the image <src> has no alt text: write what it shows between the brackets; a decorative image goes in through a component, with alt=""`. Any markdown image, not only those from the assets.
@@ -139,6 +155,8 @@ A source that can't be used
 A caption on an image that isn't alone
 : `: a caption needs the image on a line of its own`.
 
+A symbol image shows on site pages only. In a component's docs in the workbench, it shows `[image #<name> · symbol images show on site pages only, not in the workbench's docs yet]` in its place.
+
 ### The standalone file
 
 Each symbol is also served as a file of its own at `/_pd/symbols/<name>.svg`, and `pd build` writes it as `_pd/symbols/<name>.svg`. The file declares each `--color-*` token the symbol uses on `:root`, the light values first, then the dark ones in `@media (prefers-color-scheme: dark)`. `currentColor` becomes `var(<token>)`, the token that `assets.symbols.currentColor` names.
@@ -147,6 +165,12 @@ Each symbol is also served as a file of its own at `/_pd/symbols/<name>.svg`, an
 : The colour token `currentColor` becomes in the standalone file: a name such as `--color-text`, the default. Else: `"assets.symbols.currentColor" must be a colour token's name, such as "--color-text"`.
 
 The token values come from the compiled base layer, `/_pd/base.css`, never from Sass: the `--color-*` declared on `:root` or `html`, `light-dark(a, b)` as light `a` and dark `b`, and the dark values in `@media (prefers-color-scheme: dark)`. A token the base layer doesn't have: `<token> is not in the base layer`; one it can't resolve: `<token> can't be resolved from the base layer: <why>`. The route then answers 500, and `pd build` stops.
+
+Where only an image file can be shown, such as a README on GitHub, point at the standalone file by its full address on the published site:
+
+```md
+![How a page is built from its layout](https://example.com/_pd/symbols/flow.svg)
+```
 
 ## Variants and encoding
 
