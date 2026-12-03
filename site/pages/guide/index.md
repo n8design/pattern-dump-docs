@@ -19,6 +19,8 @@ This guide takes you from there, one step per page. Read it in order: each step 
 - **npm.** `pd init` runs `npm install` for you, unless you tell it not to.
 - **git, if you want a repository.** Outside an existing repository, `pd init` offers to create one. If `git init` fails, Pattern Dump says so and sets the project up anyway.
 
+Pattern Dump is tested on macOS and Linux. It works on Windows, but isn't tested there.
+
 ## The commands
 
 Pattern Dump is one npm package, `pattern-dump`, with one command-line tool, `pd`. `npx pattern-dump@latest` runs it before you have a project, and `npx pd` inside one. The guide uses four of its commands:
