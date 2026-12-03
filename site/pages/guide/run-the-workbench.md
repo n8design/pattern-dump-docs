@@ -31,6 +31,37 @@ The `dev` script that `pd init` wrote runs `pd dev`. When it is ready, it prints
 
 `pd dev` clears the screen once at start, so npm's own lines stay in the scrollback above it. The first line names the version and the address, and each line after it starts with where it comes from, such as `[sass]` or `[site]`. The last line counts the components `pd dev` found, variants not included: the starter's four (the button, the search field, its input and the example page) and the site's 26 (seven components, eleven layouts, four partials and four views).
 
+Each source has its label:
+
+`[ts]`
+: Scripts: `globalScripts`, `requireScript`, and a package's TypeScript helpers it skipped.
+
+`[sass]`
+: Stylesheets, themes and the base layer.
+
+`[components]`
+: Templates, data, docs, helpers, pattern packages, handle collisions and render errors.
+
+`[reload]`
+: The file watcher itself, a reload with no single source, and a change to the config.
+
+`[site]`
+: The site: its address, pages, mounts and search.
+
+`[images]`
+: Images, symbols and hidden asset folders.
+
+`[audit]`
+: The audit, when a request had to wait for it.
+
+`[mcp]`
+: The MCP server's address.
+
+`[pd]`
+: The workbench's address, `Ready in`, the config and request errors.
+
+In a terminal that shows colour, `[ts]` is blue, `[sass]` magenta, `[components]` cyan and `[reload]` orange, and a warning's text is yellow and an error's red. Node decides whether there is colour, from the terminal and the variables `FORCE_COLOR` and `NO_COLOR`.
+
 Open the workbench at `http://pd.localhost:4000/` in a browser. `pd dev` listens on `127.0.0.1` only, so only your own machine reaches it.
 
 ### Ports
@@ -80,6 +111,14 @@ With a site, as in this project, one `pd dev` runs both, told apart by host name
 `http://mcp.localhost:4000/`
 : The MCP server, where an agent such as Claude Code asks about your project: what a component accepts, where it is used, what a change reaches. `http://localhost:4000/mcp` is the same server, for a client that doesn't resolve `*.localhost` names. [MCP server](/reference/mcp/) shows how a client connects.
 
+Chromium and Firefox resolve `*.localhost` names themselves. Safari asks the system, which can answer with the IPv6 address `::1` first, where `pd dev` doesn't listen. If a `*.localhost` address doesn't load in Safari, add the names to `/etc/hosts`, with your `site.host` in place of `live.localhost` if you set one:
+
+```txt
+127.0.0.1  live.localhost pd.localhost mcp.localhost
+```
+
+This concerns `pd dev` only: a built site has a host of its own.
+
 The `Search:` line at startup comes with site search: the site's search finds pages once `pd build` has indexed them. A project without a site prints `[pd] Workbench: http://localhost:<port>/` in place of the `Website:` and `Workbench:` lines, and `live.localhost` is not one of its names.
 
 ## Find your way around
@@ -102,11 +141,17 @@ Inspector
 Console
 : The Diagnostics tab lists what Pattern Dump finds in the component on the Stage, the accessibility checks that need a browser included; those run only while the tab is open. Messages from `pd dev` show in the Console too: a warning starts with `Warning: `, such as a data variant left out because it has no template to overlay, and an error is shown in red.
 
+The Nav Rail's viewport controls size the preview: Fit, Fit content, Mobile, Tablet and Desktop. Beside them, Full height switches the preview on the Stage between filling the Stage and being as tall as its content, for this view only. The choice is in the address, as `?layout=full` or `?layout=centered`, so a link shows the same view. It is dropped when you open another component, and nothing is saved. The [preview layout](/reference/component-files/#preview-layout) sets how a component is shown by default.
+
+The filters in the Nav Rail show or hide parts of the tree: Show private, Show deprecated and Show removed, and Show packages when the project uses pattern packages.
+
+Every view has its own address, so a link, a reload and the browser's Back button work. A Pattern Lab link, such as `/#/atoms/button`, opens the same view. An address that names no component or folder says so, and lists the closest matches.
+
 The workbench opens with nothing on the Stage until you pick a component. To open it on one, name the component in the config as `shell.start`, such as `layouts/home`. The [configuration reference](/reference/configuration/#workbench) has the key.
 
 ## Switch themes
 
-The theme picker switches the previews between your themes. The starter has two, `light` and `dark`, and `light` is the default, set by `themes.default` in the config. A theme applies to the preview on the Stage and to every preview in a folder's gallery.
+The theme picker switches the previews between your themes, and only them: the Nav Rail, the Inspector and the Console keep their own look, which follows your system's light or dark setting. The starter has two, `light` and `dark`, and `light` is the default, set by `themes.default` in the config. A theme applies to the preview on the Stage and to every preview in a folder's gallery.
 
 ![The theme picker open at the top of the Nav Rail, with a strip of swatches for each of three themes, and a button on the Stage.](/assets/screenshots/workbench-theme-picker.webp "The theme picker opens above Accessibility in the Nav Rail. This site's style guide has three themes; the starter has two.")
 
