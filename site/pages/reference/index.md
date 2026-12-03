@@ -8,6 +8,7 @@ order: 6
 - [Configuration](/reference/configuration/): every key of `pattern-dump.config.ts`.
 - [Themes](/reference/themes/): theme files, the switch modes, swatches, themes on site pages.
 - [Search and SEO](/reference/search-and-seo/): site search, head tags, link-preview and social images, JSON-LD, sitemap.xml, robots.txt, llms.txt.
+- [Kiosk (component pages)](/reference/kiosk/): a documentation page per component, written into the site: `site.kiosk`, sections, the layouts, the markup.
 - [Feeds](/reference/feeds/): Atom and RSS feeds for dated folders and the site, their addresses, entries and head links.
 - [Collections and queries](/reference/collections-and-queries/): collections, entries, sort, listing views, cards and query options.
 - [Command line](/reference/cli/): every `pd` command, with its options, messages and exit codes.
