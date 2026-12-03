@@ -65,7 +65,7 @@ The input check is there because a build takes a while. Pattern Dump notes your 
 
 `pd audit` checks your components, and only them, without starting a server. Its renderer has the same setup as the dev server's: the same components, pattern packages, helpers, global data and themes. It runs the sweep of the workbench's Audit tab, so both find the same. Site pages are checked by `pd build`.
 
-The report is printed and written as `diagnostics-report.<format>` (`md`, `txt` or `json`) to a folder outside your project. `pd audit` fails when a finding is an error, or with `--strict` when there is any finding.
+The report is printed and written as `diagnostics-report.<md|txt|json>`, for `--format md`, `text` or `json`, to a folder outside your project. `pd audit` fails when a finding is an error, or with `--strict` when there is any finding.
 
 ## Where your files come in
 
