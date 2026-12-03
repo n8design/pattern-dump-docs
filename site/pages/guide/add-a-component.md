@@ -79,15 +79,15 @@ The block between the two `---` lines holds the metadata, and only that block is
 : One line, shown with the component.
 
 `status`
-: `draft`, `stable` or `deprecated`. Any other value, or none, is `draft`.
+: `draft`, `stable`, `deprecated` or `removed`. Any other value, or none, is `draft`. A removed component is no longer shipped, but stays documented until you delete it.
 
 `deprecated-use`
-: One line: what to use instead of a deprecated component.
+: One line: what to use instead of a deprecated or removed component.
 
 `visibility`
-: `public` or `private`. A private component is marked private in the tree and left out of folder galleries.
+: `public` or `private`. A private component is marked private in the tree and left out of folder galleries. A Pattern Lab `hidden: true` reads as `private`, and a Pattern Lab `state:` as a status.
 
-The block can also hold `order`, `preview`, `requireScript` and `requireAssets`, for the order in the tree, how the Stage frames the component, and the behaviour scripts and SVG symbol sets it loads.
+The block can also hold `order`, `preview`, `requireScript` and `requireAssets`, for the order in the tree, how the Stage frames the component, and the behaviour scripts and SVG symbol sets it loads. `kiosk`, `kiosk-section` and `slug` give the component a page in [Kiosk (component pages)](/reference/kiosk/).
 
 ### Live examples and source
 
