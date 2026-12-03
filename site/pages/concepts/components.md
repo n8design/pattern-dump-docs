@@ -105,7 +105,7 @@ A component inside another
 : A property with `x-pd-component` takes child tags of the component it names, and that component must have a schema.
 
 A card
-: `x-pd-card` names the component each page in a listing is checked against. It needs a schema too, and may declare only the fields Pattern Dump fills for a listed page, such as `route` and `title`.
+: `x-pd-card` names the component each page in a listing is checked against. It needs a schema too. It declares which of the fields Pattern Dump fills for a listed page it shows, such as `route` and `title`. It may declare fields of its own too: each listed page fills them from its front matter, as keys its layout declares.
 
 A layout
 : A page's frontmatter is checked against its layout's schema: every key a page sets, apart from those Pattern Dump reserves, must be declared there. Nothing is inferred from the layout's sample data.
