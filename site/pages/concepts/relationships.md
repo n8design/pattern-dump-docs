@@ -126,3 +126,5 @@ An include is also how a component says it needs another one's styles. A templat
 - `pd describe`, `pd affected` and `pd graph` on the command line ([Command line](/reference/cli/#pd-describe)).
 - The MCP server, for an agent ([MCP server](/reference/mcp/)).
 - `api/graph.json` in the workbench `pd build` writes ([Build output](/reference/build-output/#the-workbenchs-files)).
+
+`api/graph.json` is public at that path. A release may add a value to any of the graph's lists of values, such as its kinds of node and edge, without raising its version: a reader ignores the values it doesn't know.
