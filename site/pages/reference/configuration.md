@@ -90,6 +90,10 @@ An object. Default `{ strategy: "parallel", dir: "<sourceDir>/styles" }`.
 : A string or a list, relative to `styles.dir`. No default.
 : Only these files are compiled. Without it, every `.scss` under `styles.dir` not starting with `_` is compiled.
 
+`styles.allowProperties`
+: A list of strings: names, or a prefix ending in `*` (`"--dialog-*"`). Default `[]`.
+: Custom properties a component may read without a fallback that no stylesheet or theme declares: ones a script sets, or the site that uses the design system. Any other is a [`PROPERTY_UNDECLARED`](/reference/diagnostics/#kinds) warning on the component and in `pd audit`. Kiosk (component pages) lists these under "Adjust with". `site.checks.allowProperties` is the same for the site's own pages.
+
 ## Base layer
 
 `documentBase`
@@ -97,6 +101,17 @@ An object. Default `{ strategy: "parallel", dir: "<sourceDir>/styles" }`.
 : Turns on the base layer, `/_pd/base.css`, which is linked first in every preview. It is linked when the project's list is not empty, or when a package used with its styles declares a non-empty `styles.documentBase`.
 : An entry that matches no file warns at startup: `[sass] documentBase "<entry>" matches no stylesheet in <dir>`. For a package's entry the warning ends with ` (<package>)`.
 : Base-layer rules that no component owns and the list doesn't name are summed up in one line at startup. `BASE-LAYER.generated.md` in the scratch folder lists each file that has such rules, with the number of them, most first. It is rewritten at every start.
+
+Each source has a base layer of its own: the project's at `/_pd/base.css`, and a pattern package's at `/_pd/base/<package name>.css`. A document links only the ones it needs, in cascade order: packages first and the project last, except that a site page links the skin's last.
+
+An example, a component's preview
+: The base layer of the component's source, of the sources of what it includes, and of every source whose base layer declares a custom property its stylesheets read. A source with no components, such as a package of tokens and resets, is linked in every example. The site skin's base layer, of the source of the site's `page` layout, never is, unless the component is the skin's own.
+
+A site page
+: The base layer of the skin, last, and of every source whose components the page renders: its layout and what that includes, the components it places, and the owners of the classes its markup uses. With them come the sources whose base layer declares a custom property those components read, unless the skin's base layer declares it too. So a design system's base layer reaches only a page that shows one of its components.
+
+A page of Kiosk (component pages)
+: Only the sources its layout and the components it places come from, so the design system's base layer never reaches it. Its examples link their own, as every example does.
 
 ## Themes
 
@@ -220,6 +235,10 @@ A raster image in an image slot is written as WebP variants. A raster image in a
 : The component the workbench opens at its root, in `pd dev` and in the static build. The root's address is replaced by the component's, so Back leaves the workbench. Without the key, the root opens on nothing.
 : An id the project doesn't have stops `pd dev` and `pd build`: `"shell.start": there is no component "<id>"`, followed by `: did you mean "<id>"?` when one is close.
 
+`dev.clearScreen`
+: True or false. Default `true`.
+: `pd dev` clears the terminal once when it starts, then prints its start line. Only the visible screen is cleared: earlier output stays in the scrollback. It never clears in a pipe, with `CI` set or with `TERM=dumb`. `false` keeps what the terminal showed. `pd dev --no-clear-screen` and `--clear-screen` override the key.
+
 `shell.inset`
 : A number of rem from 0 to 8. Default `1`.
 : The space around a component on the Stage, `0` for none. A full layout and a partial get none. The frame takes the page's background, so the space shows the theme's ground.
@@ -327,6 +346,10 @@ The keys `site` accepts:
 - `checks`
 - `feeds`
 - `mounts`
+- `pages`
+- `kiosk`
+- `organization`
+- `authors`
 
 `site.pagesDir`
 : A string.
@@ -510,7 +533,7 @@ An alias claimed twice
 
 `site.feeds`
 : `true`, `false` or an object of the feeds' settings. Off when it is left out.
-: Each folder whose `index.md` has `sort: date` gets a feed of its newest pages, and the site a feed across them. A feed needs `site.url`, and a site with `site.index: false` has none. `true` turns them on with the defaults, an object with its settings. [Feeds](/reference/feeds/) has what each feed holds, its file and its address.
+: Each folder whose `index.md` has `sort: date` gets a feed of its newest pages, and the site a feed across them. A feed needs `site.url`, and a site with `site.index: false` has none. `true` turns them on with the defaults, an object with its settings. Since Atom is the default format and an Atom feed needs an author, `true` alone is refused: `"site.feeds.author.name": an Atom feed needs an author: set site.feeds.author to { name: "<who writes the site>" }, or format: "rss"`. Give `site.feeds.author`, or `format: "rss"`. [Feeds](/reference/feeds/) has what each feed holds, its file and its address.
 : Any other value: `"site.feeds" must be true, false, or an object of the feeds' settings, such as { author: { name: "The team" } }`.
 
 The object takes these keys:
@@ -580,6 +603,58 @@ Two mounts at one route
 
 A mount at the workbench's path, or inside it
 : `"site.mounts[<i>].to": "<to>" is the workbench's path, site.workbenchUrl "<url>": publish the mount at another route, or give the workbench another address`, with `is inside the workbench's path` for a route under it. It applies when the workbench is on the site's host.
+
+### Pages from other folders
+
+`site.pages`
+: A list of `{ from, route, title, layout, headingOffset }`, with `from`, `route` and `title` required in each. No default.
+: Markdown files outside `site.pagesDir`, such as a package's `CHANGELOG.md`, each a page of the site without a copy. The page counts as the file its route names in the pages folder: the navigation, declared navigations, the folder's `index.md` and its `childLayout` treat it as that file.
+
+`site.pages[].from`
+: A string: a markdown file relative to the project's root, such as `"../core/CHANGELOG.md"`.
+: The file has no front matter of its own: its entry is its front matter.
+
+`site.pages[].route`
+: A string: the page's route, below the site's root, starting and ending with `/`, each segment lowercase letters, digits and hyphens, such as `"/changelog/core/"`.
+
+`site.pages[].title`, `site.pages[].layout`
+: Strings: the page's `title`, and its `layout` when it names one.
+
+`site.pages[].headingOffset`
+: A whole number from 1 to 5. No default.
+: Moves every heading of the file down that many levels before the anchors are set. With `1`, `#` is an `<h2>`, so the layout's title stays the page's one `<h1>`.
+
+The page's dates come from the git history of its file, in the repository that holds it. `pd dev` reloads the page when the file changes. In the messages, `<i>` is the entry's place in the list, from 0, and `<from>` its file as the config writes it.
+
+A file in the pages folder
+: `site.pages[<i>] (<from>): the file is in the pages folder, so it is a page already: site.pages is for files outside it`.
+
+A page at that route already
+: `<path> and site.pages[<i>] (<from>) are both the page at <route>`.
+
+No file
+: `site.pages[<i>] (<from>): there is no file <file>`.
+
+A file with front matter
+: `site.pages[<i>] (<from>): the file starts with a frontmatter block (its first line is ---), and a page from site.pages takes its frontmatter from its entry: remove the block from the file, or move the file into the pages folder`.
+
+### Component pages
+
+`site.kiosk`
+: `{ path, sections, components, slugs }`, with `path` required. No default.
+: Kiosk (component pages): `pd build` writes a documentation page for every chosen component, and an overview of them, under `path`. [Kiosk (component pages)](/reference/kiosk/) has every key, what a page shows and the problems.
+
+### Organisation and authors
+
+`site.organization`
+: `{ name, url, logo, profiles }`, with `name` required. No default.
+: The organisation behind the site, written as an `Organization` in the home page's [JSON-LD](/reference/search-and-seo/#json-ld), and the `publisher` of every article. `url` is an absolute http(s) URL, the site's address when left out. `logo` is a raster image in the assets, as `site.image` is: `site.organization.logo: <message>` stops the home page when it isn't there. `profiles` is a list of absolute http(s) URLs, written as `sameAs`.
+
+`site.authors`
+: An object: each key names an author, and its value is `{ name, url }`, with `name` required. No default.
+: The people a page may name with `author:`. A key is lowercase letters, digits and hyphens. An article names its author as a `Person` in its JSON-LD, with `url` when the config gives one, and a layout gets the author as [`page.author`](/reference/layouts/#page-data).
+
+Nothing is made up: without `site.organization` there is no organisation, a page that names no author has none, and without `site.url` there is no JSON-LD at all.
 
 ### Checks
 
