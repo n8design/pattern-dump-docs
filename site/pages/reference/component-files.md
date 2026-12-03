@@ -89,16 +89,22 @@ Its metadata is read from the `---` block at its top only: a `key:` line in the 
 : One line of free text, shown with the component.
 
 `status`
-: `stable`, `deprecated` or `draft`. Any other value, or none, is `draft`.
+: `draft`, `stable`, `deprecated` or `removed`. Default `draft`, also for a value Pattern Dump doesn't know.
+: A deprecated component is still shipped and rendered. A removed one is no longer shipped, and stays documented until the component is deleted. Name the replacement of either in `deprecated-use`.
+: A Pattern Lab `.md` with `state:` and no `status:` keeps its state: `inprogress` and `inreview` read as `draft`, `complete` as `stable`.
 
 `deprecated-use`
-: One line of free text, shown with the component.
+: One line of free text: what to use instead of a deprecated or removed component, shown with it.
 
 `visibility`
 : `public` or `private`; any other value is ignored. A private component is marked private in the tree and left out of folder galleries.
+: Pattern Lab's `hidden: true` reads as `visibility: private`, and `pd dev` says so once for the project: `[components] <file>: "hidden: true" is read as "visibility: private", Pattern Dump's name for it (said once for the project, other files may use it too).`
 
 `order`
 : A number that ranks the component among its siblings. See [Folders](#folders).
+
+`kiosk`, `kiosk-section`, `slug`
+: The component's page in [Kiosk (component pages)](/reference/kiosk/#the-md-keys): whether it has one, the section it is listed in, and its URL segment.
 
 `preview`
 : `centered` or `full`: how the component is previewed. See [Preview layout](#preview-layout).
@@ -174,6 +180,10 @@ How a component is previewed, `centered` or `full`, is decided in this order, a 
 2. `preview:` in the top-level folder's `index.md`;
 3. `x-pd-preview` in the component's schema;
 4. `preview:` in the component's `.md`. An invalid `x-pd-preview`, or a schema that isn't valid JSON, leaves the earlier one.
+
+The workbench's Full height button overrides it for one view, with `?layout=full` or `?layout=centered` in the address. [Run the workbench](/guide/run-the-workbench/#find-your-way-around) shows it.
+
+A component whose render is nothing but closed `<dialog>` elements has an empty preview: Pattern Dump never opens a dialog. Its Diagnostics tab says so, `CLOSED_DIALOG`, and the data can open it with the `open` attribute, in a variant of its own if the closed one should stay.
 
 ## Stylesheets
 
