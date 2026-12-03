@@ -26,7 +26,11 @@ npm run audit
 npm run build
 ```
 
-A release can check more than the one before. An audit or a build that passed can fail after an upgrade, in CI too, and the messages say what to change.
+## What 1.x promises
+
+Within 1.x, a valid input never starts to fail the build. New checks arrive as warnings, and become errors only in a major release or when you opt in. An upgrade from one 1.x release to another can add warnings, never errors, to a project that built before.
+
+The promise covers what you write and what a skin relies on: the config keys, front matter, schemas and templates the reference documents, and the names it tells a skin to style. Those names include the `component-` classes of Kiosk (component pages), the workbench's addresses `<workbench>/<id>`, `#<variant>` and `?theme=`, and the search index's fields. It does not cover the workbench's view parameters (`?vp=`, `?layout=` and `?cvd=`), or the wording of messages, which can change in any release: a script should not match a message's text. Config, site and build errors have no error codes in 1.0.
 
 ## Upgrading to 1.0
 
