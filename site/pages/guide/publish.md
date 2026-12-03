@@ -38,6 +38,8 @@ then the workbench's steps, and a summary that says where each part went:
 
 `pd build` exits with 0 when it has written everything. When it stops, it prints `[pd] Error:` with why, exits with 1, and leaves the earlier output as it was.
 
+To look at the build on your machine, serve the folder over HTTP, such as with `python3 -m http.server` in `site/`. Opening its `index.html` from the disk doesn't work: the workbench loads its data with `fetch`, which browsers block for files opened from the disk.
+
 ## What the build refuses
 
 Every check runs before anything is written, and each one stops the build with `so nothing was written:` and a line per problem. The ones you meet first:
@@ -105,6 +107,15 @@ With `site.url` set, every page gets its canonical address, link previews and JS
 
 Any host that serves static files can serve the site: publish `site/` at the root, and `dist/` under `workbench/`, as the workflow's `_site/` folder has them. The site has a `404.html` for addresses that have no page, and both folders have an empty `.nojekyll`.
 
+The host serves each folder at the path it was built for, and a folder's `index.html` for the folder's address, which every static host does by default. It needs no rewrite rules: every page has its own file. On Netlify, Vercel or Cloudflare Pages, the build command is `npm run build`, and the folder to publish is the one that holds both outputs. A host setting that sends every unknown address to `index.html`, as for a single-page app, is off. On nginx, a `location` block serves a folder and its `index.html`:
+
+```nginx
+location / {
+    root /var/www/_site;
+    try_files $uri $uri/ =404;
+}
+```
+
 The site gets a `robots.txt` when it is at the root of its host. Under a path, it gets none, since crawlers read `robots.txt` only at a host's root, and the build prints the lines to add to the host's own.
 
 ## On a host without Chromium
@@ -143,6 +154,25 @@ export default defineConfig({
 ```
 
 `pd build` copies the folder into the site as it is, and `pd dev` serves it from disk, so a rebuild of the other tool shows on the next reload. The other tool's build runs first: `pd build` stops when the folder is missing, and when one of its files would take the place of one the site writes. [Navigation and routes](/reference/navigation-and-routes/#mounts) has the routes, and [Build output](/reference/build-output/#mounts) what stops the build.
+
+## When something is wrong
+
+A blank page, with errors about `fetch` or CORS
+: The build was opened from the disk. Serve the folder over HTTP.
+
+A page without its styles, and `_pd/` files that answer 404
+: The output is served at another path than the one it was built for. Build again with the path it is served at (`build.basePath` or `--base` for the workbench, `site.url` for the site). On GitHub Pages, check that `.nojekyll` was published: without it, GitHub drops every folder whose name starts with `_`.
+
+A preview that shows a second workbench inside it
+: The host sends missing files to `index.html`. Turn that rewrite off: every route has its own page.
+
+Old content
+: Build again. The site is a snapshot, and nothing changes on its own.
+
+A build that takes long on a large design system
+: Most of the time goes into the checks of each component. `--no-audit` skips the audit of every component.
+
+[Build output](/reference/build-output/#refused-folders) has the folders a build refuses.
 
 ## Two projects in one repository
 
