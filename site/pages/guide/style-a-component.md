@@ -35,6 +35,8 @@ Every `.scss` file under `src/styles/` whose name doesn't start with `_` is comp
 
 The colours are custom properties, which the themes set further down. Each `var()` has a fallback, as in the starter's styles, so the badge stays readable where no theme applies: a preview's `<body>` carries `data-theme` only when there is a default theme, or a known `?theme=` in its address.
 
+A `style` attribute in a template sets custom properties only, such as `style="--badge-gap: 0.5rem"`: that is the component's API, a value its stylesheet reads. A `style` attribute that sets anything else, such as `style="width: 300px"`, is an `INLINE_STYLE` warning on the component, since that styling belongs in its stylesheet.
+
 ### Which component owns a class
 
 A class belongs to the rule that defines it: a rule whose selector is the class on its own, such as `.badge`, `.badge:hover` or `.badge.is-active`. A rule that uses it in context, such as `.card .badge`, only mentions it. When two rules define a class, a component's wins over the base layer's, and otherwise the first one does.
