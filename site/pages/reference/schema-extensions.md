@@ -52,7 +52,7 @@ A component's schema, `<name>.schema.json`, is JSON Schema, with keys of Pattern
 : On a property whose `type` is `"string"`, or a list that includes it: `{ "widths": [...], "sizes": "..." }`, the image slot that `{{pd-image}}` fills. `widths` are whole numbers above 0, in rising order; `sizes` is text without `"`; no other keys. Else: `x-pd-image must be { "widths": [...], "sizes": "..." }: widths whole numbers above 0 in ascending order, sizes the <img> sizes value (with no double quote)`, or `x-pd-image is only for a string property: the path of an image in the assets`. See [Images](/reference/images/#image-slots).
 
 `x-pd-query`
-: On a sub-key of a layout's `page`: an object whose keys are among `pages`, `collections`, `categories`, `tags`, `match`, `sort`, `order`, `limit` and `view`, with `view` naming a component in `views/`. The values are checked against the site. See [Collections and queries](/reference/collections-and-queries/#queries).
+: On a sub-key of a layout's `page`: an object whose keys are among `pages`, `collections`, `categories`, `tags`, `where`, `match`, `sort`, `order`, `limit` and `view`, with `view` naming a component in `views/`. `where` keeps the pages whose front matter has the values it names, and only the layout sets it. The values are checked against the site. See [Collections and queries](/reference/collections-and-queries/#queries).
 
 `x-pd-regions`, `x-pd-toc`
 : On a layout's `page.regions`, which may hold only these two and `description`. `x-pd-regions` is a list of names, lowercase letters, digits and hyphens starting with a letter, with no repeats and none of `header`, `footer`, `nav` and `main`; `x-pd-toc` is `true` or `false`. See [Layouts](/reference/layouts/#regions).
