@@ -11,6 +11,7 @@ dist/                    the workbench, for build.basePath
 ├── api/                 each component's details, as JSON
 ├── assets/              your asset folders
 ├── preview/             one document per component and variant
+├── source/              each component's highlighted markup and data
 ├── <component id>/      one page per component and folder in the tree
 ├── .nojekyll
 └── robots.txt
@@ -53,7 +54,10 @@ A folder that contains the project
 : `pd build: --out <dir> would contain the project itself: choose a folder inside or beside it, like ./dist`, and `pd build: site.outDir <dir> would contain the project itself…` for the site.
 
 A folder that overlaps one Pattern Dump reads
-: `pd build: --out <dir> overlaps <kind> <source>, which Pattern Dump reads: choose another folder` when the workbench is built, and `pd build: site.outDir <dir> overlaps <kind> <source>, which Pattern Dump reads: choose another folder` for the site. Both folders are checked against everything Pattern Dump reads: the patterns, styles, data, scripts, theme, asset and pages folders, the helpers file or folder, and the site's head file. With `site.socialImages`, the social images folder is one of them, and so is each folder of `site.mounts`. `<kind>` says which one, such as `the data folder` or `the mounted folder <from> (site.mounts)`.
+: `pd build: --out <dir> overlaps <kind> <source>, which Pattern Dump reads: choose another folder` when the workbench is built, and `pd build: site.outDir <dir> overlaps <kind> <source>, which Pattern Dump reads: choose another folder` for the site. Both folders are checked against everything Pattern Dump reads: the patterns, styles, data, scripts, theme, asset and pages folders, the helpers file or folder, the site's head file, each file of `site.pages`, and the config file `--config` names. With `site.socialImages`, the social images folder is one of them, and so is each folder of `site.mounts`. `<kind>` says which one, such as `the data folder` or `the mounted folder <from> (site.mounts)`.
+
+A folder in `node_modules`
+: `pd build: --out <dir> is in a node_modules folder, which holds installed packages: choose another folder, like ./dist`, and the same with `site.outDir`. Replaced, the folder would take the installed packages with it. Inside the project only the path below it counts, so a project that is itself in a `node_modules` folder can still build into `./dist`.
 
 The two outputs overlapping
 : `pd build: site.outDir <a> and --out <b> overlap: the site and the workbench each need a folder of their own`.
@@ -149,11 +153,15 @@ With `html` skipped, the workbench, its Diagnostics tab and the audit carry no `
 : `main.js`, `main.css`, `shiki.css`, `code.css`, `base.css`, `axe-core.js`, `rule-tiers.json`, each theme's CSS, the files the previews load, every image variant in a `src` or `srcset` of a preview or of an example in a component's docs, as `images/<name>.<key>.<width>.webp`, and `symbols/<name>.svg`.
 
 `api/`
-: `config.json`, `version.json`, `tree.json`, `themes.json`; per component and variant `component/<id>/index.json` and `~<variant>.json`; per folder `overview/<folder>/index.json`; and `audit.json`, when the audit is included.
+: `config.json`, `version.json`, `tree.json`, `themes.json`; per component and variant `component/<id>/index.json` and `~<variant>.json`; per folder `overview/<folder>/index.json`, and `overview/index.json` for the style guide's root when there is no `shell.start`; and `audit.json`, when the audit is included.
+: These files are the workbench's own and may change in any release. The one exception is `api/graph.json`, which is public at that path with a documented contract.
 : `graph.json`, the project graph, the same JSON as `pd graph --json` ([Relationships](/concepts/relationships/)). `build.graph: false` leaves it out.
 
 `preview/`
 : Each component's and variant's preview, `preview/<id>/index.html` and `~<variant>.html`.
+
+`source/`
+: What the Console's Source and HTML tabs show: per component `source/<id>/rendered.html` and `data.html`, and `rendered~<variant>.html` and `data~<variant>.html` per variant, where there is one.
 
 `<route>/index.html`
 : One page per route of the workbench: `/`, every component, every component's `variants`, every folder. A route whose file is already written keeps it, with a warning.
@@ -280,8 +288,10 @@ NO SOCIAL IMAGE: …
 NOT CHECKED: …
 ```
 
+`not built:` lines name what the build couldn't write as it is. Mostly that is a component that fails to render; it can also be another address that didn't answer, an asset folder hidden by another of the same name, or a workbench route it left out. They are findings about the design system, not build errors: the build still succeeds, and the workbench shows such a component as `pd dev` does. Fix the template and build again.
+
 The `social images:` line names only the counts that aren't 0, and leaves the brackets out when none is left. With pages without a card, a `warning:` line per page follows it, and the `NO SOCIAL IMAGE:` line comes next to last ([Social images](#social-images)).
 
 `pd build` exits with 0 after the summary, and with 1 and `[pd] Error: <message>` on any error.
 
-Two builds of an unchanged project with the same clock are byte-identical, and no text file in the output names a folder of the machine that built it.
+Two builds of an unchanged project with the same clock, on one machine and with one version of Pattern Dump, are byte-identical. That isn't promised across machines or locales. No text file in the output names a folder of the machine that built it.
