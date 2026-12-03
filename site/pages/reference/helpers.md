@@ -9,7 +9,7 @@ layout: doc
 <input id="{{id 'input'}}">
 ```
 
-Pattern Dump registers these helpers in every template it renders: components, layouts and placed components. A project's own helpers are registered after them, so one of the same name replaces the built-in.
+These are the helpers for the project's template engine, Handlebars in 1.0. Pattern Dump registers them in every template it renders: components, layouts and placed components. A project's own helpers are registered after them, so one of the same name replaces the built-in.
 
 ## Ids
 
