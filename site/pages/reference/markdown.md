@@ -38,7 +38,9 @@ On a site page, a component or variant that doesn't exist marks the spot and is 
 
 The frame starts at the base component's `x-pd-example-height`, one value for every variant: a whole number above 0, else `x-pd-example-height must be a whole number of pixels above 0 (got …)`. An invalid value, or a schema that can't be read, marks the example and fails the page.
 
-In `pd dev`, an example whose content is shorter than its declared height is a warning, in the terminal and as a notice: `<id>: its live example is declared <n>px tall (x-pd-example-height), but its content is <m>px. … declare at most <m>.` Content as tall as the frame says nothing.
+In `pd dev`, an example whose content is shorter than its declared height is a warning, in the terminal and as a notice: `<id>: its live example is declared <n>px tall (x-pd-example-height), but its content is <m>px. … declare at most <m>.` Content as tall as the frame says nothing. Neither does content that fills whatever frame it is in, such as one with `html { height: 100% }`: Pattern Dump can't tell its height.
+
+A frame grows to fit its content but never shrinks below the height it starts at, so set the value short rather than tall. Take the example's height at the widest column the skin gives it, its smallest height since a narrower column wraps its text onto more lines, and no more than the shortest variant's, since one value covers them all.
 
 ### Themes
 
@@ -67,7 +69,9 @@ A target that doesn't exist, variant included, gets `href="#"`, the class `patte
 
 ## Code blocks
 
-Every code block, fenced or indented, is wrapped in a `div.shiki-container` with the raw code in `data-raw`. In the workbench it carries a Copy button, `<button class="copy-btn" type="button" aria-label="Copy source">Copy</button>`; on a site page the markup has none, and the page's script adds one.
+Every code block, fenced or indented, is wrapped in a `div.shiki-container` with the raw code in `data-raw`. In the workbench it carries a Copy button, `<button class="copy-btn" type="button" aria-label="Copy source">Copy</button>`; on a site page the markup has none, and the page's script adds one, only where the browser can write to the clipboard. Without script or without a clipboard, a site page has no button at all, so a skin can't show one that does nothing. The button copies the block's `data-raw`, says "Copied" for a moment, and says it in a polite live region too, since the button's name doesn't change.
+
+A block is focusable (`tabindex="0"`), so one that scrolls sideways can be scrolled from the keyboard. Style it with `overflow-x: auto` rather than wrapping its lines.
 
 These languages are highlighted, each under any of its names:
 
