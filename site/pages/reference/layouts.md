@@ -38,6 +38,8 @@ A layout is a base component directly under `layouts/`, named by its folder (`la
 : Outside `pages/` and `templates/` it makes no layout, and is a problem on the component: `x-pd-layout makes a page or template pattern a layout; <id> is in neither pages/ nor templates/, so it is no layout: move it there, or include it in one that is`.
 : On a component in `layouts/`: `<id> is the layout "<folder>" by its folder, and x-pd-layout would give it a second name ("<x>"): remove x-pd-layout`. The folder's name stands.
 
+A design system you can't change, such as an installed package, can't be marked with `x-pd-layout`. Wrap its template instead: a component in `layouts/` that includes it, such as `{{> templates-article }}`, with a schema that declares what the template takes. That schema repeats the original's: `$ref` and `allOf` aren't resolved.
+
 One name for two layouts makes neither a layout: `layout "<n>" is set twice: <file> (x-pd-layout) and <file> (a layouts/ folder): rename one`, on both components and on every page that asks for it.
 
 ### The skin's components
@@ -112,6 +114,12 @@ Pattern Dump fills exactly these sub-keys of `page`, and each query the layout d
 `page.regions`
 : `{ <region>: html | null }` for each region the layout declares.
 
+`page.author`
+: The author the page's `author:` names, `{ key, name, url }` from [`site.authors`](/reference/configuration/#organisation-and-authors), `url` `null` when the config gives none. `null` on a page that names no author.
+
+`page.components`, `page.themes`
+: On a component page of [Kiosk (component pages)](/reference/kiosk/#the-layouts): the component navigation, and the themes the examples are offered. `null` on any other page.
+
 `page.modified` is retired: `<layout> declares "page.modified", which Pattern Dump no longer fills: git's last commit counts a typo fix as a change. Declare "page.updated" instead: …`. Neither is there a guide-progress or pager feature beyond `page.prev` and `page.next`.
 
 ## Sample data
@@ -175,10 +183,10 @@ A page file at a generated route
 ## The page document
 
 `<title>`
-: `<title> · <site.title>`, or the title alone when the two are equal or there is no site title. The page's title is its layout's `title` when declared and text, else its route; "Page not found" on the 404 page.
+: The page's `seo.title`, as written, when its front matter has one. Else `<title> · <site.title>`, or the title alone when the two are equal or there is no site title. The page's title is its layout's `title` when declared and text, else its route; "Page not found" on the 404 page.
 
 `<meta name="description">`
-: The layout's `description`, only when declared.
+: The page's `seo.description`, else the layout's `description` when declared and not empty, else `site.globals.description`. Without any of them, there is none. `og:description` is the same text. [Search and SEO](/reference/search-and-seo/#head-tags) has the warnings.
 
 `<html lang>`
 : `site.lang`, default `en`, on every page, the 404 page and redirect pages. A document listing a page's problems is always `en`.
