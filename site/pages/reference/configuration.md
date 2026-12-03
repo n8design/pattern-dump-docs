@@ -333,6 +333,7 @@ The keys `site` accepts:
 - `lang`
 - `dates`
 - `index`
+- `requireDescription`
 - `image`
 - `images`
 - `head`
@@ -449,6 +450,10 @@ A value `Intl.DateTimeFormat` refuses
 `site.index`
 : True or false. Default `true`.
 : `false` gives every page `noindex`. `false` leaves out `sitemap.xml` and `llms.txt`.
+
+`site.requireDescription`
+: True or false. Default `false`.
+: `true` stops `pd build` on a page search engines see that has no description of its own, neither `description` nor `seo.description`, so that its meta description is the site's, `site.globals.description`. The message is the page's warning with ` (site.requireDescription)` after it. With `false`, each such page is a warning. `pd dev` notes such a page either way, so a page you are still writing shows. [Search and SEO](/reference/search-and-seo/#head-tags) has the warning and the pages it applies to.
 
 `site.image`
 : A path in the assets.

@@ -136,7 +136,7 @@ A description that search results cut
 : `<page>: description is <n> characters: search results show about 160, so the rest may be cut there`, and the same for `seo.description`. The text is never cut.
 
 A page on the site's description
-: `<page>: no description of its own, so its meta description is the site's (site.globals.description), the same as every other such page: give it a description, or seo.description for search results only`. Only for a page written as a file that search engines see: not for one with `index: false`, a generated tag or category page, or a page of Kiosk (component pages).
+: `<page>: no description of its own, so its meta description is the site's (site.globals.description), the same as every other such page: give it a description, or seo.description for search results only`. Only for a page written as a file that search engines see: not for one with `index: false`, a generated tag or category page, or a page of Kiosk (component pages). With `site.requireDescription: true`, it stops `pd build` instead, with ` (site.requireDescription)` after the message.
 
 These stop the page:
 
