@@ -106,6 +106,17 @@ GitHub Pages on every push to `main`, at a custom domain or as a project page.
 The workflow writes no `CNAME` file: with a GitHub Actions deploy, the custom domain is the setting in
 step 2. It installs with `npm ci`, so `pattern-dump` must come from the npm registry, not a local file.
 
+#### Redirects outside the repo
+
+Two Cloudflare Single Redirects on the `pattern-dump.design` zone forward common addresses with a 301. Each
+address works with and without a trailing slash. They live in Cloudflare, not in this repository, so a build
+doesn't change them.
+
+| From | To |
+|---|---|
+| `/imprint`, `/impressum`, `/privacy`, `/legal` | `/credits/#legal--publisher` |
+| `/about`, `/about-us` | `/idea/` |
+
 ## Layout
 
 | Path | What lives there |
