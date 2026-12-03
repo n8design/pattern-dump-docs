@@ -73,6 +73,14 @@ The 404 page is not indexed, and neither are tag and category pages and their in
 
 A result's URL is the site's base path followed by the page's route. Pages are added to the index in route order, and its files are sorted by path.
 
+### The search page
+
+The search interface is the skin's, not Pattern Dump's. A skin's search component loads `<base path>_pd/search/pagefind.js`, with the site's path from `<meta name="pd-base-path">`, and uses Pagefind's JavaScript API.
+
+The starter that `pd init --with-site` writes has a search page with one such component, `components/search`. It is a `<search>` landmark with a labelled field and a button, a status line that screen readers announce, and the results as a list of links, each with its section and the passage that matched. Once the index is loaded, it adds a list of the sections to search in.
+
+It shows 20 results at a time, or the component's `perPage`. "Show more" adds the next ones, the status line says which are shown (`1–20 of 45 results for "grid".`), and focus moves to the first new result. The address keeps the words, the section and how many pages of results are shown: `?q=grid&page=2` shows the first two pages of results, so Back from a result returns to the same list. Without JavaScript, the page says that search needs JavaScript.
+
 ## Head tags
 
 ```ts
@@ -104,7 +112,42 @@ export default defineConfig({
 : The `lang` of every page's `<html>`.
 : Any other value: `"site.lang" must be a language tag, such as "en", "de-AT" or "zh-Hant-TW"`.
 
-A page's `<title>` is `<page title> · <site title>`, with the site title from `site.globals.title`. It is the page title alone when there is no site title, or when the two are the same. `<meta name="description">` is written when the page has a description.
+A page's `<title>` is `<page title> · <site title>`, with the site title from `site.globals.title`. It is the page title alone when there is no site title, or when the two are the same. `<meta name="description">` and `og:description` are the page's description, else the site's, `site.globals.description`, when `partials/document` declares it. A page's `seo:` can replace both for search engines only.
+
+```yaml
+title: Setup
+description: How the bench is put together.
+seo:
+  title: Set up a design system website with Pattern Dump
+  description: Install Pattern Dump, add a pages folder and a skin, and build the site in three steps.
+```
+
+`seo.title`
+: Text. The whole `<title>`, as written: the site's title is not added.
+
+`seo.description`
+: Text. The meta description and `og:description`, in place of the page's `description`.
+
+Everything else keeps `title` and `description`: `og:title`, the JSON-LD, the social image, a listing's teaser and what the layout shows. A page may have only `seo.description`, for a meta description with no lead on the page and no teaser. `seo:` takes `title` and `description` only, and a folder's `childDefaults` can't set it, since a text for the whole folder would be every page's.
+
+In `pd build` these are warnings, and in `pd dev` notes. `<page>` is the page's file, with the line when it is known:
+
+A description that search results cut
+: `<page>: description is <n> characters: search results show about 160, so the rest may be cut there`, and the same for `seo.description`. The text is never cut.
+
+A page on the site's description
+: `<page>: no description of its own, so its meta description is the site's (site.globals.description), the same as every other such page: give it a description, or seo.description for search results only`. Only for a page written as a file that search engines see: not for one with `index: false`, a generated tag or category page, or a page of Kiosk (component pages).
+
+These stop the page:
+
+`seo:` without keys under it
+: `seo holds title and description indented under it, such as`, followed by the example `seo:` block.
+
+Another key under `seo:`
+: `seo.<key> is not an SEO override: seo takes title and description`, with `: did you mean "<key>"?` when one is close.
+
+An empty value or a list
+: `seo.<key> must be a text, not empty`, or `not a list`.
 
 With `site.url`, a page gets `canonical`, `og:type`, `og:site_name` (with a site title), `og:title`, `og:description` (with a description), `og:url` and `twitter:card`. `twitter:card` is `summary_large_image` with an image, else `summary`. A page with a link-preview image also gets the image tags (see [Link-preview image](#link-preview-image)), and an article the `article:*` tags (see [Articles](#articles)). Every page but the 404 page links the site's feeds after `og:url`, when the site has them: [Feeds](/reference/feeds/#head-links) has the links.
 
@@ -297,19 +340,23 @@ JSON-LD is written only with `site.url`, and never on the 404 page. It is one `@
 
 An article adds an `Article` node (`#article`) with `headline` (the page's title), `mainEntityOfPage` and `datePublished`. It adds `description` when the page has one, `dateModified` when it has an `updated`, `keywords` (its tag labels) when it has tags, and `articleSection` when it has categories: one string for one category, else a list.
 
+The organisation and the authors come from the config and the page only. With [`site.organization`](/reference/configuration/#organisation-and-authors), the home page adds an `Organization` node (`#organization`) with its `name`, its `url` (the site's address unless the config gives one), its `logo` and its `profiles` as `sameAs`, and every article names it as its `publisher`. An article whose page names an author with `author:` adds that author as a `Person`, with their `url` when [`site.authors`](/reference/configuration/#organisation-and-authors) gives one. Without `site.organization` there is no organisation, and a page that names no author has none.
+
 `datePublished` is the page's own `date`, else the date of its first commit in git (ISO 8601), else left out. `dateModified` is the page's own `updated` only, never a date from git. From a shallow clone, the date from git is left out, with one note: `the repository is a shallow clone, so pages without a date of their own have no datePublished in their JSON-LD: build from the full history (in CI, check out with fetch-depth: 0)`.
 
 Every `<` in the JSON-LD is written as the escape `\u003c`, so no value can end the `<script>` element or open a comment.
 
 ## sitemap.xml
 
-`pd dev` serves `sitemap.xml` (sitemaps.org 0.9) and `pd build` writes it, only with `site.url` and with `site.index` not `false`. Pages are sorted by route, and a page with `index: false` is left out. A page's `lastmod` is its `updated`, else its `date`, else left out. Git is never read for it.
+`pd dev` serves `sitemap.xml` (sitemaps.org 0.9) and `pd build` writes it, only with `site.url` and with `site.index` not `false`. Pages are sorted by route, and a page with `index: false` or `sitemap: false` is left out. `sitemap: false` keeps a page out of the sitemap and `llms.txt` only: search engines may still index it. A page's `lastmod` is its `updated`, else its `date`, else left out. Git is never read for it.
 
 Generated tag and category pages, and their indexes, are in it. A tag or category page's `lastmod` is the newest `updated`, else `date`, of its pages. The tag index takes the newest over every published page with a tag, and the category index over every published page with a category.
 
 ## robots.txt
 
 `robots.txt` is `User-agent: *` and `Disallow: /preview/`. With a workbench on the site's host it adds `Disallow: <workbench path>preview/`, where `<workbench path>` is the workbench's path on that host, and with `site.url` it adds `Sitemap: <url>sitemap.xml`, where `<url>` is `site.url`. With `site.index: false` it is `User-agent: *` and `Disallow: /`, with no sitemap.
+
+`Disallow` stops crawling, not indexing: a preview someone links to from elsewhere can still appear in results as a bare address. A crawler never fetches the examples a page embeds either, so their text doesn't count toward the page.
 
 A site under a base path has no `robots.txt`: in `pd dev` that address is the 404 page, and `pd build` doesn't write it. `pd build` notes the rules to add to the host's own instead: `robots.txt is not written: the site is published under <base>, and crawlers read robots.txt only at a host's root. Where you can, add to the host's own robots.txt: <rules>`.
 
