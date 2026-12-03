@@ -60,7 +60,7 @@ A line ending in a carriage return alone
 
 ## Keys for the build
 
-Sixteen keys belong to the build and are never passed to the layout:
+Nineteen keys belong to the build and are never passed to the layout:
 
 - `layout`
 - `childLayout`
@@ -78,6 +78,9 @@ Sixteen keys belong to the build and are never passed to the layout:
 - `view`
 - `feed`
 - `toc`
+- `sitemap`
+- `author`
+- `seo`
 
 A layout schema that declares one fails every page that uses it: `layout "<name>" declares "<key>", which a page sets for the build, not for its layout: rename it in the layout's schema`. `nav` is checked with them. The build keys are checked even when the layout doesn't exist.
 
@@ -96,6 +99,17 @@ A layout schema that declares one fails every page that uses it: `layout "<name>
 
 `index`
 : `true` or `false`. `false` gives the page `<meta name="robots" content="noindex">`, leaves it out of the sitemap and keeps it out of the search index. Any other value: `index must be true or false`.
+
+`sitemap`
+: `true` or `false`. `false` leaves the page out of `sitemap.xml` and `llms.txt` only: search engines may still index it. Any other value: `sitemap must be true or false`.
+: `sitemap: true` beside `index: false`: `sitemap: true doesn't go with index: false, which keeps the page out of search engines and the sitemap: leave sitemap out (or set it to false), or set index: true`. Hugo's form, `sitemap:` with `disable: true` under it: `sitemap takes true or false, on the line: Hugo's sitemap: with disable: true under it is "sitemap: false" here`.
+
+`author`
+: One key of [`site.authors`](/reference/configuration/#organisation-and-authors): the page's author, a `Person` in an article's JSON-LD, and [`page.author`](/reference/layouts/#page-data) for its layout.
+: A list: `author names one author, by their key in site.authors, not a list`. A key the config doesn't declare: `author "<key>" is not an author: did you mean "<key>"?`, else `the authors are "a", "b" (site.authors)`, else `the site declares none (site.authors in the config, such as …)`, with an example entry.
+
+`seo`
+: `title` and `description` indented under it: the `<title>` and the meta description for search engines, in place of the page's own. Never from a folder's `childDefaults`. [Search and SEO](/reference/search-and-seo/#head-tags) has both and their messages.
 
 `image`
 : The page's image for link previews: a path to a file in the assets, such as `/assets/images/share.png`, or a path relative to the page to an image beside it, such as `./share.png`. In `childDefaults`, a relative path is relative to the folder's `index.md`. Else: `image must be a path to a file in the assets, such as "/assets/images/share.png", or an image beside the page, such as "./share.png"`.
@@ -192,7 +206,7 @@ A folder's `index.md` is the folder's own page, and a page of the folder above i
 
 Defaults apply key by key: the page's own value wins, else the nearest folder that sets the key. A query's options apply option by option, and options from different folders merge. A list is replaced, never joined: a folder's `tags: [guide]` and a page's `tags: [setup]` give `[setup]`. A page that writes a plain value where the folder gives a query's options keeps its plain value.
 
-Some keys can't be defaulted, since they are one page's own or belong to a folder's own `index.md`: `title`, `order`, `redirectFrom`, `date`, `updated`, `sort`, `view`, `feed`, `childLayout`, `childDefaults`, `body`, `site` and `page`. Each is a problem on the `index.md` at its line, `childDefaults.<k>: "<k>" can't be set for a folder's pages (…): set it on each page`, and never reaches a page. `nav` can be defaulted; on the `index.md` itself it applies to the folder's pages, and a page's own `nav: true` wins.
+Some keys can't be defaulted, since they are one page's own or belong to a folder's own `index.md`: `title`, `order`, `redirectFrom`, `date`, `updated`, `sort`, `view`, `feed`, `childLayout`, `childDefaults`, `body`, `site`, `page` and `seo`. Each is a problem on the `index.md` at its line, `childDefaults.<k>: "<k>" can't be set for a folder's pages (…): set it on each page`, and never reaches a page. `nav` can be defaulted; on the `index.md` itself it applies to the folder's pages, and a page's own `nav: true` wins.
 
 The `index.md` checks the build keys it gives (`tags`, `categories`, `draft`, `index`, `toc`, `image`, `socialImage`) and `layout` once, so a folder without pages is checked too, with messages that start `childDefaults.`, such as `childDefaults.toc must be true or false`. On each page, a default is checked against that page's layout, and a problem names where it came from: `<page> (from the childDefaults of <index.md>, line <n>): <message>`.
 
