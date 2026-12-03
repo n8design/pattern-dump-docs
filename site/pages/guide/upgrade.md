@@ -225,7 +225,7 @@ Repeating the `requireScript:` line no longer adds a script: only the last line 
 
 ### A data variant without a template is reported
 
-A `<name>~<variant>.json` with no `<name>.hbs` to overlay is left out, as before, and is now reported: `pd dev` names it in the terminal and the Console, where it was dropped without a word.
+A `<name>~<variant>.json` with no `<name>.hbs` to overlay is left out, as before, and is now reported: `pd dev` names it in the terminal and in the Dock's Console tab, where it was dropped without a word.
 
 ### `pd build` replaces its output at the end
 

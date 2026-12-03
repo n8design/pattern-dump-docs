@@ -11,7 +11,7 @@ Each finding has a severity: error, warning or info. Errors are what fail an aud
 
 ## The Diagnostics tab
 
-Open the badge in the workbench and choose Diagnostics in the Console, below the Stage. The tab lists what Pattern Dump finds in the component on the Stage, grouped by where it comes from, the group with the worst finding first:
+Open the badge in the workbench and choose the Diagnostics tab in the Dock, below the Stage. The tab lists what Pattern Dump finds in the component on the Stage, grouped by where it comes from, the group with the worst finding first:
 
 - Render/Template
 - Schema/Data
@@ -19,7 +19,7 @@ Open the badge in the workbench and choose Diagnostics in the Console, below the
 - A11y
 - Other
 
-![The workbench with this site's components/diagnostics-sample on the Stage and its Diagnostics tab open in the Console: the Render/Template group shows one info, that the component uses the class "note" and two more from components/note.](/assets/screenshots/workbench-diagnostics-tab.webp "A component that borrows another's classes gets an info in its Diagnostics tab. This one is kept in this site's style guide for the picture.")
+![The workbench with this site's components/diagnostics-sample on the Stage and its Diagnostics tab open in the Dock: the Render/Template group shows one info, that the component uses the class "note" and two more from components/note.](/assets/screenshots/workbench-diagnostics-tab.webp "A component that borrows another's classes gets an info in its Diagnostics tab. This one is kept in this site's style guide for the picture.")
 
 The tab's marker counts the errors, or the warnings when there are no errors. Info isn't counted.
 

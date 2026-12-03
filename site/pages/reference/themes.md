@@ -66,7 +66,7 @@ The [configuration reference](/reference/configuration/#themes) lists these keys
 `"stylesheet"`
 : Only the active theme is linked, as `<link data-pd-theme="<name>">`, when there is one. With no active theme, no theme is linked and the picker has no link to change.
 : The theme picker loads the new theme's stylesheet beside the current one, and removes the current one once the new one has loaded. The preview is never without a theme, and a switch never reloads it, so its scroll, an open dialog and typed input stay. A newer pick overtakes a switch still loading.
-: A stylesheet that fails to load keeps the current theme. For the preview on the Stage, the Console shows an error: `The theme "<name>" could not be loaded: its stylesheet answered with an error, so the preview keeps its theme`.
+: A stylesheet that fails to load keeps the current theme. For the preview on the Stage, the Dock's Console tab shows an error: `The theme "<name>" could not be loaded: its stylesheet answered with an error, so the preview keeps its theme`.
 
 In both modes every preview's `<body>` carries `data-theme="<theme>"` when there is a default theme or a known `?theme=`. That theme is the default, or the theme a preview URL's `?theme=<name>` names when it is a known theme. `?theme=` with an unknown name gives the default. With neither, the `<body>` has no `data-theme`.
 

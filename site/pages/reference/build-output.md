@@ -161,7 +161,7 @@ With `html` skipped, the workbench, its Diagnostics tab and the audit carry no `
 : Each component's and variant's preview, `preview/<id>/index.html` and `~<variant>.html`.
 
 `source/`
-: What the Console's Source and HTML tabs show: per component `source/<id>/rendered.html` and `data.html`, and `rendered~<variant>.html` and `data~<variant>.html` per variant, where there is one.
+: What the Dock's Source and HTML tabs show: per component `source/<id>/rendered.html` and `data.html`, and `rendered~<variant>.html` and `data~<variant>.html` per variant, where there is one.
 
 `<route>/index.html`
 : One page per route of the workbench: `/`, every component, every component's `variants`, every folder. A route whose file is already written keeps it, with a warning.

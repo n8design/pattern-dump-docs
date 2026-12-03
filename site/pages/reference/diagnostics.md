@@ -55,7 +55,7 @@ A diagnostic is what Pattern Dump finds in a component when it renders it: a kin
 
 ## The Diagnostics tab
 
-The Console's Diagnostics tab lists the diagnostics of the component on the Stage, grouped by source, the group with the worst finding first:
+The Dock's Diagnostics tab lists the diagnostics of the component on the Stage, grouped by source, the group with the worst finding first:
 
 Render/Template
 : `render` and highlighting.
@@ -76,11 +76,11 @@ The tab's marker shows the error count, in red, or the warning count when there 
 
 The accessibility rules that need a browser run in the preview only while the tab is open; until they finish, the tab says "running rendered checks…". The Nav Rail's status shows the connection, never diagnostics.
 
-## The Console
+## The Console tab
 
-A handle collision is pushed to the Console as an error, `Handle collision: "<h>" is held by <incumbentPath>; <quarantinedPath> is quarantined until one is renamed`, printed by `pd dev` as `[components] HANDLE_COLLISION: …` and listed in `CONFLICTS.generated.md` in Pattern Dump's scratch folder. The quarantined component is left out of the tree, but its page still answers, with the diagnostic.
+A handle collision is pushed to the Dock's Console tab as an error, `Handle collision: "<h>" is held by <incumbentPath>; <quarantinedPath> is quarantined until one is renamed`, printed by `pd dev` as `[components] HANDLE_COLLISION: …` and listed in `CONFLICTS.generated.md` in Pattern Dump's scratch folder. The quarantined component is left out of the tree, but its page still answers, with the diagnostic.
 
-The Console also has a warning level, for a data variant left out for want of a template and a preview whose height depends on its frame's. A warning line starts with `Warning: `, and an error is red.
+The Console tab also has a warning level, for a data variant left out for want of a template and a preview whose height depends on its frame's. A warning line starts with `Warning: `, and an error is red.
 
 ## The audit
 

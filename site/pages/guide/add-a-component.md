@@ -27,7 +27,7 @@ The slash id
 The handle
 : The first folder and the component's name, joined by `-`: `atoms-badge`. Folders in between are left out, and so are numbers in front (`00-`, `01_`). Templates include each other by handle.
 
-Two components in the same patterns folder with the same handle collide: the first by sorted path keeps it, and the other is left out of the tree. The Console shows the error `Handle collision: "<h>" is held by <incumbentPath>; <quarantinedPath> is quarantined until one is renamed`, where `<h>` is the handle, `<incumbentPath>` the component that keeps it and `<quarantinedPath>` the one left out, and `pd audit` lists it as a defect.
+Two components in the same patterns folder with the same handle collide: the first by sorted path keeps it, and the other is left out of the tree. The Dock's Console tab shows the error `Handle collision: "<h>" is held by <incumbentPath>; <quarantinedPath> is quarantined until one is renamed`, where `<h>` is the handle, `<incumbentPath>` the component that keeps it and `<quarantinedPath>` the one left out, and `pd audit` lists it as a defect.
 
 In the workbench, the badge sits under Atoms in the Nav Rail, titled `badge` until its docs give it a `title`.
 
@@ -151,7 +151,7 @@ A variant is a file beside the template, named `<name>~<variant>`. Add `badge~wa
 The badge now has a variant, `warning`: the same template, with this data merged over `badge.json`. The variant's name is the text between the first `~` and the next one. There are two kinds:
 
 `badge~warning.json`
-: A data overlay: the base template with other data, so it needs a `badge.hbs` to overlay. Without one, it is left out: `pd dev` names it in the terminal, and the Console shows the warning `Warning: Data variant left out: <variant path> needs <base path> to overlay, and there is none`. The two paths are the variant's file and the template it is missing.
+: A data overlay: the base template with other data, so it needs a `badge.hbs` to overlay. Without one, it is left out: `pd dev` names it in the terminal, and the Dock's Console tab shows the warning `Warning: Data variant left out: <variant path> needs <base path> to overlay, and there is none`. The two paths are the variant's file and the template it is missing.
 
 `badge~warning.hbs`
 : Markup of its own. It still gets the base's data, and a `badge~warning.json` beside it goes on top.

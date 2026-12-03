@@ -21,7 +21,7 @@ Numbers in front of a name, such as `00-` or `01_`, are dropped from the handle 
 
 ## Variants
 
-A variant is the same component in another state, written as a file beside the template, `<name>~<variant>`. It comes in two kinds. A `.hbs` variant has markup of its own, as `atoms/button~icon` does. A `.json` variant has data only, laid over the base template, as `atoms/button~secondary` does: the same button with another label and look. A `.json` variant needs the base's `.hbs` to lay its data over; without one, Pattern Dump leaves it out and says so in the Console.
+A variant is the same component in another state, written as a file beside the template, `<name>~<variant>`. It comes in two kinds. A `.hbs` variant has markup of its own, as `atoms/button~icon` does. A `.json` variant has data only, laid over the base template, as `atoms/button~secondary` does: the same button with another label and look. A `.json` variant needs the base's `.hbs` to lay its data over; without one, Pattern Dump leaves it out and says so in the Dock's Console tab.
 
 Either kind can have its own docs and schema beside it, by the same name. A variant included or previewed by its own id is its base rendered with it: the base's data with the variant's on top, and the base's template unless the variant has its own.
 
