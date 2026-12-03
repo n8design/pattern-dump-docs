@@ -30,7 +30,15 @@ npm run build
 
 Within 1.x, a valid input never starts to fail the build. New checks arrive as warnings, and become errors only in a major release or when you opt in. An upgrade from one 1.x release to another can add warnings, never errors, to a project that built before.
 
-The promise covers what you write and what a skin relies on: the config keys, front matter, schemas and templates the reference documents, and the names it tells a skin to style. Those names include the `component-` classes of Kiosk (component pages), the workbench's addresses `<workbench>/<id>`, `#<variant>` and `?theme=`, and the search index's fields. It does not cover the workbench's view parameters (`?vp=`, `?layout=` and `?cvd=`), or the wording of messages, which can change in any release: a script should not match a message's text. Config, site and build errors have no error codes in 1.0.
+The promise covers what you write and what a skin relies on: the config keys, front matter, schemas and templates the reference documents, and the names the docs tell a skin or a script to rely on:
+
+- the classes `doc-figure`, `doc-image`, `doc-example*`, `doc-error`, `shiki-container`, `copy-btn` and `pd-problems`, and the `component-` classes of Kiosk (component pages);
+- the attributes `data-pd-theme`, `data-pd-site`, `data-pd-regions` and `data-theme`;
+- the workbench's addresses `<workbench>/<id>`, `#<variant>` and `?theme=`;
+- the search index's fields `section`, `tag`, `category`, `title` and `teaser`;
+- `site.globals.title` and `site.globals.description`.
+
+It does not cover the workbench's view parameters (`?vp=`, `?layout=` and `?cvd=`), or the wording of messages, which can change in any release: a script should not match a message's text. Config, site and build errors have no error codes in 1.0.
 
 ## Upgrading to 1.0
 
