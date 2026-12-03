@@ -24,7 +24,7 @@ This site's layouts are in its style guide: `layouts/doc`, which this page uses,
 A page's frontmatter is the data its layout gets, and the layout's schema says what that may be. Every key a page writes falls into one of three groups:
 
 Keys for the build
-: Sixteen keys belong to Pattern Dump, not to the layout: `layout`, `childLayout`, `order`, `redirectFrom`, `index`, `image`, `date`, `updated`, `tags`, `categories`, `draft`, `sort`, `view`, `toc`, `socialImage` and `feed`. They are never passed to the layout, and a layout schema that declares one fails every page using it.
+: Nineteen keys belong to Pattern Dump, not to the layout: `layout`, `childLayout`, `order`, `redirectFrom`, `index`, `image`, `date`, `updated`, `tags`, `categories`, `draft`, `sort`, `view`, `toc`, `socialImage`, `feed`, `sitemap`, `author` and `seo`. They are never passed to the layout, and a layout schema that declares one fails every page using it.
 
 Keys Pattern Dump fills
 : `body`, `site` and `page`. A page that sets one gets `"<key>" is filled by Pattern Dump, not by a page`. The fourth, `nav`, is filled for the layout; on a page, `nav: false` keeps the page out of the navigation.
