@@ -44,7 +44,7 @@ export default defineConfig({
 `styles: false`
 : Leaves out the package's styles, its `documentBase` included. Its templates, data, themes, scripts and assets stay.
 
-A package is found at `node_modules/<name>/package.json`, looking from the project's root upward, so a hoisted install works. Its `peerDependencies` that have a `patternDump` field are used too, and theirs, at any depth; a peer that isn't installed, or has no field, is skipped without a word. Each package is used once, even when it is named and a peer, and its options apply however it is reached.
+A package is found at `node_modules/<name>/package.json`, looking from the project's root upward, so a hoisted install works. Its `peerDependencies` that have a `patternDump` field are used too, helpers included, and theirs, at any depth; a peer that isn't installed, or has no field, is skipped without a word. Each package is used once, even when it is named and a peer, and its options apply however it is reached.
 
 A package that isn't installed
 : Stops startup: `pattern package "<name>" is not installed. Run: npm install --save-dev <name>`.
@@ -137,3 +137,27 @@ A key set in both must have the same value. Paths are compared normalised, so `.
 Since `themes` is merged before validation, a field with `themes.dir` but no `themes.default`, and a config without `themes.default`, fail with `missing required "themes.default"`.
 
 A site on a style guide in a folder of its own, made with `pd init --styleguide`, uses it as a package: [A site on a style guide](/guide/a-site-on-a-style-guide/) shows the setup.
+
+### Publishing it
+
+The folders the `patternDump` field names have to be in the package: list them in the `files` field of its `package.json`, or the installed copy lacks them.
+
+An asset folder is served under its own name, and a project's folder of the same name hides a package's. Give a package's asset folder a name of its own, such as the package's (`assets/acme-design-system/`), and reference its files by that path.
+
+### Helpers ship compiled
+
+Node doesn't load TypeScript from a package installed in `node_modules`, so a package's helpers are JavaScript. Write them in TypeScript if you like, then publish the `.js` built from them and name it in `helpers`. One esbuild command bundles a helper module, and what it imports, into one file:
+
+```json
+{
+  "scripts": {
+    "build": "esbuild helpers/index.ts --bundle --platform=node --format=esm --outfile=dist/helpers.js",
+    "watch:helpers": "esbuild helpers/index.ts --bundle --platform=node --format=esm --outfile=dist/helpers.js --watch",
+    "prepack": "npm run build"
+  }
+}
+```
+
+Leave `dist/` out of version control, and build it before the package is packed: the `prepack` script does that on `npm pack` and `npm publish`.
+
+To work on a package's helpers next to a site, run two processes: `npm run watch:helpers` in the package rebuilds the file on every save, and `pd dev` in the site reloads the rebuilt helper in place. A change to a file that a helper imports isn't reloaded, since Node keeps a module once imported: `pd dev` says `<file> changed: restart pd dev to load it (a helper's own imports are not reloaded)`. A bundled helper, one file as above, imports none.
