@@ -38,6 +38,18 @@ A diagnostic is what Pattern Dump finds in a component when it renders it: a kin
 
 `STYLE_BORROWED`
 : An info, source `render`, one per component whose class the template uses without including it: `<id> uses class "<c>" (and <n> more) from <owner>, so <owner>'s stylesheet is linked too: include <owner> if it belongs here, or rename the class`. On the component's own Diagnostics tab only.
+: It names only the owners the template doesn't include, since only then is a stylesheet linked by borrowing. The MCP server's `ownership.borrows` differs on purpose: it lists every class the template writes that another component owns, included or not.
+
+`PROPERTY_UNDECLARED`
+: A warning, source `render`, one per custom property the component reads without a fallback that no stylesheet or theme declares: `var(<property>) in <selectors> has no fallback and reads a custom property that no stylesheet or theme declares: give it a fallback (var(<property>, ...)), declare it in a theme or stylesheet, or, if a script or the site that uses the design system sets it, list it in styles.allowProperties`. `<selectors>` are the rules that read it without a fallback.
+: A property a script sets, or the site that uses the design system, goes in [`styles.allowProperties`](/reference/configuration/#style-settings), and the warning goes away. A `var()` with a fallback is the component's API with a default, and never warns. On the component's own Diagnostics tab; `pd audit` lists these beside its findings, with their own total.
+
+`INLINE_STYLE`
+: A warning, source `render`, one per `style` attribute in a template that sets anything other than custom properties: `the style attribute sets <declarations>, which isn't a custom property: in a template, an inline style is the component's API and sets custom properties only (style="--name: value", read by its stylesheet); move the rest into the stylesheet`, at the attribute's line and column. `<declarations>` are the ones that aren't custom properties, as written; with several, the message says "aren't custom properties".
+: `style="--dialog-width: 75vw"` is the component's API, and declares the property for the rules that read it. A value a Handlebars expression writes keeps its property's name, so `width: {{w}}px` warns, and an attribute an expression writes whole, `style="{{styles}}"`, is left alone.
+
+`CLOSED_DIALOG`
+: An info, source `render`, when a component renders nothing but closed `<dialog>` elements, so its preview is empty: `this example is a closed dialog, so its preview shows nothing: Pattern Dump doesn't open it. Give its data an open state (the open attribute on the <dialog>) to show it, in a variant of its own if the closed one should stay`. On the component's own Diagnostics tab only. In [Kiosk (component pages)](/reference/kiosk/#examples), such an example says so under its frame.
 
 `CASCADE_WARNING` and `HIGHLIGHT_FALLBACK` are declared kinds, but nothing reports them.
 
@@ -72,7 +84,7 @@ The Console also has a warning level, for a data variant left out for want of a 
 
 ## The audit
 
-`pd audit`, the Audit tab and the `audit.json` of `pd build` hold the same audit of every component and every variant, each under its own id. It takes these kinds: `RENDER_ERROR`, the schema kinds, `HTML_INVALID`, `A11Y` from the jsdom tier, `DATA_INVALID`, `SCHEMA_INVALID` and `HELPER_SHADOW`. A component a handle collision left out of the tree is an entry with a `HANDLE_COLLISION` error naming the handle and the component that keeps it. The audit leaves out `STYLE_BORROWED`, the layout's `SCHEMA_INVALID`, and the accessibility rules that need a browser.
+`pd audit`, the Audit tab and the `audit.json` of `pd build` hold the same audit of every component and every variant, each under its own id. The `audit.json` of a build is the workbench's own file, as everything under `api/` is, and may change in any release. It takes these kinds: `RENDER_ERROR`, the schema kinds, `HTML_INVALID`, `A11Y` from the jsdom tier, `DATA_INVALID`, `SCHEMA_INVALID`, `HELPER_SHADOW` and `INLINE_STYLE`. A component a handle collision left out of the tree is an entry with a `HANDLE_COLLISION` error naming the handle and the component that keeps it. The audit leaves out `STYLE_BORROWED`, `CLOSED_DIALOG`, the layout's `SCHEMA_INVALID`, and the accessibility rules that need a browser. `PROPERTY_UNDECLARED` is not among its findings either: `pd audit` lists those warnings in a section of their own, "Custom properties declared nowhere", with their own total and not in the defect count.
 
 Each finding's engine is `axe`, `html-validate`, `schema`, `discovery` or `render`, and its rule id is the rule's own when it has one, else its kind. A render outcome is `ok`, `blank` (an empty render, not a defect) or `error`.
 
@@ -90,7 +102,7 @@ In `pd dev`, a page that can't be built shows "The page <route> cannot be built"
 
 ## Accessibility
 
-Every accessibility check runs axe-core 4.11.4: components, site pages, the browser checks and the workbench. The package depends on axe-core 4.11.4 and jsdom 27.4.0 exactly, since the rule tiers below were proven on them, and with another axe-core installed `pd dev`, `pd build` and `pd audit` stop: `axe-core <installed> is installed, but the accessibility rule tiers were proven on 4.11.4: install axe-core 4.11.4`.
+Every accessibility check runs axe-core 4.14.1: components, site pages, the browser checks and the workbench. The package depends on axe-core 4.14.1 and jsdom 27.4.0 exactly, since the rule tiers below were proven on them, and with another axe-core installed `pd dev`, `pd build` and `pd audit` stop: `axe-core <installed> is installed, but the accessibility rule tiers were proven on 4.14.1: install axe-core 4.14.1`.
 
 A component's rendered markup is wrapped in `<!DOCTYPE html><html lang="en"><body><main>…</main></body></html>`, and axe runs on the `<main>` only. Its rules come in two tiers. Each of 12 candidate rules is tested on a failing example: a violation in jsdom puts it in the first tier, an undecided result in the second, and neither fails the run.
 
