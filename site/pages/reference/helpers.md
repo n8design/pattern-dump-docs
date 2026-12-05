@@ -25,7 +25,7 @@ These are the helpers for the project's template engine, Handlebars in 1.0. Patt
 : The last id minted.
 
 `getLastNumericId`
-: The trailing digits of the last id, or `"0"`.
+: The number of the last id minted in this render, counting from 1, or `0` before any. Two ids built from it, such as `{{getLastNumericId}}-content`, differ, and are the same on every render.
 
 ## Comparisons and logic
 
@@ -33,7 +33,7 @@ These are the helpers for the project's template engine, Handlebars in 1.0. Patt
 : `{{eq a b}}` is true when `a` and `b` are the same value and type, `===`; `{{ne a b}}` when they aren't. There is no conversion, so `{{eq 1 "1"}}` is false.
 
 `lt`, `gt`, `lte`, `gte`
-: Less than, greater than, less or equal, greater or equal, with JavaScript's `<`, `>`, `<=` and `>=` on the values as given. Two strings compare as text, so `"10"` is less than `"9"`; a number and a numeric string compare as numbers.
+: Less than, greater than, less or equal, greater or equal. When both values are numbers or numeric strings, they compare as numbers, so `(lt "9" "10")` is true. Two other strings compare as text.
 
 `and`, `or`
 : True when both are truthy, or either is. They take exactly two arguments, and a third fails the render: `and takes exactly 2 arguments, got 3`.
@@ -48,7 +48,8 @@ These are the helpers for the project's template engine, Handlebars in 1.0. Patt
 : `{{defaultValue value fallback}}` gives `value`, or `fallback` when `value` is `undefined` or `null`. An empty string is kept.
 
 `ifCond`
-: `{{#ifCond a op b}}`, with `op` one of `==`, `===`, `!=`, `!==`, `<`, `>`, `<=`, `>=`, `&&` and `||`. Any other operator is false.
+: `{{#ifCond a op b}}`, with `op` one of `==`, `===`, `!=`, `!==`, `<`, `>`, `<=`, `>=`, `&&` and `||`. `<`, `>`, `<=` and `>=` compare as `lt`, `gt`, `lte` and `gte` do.
+: Any other operator fails the render: `ifCond: unknown operator "<op>": use ==, ===, !=, !==, <, >, <=, >=, && or ||`.
 
 The comparisons take two arguments and ignore any more.
 
