@@ -124,3 +124,8 @@ One command, `pd`
 
 An MCP server
 : In `pd dev`, and as `pd mcp` for a client that starts a process: what a component accepts, where it is used, which stylesheets style it and what a change reaches, read-only. [MCP server](/reference/mcp/)
+
+## Privacy
+
+Local by design
+: Runs on your machine, with no telemetry, usage data or crash reports, and no network requests of its own. [Local by design](/idea/local-by-design/)
