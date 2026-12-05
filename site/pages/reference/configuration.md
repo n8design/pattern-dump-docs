@@ -94,6 +94,11 @@ An object. Default `{ strategy: "parallel", dir: "<sourceDir>/styles" }`.
 : A list of strings: names, or a prefix ending in `*` (`"--dialog-*"`). Default `[]`.
 : Custom properties a component may read without a fallback that no stylesheet or theme declares: ones a script sets, or the site that uses the design system. Any other is a [`PROPERTY_UNDECLARED`](/reference/diagnostics/#kinds) warning on the component and in `pd audit`. Kiosk (component pages) lists these under "Adjust with". `site.checks.allowProperties` is the same for the site's own pages.
 
+`styles.tokens`
+: A path from the project's root, or `false`. Default: `design.tokens.json` in `styles.dir`, when it exists.
+: The DTCG file that describes the design tokens: when to use each, its type and whether it is deprecated. `false` reads none. [Design tokens](/reference/design-tokens/#the-dtcg-file) has the file's format and its findings.
+: Any other value: `"styles.tokens" must be a path to the DTCG file, such as "src/styles/design.tokens.json", or false for none`.
+
 ## Base layer
 
 `documentBase`
