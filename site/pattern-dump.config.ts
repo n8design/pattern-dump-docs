@@ -52,6 +52,18 @@ export default defineConfig({
     // components/social-image), once site.url is set. Cloudflare's build has no Chromium, so the cards are rendered
     // with `npx pd social` (from site/, with PD_SITE_URL set) and committed in site/social/.
     socialImages: { component: "components/social-image" },
+    // Kiosk: a page for each component whose .md says kiosk: true, under /components/, with an overview there. The
+    // sections follow the style guide's folders; the layouts are layouts/component and layouts/components.
+    kiosk: {
+      path: "/components/",
+      sections: [
+        { title: "Atoms", folders: ["atoms"] },
+        { title: "Content", folders: ["components"] },
+        { title: "Molecules", folders: ["molecules"] },
+        { title: "Organisms", folders: ["organisms"] },
+        { title: "Views", folders: ["views"] },
+      ],
+    },
     categories: {
       notes: { label: "Notes", description: "Short articles about this site" },
     },
