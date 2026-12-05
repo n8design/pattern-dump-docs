@@ -35,7 +35,7 @@ The [command line reference](/reference/cli/#pd-build) has the options. [Publish
 ## Folders
 
 `--out`, `build.outDir`, `outDir`
-: The workbench's folder, the first of the three that is set, resolved against the root.
+: The workbench's folder, the first of the three that is set. `--out` is resolved against the folder you run `pd build` in, as in `pd export`; `build.outDir` and `outDir` against the root.
 
 `--base`, `build.basePath`
 : The path the workbench is served from. Default: `/`. Normalised to one slash at each end: `docs/htwoo` is `/docs/htwoo/`, empty is `/`.
