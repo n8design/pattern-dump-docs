@@ -43,6 +43,8 @@ The [command line reference](/reference/cli/#pd-build) has the options. [Publish
 `site.outDir`
 : The site's folder. The site is served from the path in `site.url`, else from `/`.
 
+Each folder `pd build` writes holds `_pd/output.json`, which says the folder is Pattern Dump's and which version wrote it: `{"by":"pattern-dump","version":"<version>"}`. Nothing reads it yet.
+
 `build.workbench`
 : `false` writes the site only: the workbench's folder is neither replaced nor written, its base path is not used, and its folder checks are skipped. The summary's first line is then `[pd build] workbench: not built (build.workbench: false); the pages link to it at <workbenchUrl>`.
 
@@ -55,6 +57,8 @@ A folder that contains the project
 
 A folder that overlaps one Pattern Dump reads
 : `pd build: --out <dir> overlaps <kind> <source>, which Pattern Dump reads: choose another folder` when the workbench is built, and `pd build: site.outDir <dir> overlaps <kind> <source>, which Pattern Dump reads: choose another folder` for the site. Both folders are checked against everything Pattern Dump reads: the patterns, styles, data, scripts, theme, asset and pages folders, the helpers file or folder, the site's head file, each file of `site.pages`, and the config file `--config` names. With `site.socialImages`, the social images folder is one of them, and so is each folder of `site.mounts`. `<kind>` says which one, such as `the data folder` or `the mounted folder <from> (site.mounts)`.
+
+Both checks compare the folders as written and as the file system resolves them, so a folder reached through a symbolic link to a parent folder is refused like the folder it leads to.
 
 A folder in `node_modules`
 : `pd build: --out <dir> is in a node_modules folder, which holds installed packages: choose another folder, like ./dist`, and the same with `site.outDir`. Replaced, the folder would take the installed packages with it. Inside the project only the path below it counts, so a project that is itself in a `node_modules` folder can still build into `./dist`.
