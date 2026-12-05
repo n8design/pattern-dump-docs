@@ -62,6 +62,9 @@ From 1.0 on, a breaking change waits for 2.0, so 1.0 removes every name that cha
 `partials/base`
 : Now `partials/document`, in the skin.
 
+`site.feeds.author.uri`
+: Now `site.feeds.author.url`, as in `site.authors` and `site.organization`. An Atom feed still writes it in its `<uri>` element.
+
 ### The config
 
 A config with `storefront` fails to load. The message names the key, then each key under it by its new name:
@@ -91,7 +94,34 @@ Rename the component's folder and files, `partials/base/base.hbs` (and its `.jso
 
 A skin that comes from a pattern package is renamed in that package, and a site on it moves both pins together.
 
+### Removed: `site.collections`
+
+`site.collections`, deprecated since 0.5, is gone. A skin whose `partials/document` schema still lists it gets a problem on every page:
+
+```txt
+partials/document lists site.collections, which is gone in 1.0: remove it from the schema, and declare a query on the layouts that show the list instead (x-pd-query on a sub-key of page, such as page.latest with { "collections": ["articles"], "sort": "date", "limit": 3 })
+```
+
+The folder in the example is the first one the schema listed, else `articles`. A config that sets `site.globals.collections` gets `site.globals.collections is gone in 1.0: remove it from the config, and declare a query on the layouts that show a list of pages (x-pd-query on a sub-key of page)`. [Collections and queries](/reference/collections-and-queries/) has the queries.
+
+### Stricter checks
+
+Some inputs that were taken without a word are refused now, each with a message that says what to write instead:
+
+- A pattern package's `patternDump` field with a field of the wrong type stops `pd`, naming the package and the field. A field Pattern Dump doesn't know is a warning. [Pattern packages](/reference/pattern-packages/) has the messages.
+- A key that a `packages` object or the `shell.brand.logo` object doesn't have is refused, with the nearest name.
+- `site.host` can't be one of the workbench's names (`localhost`, `127.0.0.1`, `pd.localhost`, `::1`), nor `mcp.localhost` while `mcp.host` is not set.
+- An operator `ifCond` doesn't know fails the render, naming it. It used to render the else branch.
+
 ### What else can need an edit
+
+- `pd build --out` is resolved against the folder you run `pd build` in, as `pd export --out` is: `pd build --root x --out y` writes to `./y`, not `x/y`. `build.outDir` and `outDir` stay relative to the root.
+- `pd graph`, `pd describe` and `pd affected` leave drafts and scheduled pages out, as `pd build` does, so `pd graph --json` is the build's `api/graph.json`.
+- In `api/graph.json`, a `uses-property` edge's `context` is now `inContext`, and a page's `file` and a `renders` edge's `via` start at the project's root. [Relationships](/concepts/relationships/) has the graph.
+- The MCP `checks` answer says `from: "last-audit"`, not `"last audit"`.
+- `{{getLastNumericId}}` counts the ids a render has minted: 1, 2, 3. It answered `0` for almost every id, so ids built from it repeated; they differ now, and the markup changes with them.
+- `lt`, `gt`, `lte`, `gte` and `ifCond` compare two numeric strings as numbers: `(lt "9" "10")` is true now.
+- `pattern-dump`'s types declare `defineConfig` and the config types only. A project that imported `validateConfig`, `ConfigError` or another internal name as a type drops it.
 
 - The text below the front matter of the style guide's `src/patterns/index.md` is shown now: without `shell.start`, as the workbench's introduction, and `pd build` publishes it. Move notes not meant for readers out of it.
 - `pd dev` labels each line by its source, such as `[sass]` or `[components]`, not `[dev-server]`, and no longer prints `Listening at`. Its first line is `<pd> pattern-dump <version> · <address>`, and it ends its startup with `[pd] Ready in`. A script that waits for a line waits for the new one.
