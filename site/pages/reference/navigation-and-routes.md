@@ -43,6 +43,9 @@ Two files for one route
 No pages folder
 : `the pages folder <dir> does not exist`, also when the path is a file.
 
+A symbolic link that leads out of the project
+: `<path> is a link to <target>, outside the project: Pattern Dump reads only files inside the project, so it is left out; copy the file in, or remove the link`. A link that leads to nothing says `to nothing`, and one that leads to a folder it is in says `to <target>, a folder it is in itself`, in place of `to <target>, outside the project`. A link inside the project is read as the file or folder it leads to.
+
 A page where the workbench is published
 : `<path>: the page <route> is at <wbPath>, where the workbench is published on this host (site.workbenchUrl), so the workbench would overwrite it there` (or `under`), matched by whole segments.
 
