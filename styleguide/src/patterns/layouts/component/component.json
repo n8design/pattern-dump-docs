@@ -1,0 +1,23 @@
+{
+  "title": "Button",
+  "body": "<article class=\"component-page\"><header class=\"component-intro\"><div class=\"component-title\"><h1>Button</h1><p class=\"component-status\">Stable</p></div></header><div class=\"component-lead\"><p>A button starts an action on the page.</p></div></article>",
+  "page": {
+    "components": [
+      {
+        "title": "Atoms",
+        "route": "/components/#atoms",
+        "components": [
+          { "title": "Button", "route": "/components/button/", "status": "stable", "current": true },
+          { "title": "Figure", "route": "/components/figure/", "status": "stable", "current": false }
+        ]
+      },
+      {
+        "title": "Molecules",
+        "route": "/components/#molecules",
+        "components": [
+          { "title": "Search field", "route": "/components/search-field/", "status": "draft", "current": false }
+        ]
+      }
+    ]
+  }
+}

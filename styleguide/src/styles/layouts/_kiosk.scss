@@ -1,0 +1,21 @@
+@use "../base/tokens";
+
+// What the component pages and their overview share (site.kiosk, layouts/component and layouts/components). Pattern
+// Dump writes their markup; these rules give it the reading page's looks, so a component page reads like a doc page.
+
+// Text for screen readers only ("Status: "), hidden as base/visually-hidden.scss hides it.
+.component-visually-hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// A status in words: small and muted, never a badge.
+.component-status {
+  margin: 0;
+  font-size: var(--font-size--1);
+  color: var(--color-text-muted);
+}

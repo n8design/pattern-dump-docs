@@ -1,0 +1,24 @@
+{{#> pages-frame }}
+<div class="reading kiosk">
+  <div class="reading-row">
+    <div class="reading-article">{{{body}}}</div>
+    <div class="reading-aside">
+      <nav class="kiosk-nav" aria-labelledby="kiosk-nav-title">
+        <p class="kiosk-nav-title" id="kiosk-nav-title">Components</p>
+        <p class="kiosk-nav-filter"><input type="checkbox" id="show-drafts" data-remember="drafts"> <label for="show-drafts">Show drafts</label></p>
+        <ul class="kiosk-nav-groups" role="list">
+          {{#each page.components}}
+          <li><a class="kiosk-nav-group" href="{{route}}">{{title}}</a>
+            <ul class="kiosk-nav-list" role="list">
+              {{#each components}}
+              <li><a class="kiosk-nav-link" href="{{route}}" data-status="{{status}}"{{#if current}} aria-current="page"{{/if}}>{{title}}{{#if (eq status "draft")}} <span class="kiosk-nav-status">draft</span>{{/if}}{{#if (eq status "deprecated")}} <span class="kiosk-nav-status">deprecated</span>{{/if}}{{#if (eq status "removed")}} <span class="kiosk-nav-status">removed</span>{{/if}}</a></li>
+              {{/each}}
+            </ul>
+          </li>
+          {{/each}}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+{{/pages-frame}}

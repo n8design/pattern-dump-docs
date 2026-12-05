@@ -1,0 +1,13 @@
+@use "../base/tokens";
+@use "kiosk";
+
+// The overview of the component pages (site.kiosk, layouts/components), in the reading column: each section a
+// heading, its components a list as views/list sets a listing, each with its status and description.
+// A title of one long word at large text sizes, as base/page.scss sets .page-title.
+.component-overview h1 { margin: 0; hyphens: auto; overflow-wrap: break-word; }
+.component-coverage { margin: 1.25rem 0 0; font-size: 1.12em; line-height: 1.6; }
+.component-overview h2 { margin: 3rem 0 0; }
+.component-list { display: flex; flex-direction: column; gap: 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.component-list a { font-weight: var(--font-weight-semibold); }
+.component-list .component-status { display: inline; margin-inline-start: tokens.$space-xs; }
+.component-description { display: block; margin-block-start: tokens.$space-xs; color: var(--color-text-muted); }

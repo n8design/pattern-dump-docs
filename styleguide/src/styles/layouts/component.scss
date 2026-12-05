@@ -1,0 +1,138 @@
+@use "../base/tokens";
+@use "kiosk";
+
+// A component's page (site.kiosk, layouts/component), on the reading page's grid (base/reading.scss): the page in the
+// reading column, the component navigation in the aside where a doc page has "In this section". Pattern Dump writes
+// the page's markup; these rules only set it, with the looks the site already has for the same things.
+
+// The navigation, as molecules/section-nav: a hairline at its inline start, its label in small capitals.
+.kiosk-nav {
+  padding-inline-start: 1.25rem;
+  border-inline-start: tokens.$hairline solid var(--color-hairline);
+  font-size: 0.9375rem;
+}
+.kiosk-nav-title { @include tokens.eyebrow; margin: 0 0 0.875rem; }
+.kiosk-nav-filter {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-sm;
+  margin: 0 0 tokens.$space-md;
+  font-size: var(--font-size--1);
+  color: var(--color-text-muted);
+}
+.kiosk-nav-filter input { inline-size: 1em; block-size: 1em; margin: 0; accent-color: var(--color-primary); }
+.kiosk-nav-groups,
+.kiosk-nav-list { margin: 0; padding: 0; list-style: none; }
+.kiosk-nav-groups > li + li { margin-block-start: tokens.$space-md; }
+.kiosk-nav-group { font-weight: var(--font-weight-semibold); color: var(--color-heading); text-decoration: none; }
+.kiosk-nav-list { display: flex; flex-direction: column; gap: 0.625rem; margin-block-start: 0.625rem; }
+.kiosk-nav-link { color: var(--color-text); text-decoration: none; }
+.kiosk-nav-link[aria-current="page"] { @include tokens.current-underline; font-weight: var(--font-weight-semibold); text-underline-offset: 0.3em; }
+.kiosk-nav-status { font-size: var(--font-size--1); color: var(--color-text-muted); }
+.kiosk-nav :is(a, input):focus-visible { outline: 0.125rem solid var(--color-primary); outline-offset: 0.125rem; }
+// Show drafts: off by default, so drafts are hidden until a reader turns them on (the box remembers it). The page
+// being read stays listed, draft or not. Works without script.
+.kiosk:has(#show-drafts:not(:checked)) .kiosk-nav-list > li:has(> [data-status="draft"]:not([aria-current])) { display: none; }
+
+// The intro: the trail as molecules/breadcrumbs, the title with its status beside it.
+.component-crumbs { margin-block-end: tokens.$space-md; font-size: var(--font-size--1); }
+.component-crumbs ol { display: flex; flex-wrap: wrap; gap: tokens.$space-xs; margin: 0; padding: 0; list-style: none; }
+.component-crumbs li { display: flex; gap: tokens.$space-xs; }
+.component-crumbs li + li::before { content: "/" / ""; color: var(--color-text-muted); }
+.component-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: tokens.$space-xs tokens.$space-md; }
+.component-title h1 { margin: 0; hyphens: auto; overflow-wrap: break-word; }
+
+// The examples' theme: a row of radios with their names, small, above the default example.
+.component-theme { display: flex; flex-wrap: wrap; align-items: center; gap: tokens.$space-xs tokens.$space-md; margin: 1.25rem 0 0; padding: 0; border: 0; font-size: var(--font-size--1); }
+.component-theme legend { float: inline-start; margin-inline-end: tokens.$space-xs; padding: 0; color: var(--color-text-muted); }
+.component-theme-option { display: inline-flex; align-items: center; gap: tokens.$space-xs; }
+.component-theme-option input { margin: 0; accent-color: var(--color-primary); }
+.component-theme-swatch { display: inline-flex; }
+.component-theme-swatch:empty { display: none; }
+
+// The examples, framed as a live example in the text (base/doc-example.scss): a hairline and a little room, no fill.
+.component-example { margin: 1.25rem 0 0; }
+.component-example iframe {
+  display: block;
+  box-sizing: content-box;
+  inline-size: calc(100% - 2rem - 0.125rem);
+  padding: 1rem;
+  border: tokens.$hairline solid var(--color-hairline);
+}
+.component-example-stage { overflow: hidden; }
+.component-example figcaption { margin-block-start: tokens.$space-sm; font-size: var(--font-size--1); color: var(--color-text-muted); }
+
+// A live example's caption names the component in code (base/doc-example.scss): at large text sizes on a phone, a
+// long id, and the link that names it, break rather than running out of the column.
+.component-body .doc-example figcaption { overflow-wrap: anywhere; }
+
+// The lead, as a doc page's description: a little larger than the text.
+.component-lead { margin-block-start: 1.25rem; font-size: 1.12em; line-height: 1.6; }
+.component-lead > :first-child { margin-block-start: 0; }
+.component-lead > :last-child { margin-block-end: 0; }
+
+// A notice, as components/note: between hairlines, no colour, no ground.
+.component-notice { margin-block: 1.25rem 0; padding-block: tokens.$space-md; border-block: tokens.$hairline solid var(--color-hairline); }
+
+// "On this page", as components/toc, here in the column after the intro.
+.component-toc { margin-block-start: 2.5rem; padding-inline-start: 1.25rem; border-inline-start: tokens.$hairline solid var(--color-hairline); font-size: 0.9375rem; }
+.component-toc-title { @include tokens.eyebrow; margin: 0 0 0.875rem; }
+.component-toc ol { display: flex; flex-direction: column; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+.component-toc ol ol { margin-block-start: 0.625rem; padding-inline-start: tokens.$space-md; }
+.component-toc a { color: var(--color-text); text-decoration: none; }
+.component-toc a:focus-visible { outline: 0.125rem solid var(--color-primary); outline-offset: 0.125rem; }
+
+// The sections, spaced as a doc page's body.
+.component-body h2 { margin: 3rem 0 0; }
+.component-body h3 { margin: 2rem 0 0; }
+.component-body p { margin: 0.75rem 0 0; }
+.component-body :is(ul, ol, dl) { margin-block: 0.75rem 0; }
+
+// Do and Don't side by side while each has 16rem; one above the other below that.
+.component-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 tokens.$space-lg; }
+// The anatomy's tree and its stylesheets' paths need the column's width: one above the other at every width.
+.component-pair:has(> .component-anatomy) { grid-template-columns: minmax(0, 1fr); }
+
+// The variants: one after another, the text above its example, a hairline between them.
+.component-variants { margin-block-start: 2rem; }
+.component-variant + .component-variant { margin-block-start: 2rem; padding-block-start: 2rem; border-block-start: tokens.$hairline solid var(--color-hairline); }
+.component-variant h3 { margin-block-start: 0; }
+.component-fallback { color: var(--color-text-muted); }
+
+// The anatomy: the template's tree, each level a hairline in from the one above; tags and classes in mono.
+.component-anatomy ol { margin: 0; padding: 0 0 0 tokens.$space-md; list-style: none; border-inline-start: tokens.$hairline solid var(--color-hairline); }
+.component-anatomy > ol { padding-inline-start: 0; border: 0; }
+.component-anatomy li { padding-block: tokens.$space-xs; }
+.component-anatomy-tag,
+.component-anatomy-note,
+.component-anatomy-block,
+.component-where,
+.component-none { color: var(--color-text-muted); }
+.component-anatomy-note,
+.component-anatomy-block,
+.component-where { font-size: var(--font-size--1); }
+.component-styles dt,
+.component-api dt { margin-block-start: tokens.$space-md; font-weight: var(--font-weight-semibold); }
+.component-styles dd,
+.component-api dd { margin: tokens.$space-xs 0 0; }
+
+// The data: a table between hairlines while it fits; below 34em of its own, each row stacked, a labelled value a line.
+.component-data-wrap { margin-block-start: 0.75rem; container: component-data / inline-size; }
+.component-data { inline-size: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.component-data caption { padding-block-end: tokens.$space-sm; text-align: start; font-size: var(--font-size--1); color: var(--color-text-muted); }
+.component-data :is(th, td) { padding: tokens.$space-sm tokens.$space-md tokens.$space-sm 0; text-align: start; vertical-align: top; border-block-end: tokens.$hairline solid var(--color-hairline); }
+.component-data thead th { font-size: var(--font-size--1); font-weight: var(--font-weight-semibold); color: var(--color-text-muted); }
+.component-data tbody th { font-weight: var(--font-weight-semibold); }
+.component-cell-label { display: none; }
+@container component-data (width < 34em) {
+  .component-data,
+  .component-data :is(caption, tbody, tr, th, td) { display: block; }
+  .component-data thead { position: absolute; inline-size: 0.0625rem; block-size: 0.0625rem; overflow: hidden; clip-path: inset(50%); }
+  .component-data tr { padding-block: tokens.$space-sm; border-block-end: tokens.$hairline solid var(--color-hairline); }
+  .component-data :is(th, td) { padding: 0; border: 0; }
+  .component-data td { display: flex; flex-wrap: wrap; gap: 0 tokens.$space-sm; }
+  .component-cell-label { display: inline; min-inline-size: 6em; color: var(--color-text-muted); }
+}
+
+// The link into the style guide, closing the page as the pager does: a hairline above.
+.component-styleguide-link { margin: 3rem 0 0; padding-block-start: tokens.$space-md; border-block-start: tokens.$hairline solid var(--color-hairline); }
