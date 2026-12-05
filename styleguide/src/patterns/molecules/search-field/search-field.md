@@ -1,9 +1,22 @@
 ---
 title: Search field
 description: A labelled search input with a submit button.
-status: draft
 requireScript: [search-field]
+status: draft
+kiosk: true
 ---
+
+A search field is a labelled input with a button that sends the search. It is a draft: in this style guide, it shows the words it was sent instead of opening a result page.
+
+## When to use
+
+- For a search form of its own, where the button names the action.
+
+## Accessibility
+
+- The form has the role `search`, and the input has a label of its own.
+
+## How it is built
 
 Composes two components:
 

@@ -1,6 +1,24 @@
 ---
 title: Listing card
+status: stable
+kiosk: true
 ---
+
+A listing card shows one page in a list of pages: its title as a link, its date, a teaser of three lines at most, and its tags.
+
+## When to use
+
+- In a list of articles or notes, where the reader scans titles and dates.
+
+## When not to use
+
+- When every page has an image: the grid shows it.
+
+## Accessibility
+
+- Only the title is a link, so a screen reader reads one link per page.
+
+## How it is built
 
 One page of a listing, as the list view (`views/list`) shows it: its title as a link, its date, a teaser of three
 lines at most, and its tags. Only the title is a link, so a screen reader reads one link per page.

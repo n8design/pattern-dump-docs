@@ -1,6 +1,25 @@
 ---
 title: Breadcrumbs
+status: stable
+kiosk: true
 ---
+
+Breadcrumbs show where a page sits: Home, each folder above it, then the page itself.
+
+## When to use
+
+- On pages a level or more below Home.
+
+## When not to use
+
+- On the home page, whose trail is empty.
+
+## Accessibility
+
+- The current page is marked with `aria-current="page"`.
+- The separators are drawn by CSS, so screen readers don't read them.
+
+## How it is built
 
 Where the page sits: Home, each folder above it, then the page itself (`aria-current="page"`). The separators are
 drawn by CSS, so screen readers don't read them. A layout that declares `page.breadcrumbs` includes it,

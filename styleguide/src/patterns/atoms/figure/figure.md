@@ -2,7 +2,24 @@
 title: Figure
 description: An image with a caption, numbered in the article.
 status: stable
+kiosk: true
 ---
+
+A figure is an image, a drawing or a table with a caption that says what to take from it. The page numbers its figures in order, and on a narrow screen a drawing too small to read gets an Enlarge button.
+
+## When to use
+
+- For an image, a drawing or a table that makes a point the text refers to.
+
+## When not to use
+
+- For decoration: an image without a caption stays an image and isn't numbered.
+
+## Accessibility
+
+- Enlarge opens the drawing in a full-screen dialog that Close, Esc and the back gesture close, and focus returns to the button.
+
+## How it is built
 
 Pattern Dump writes the figure itself, from the markdown: an image with a title, on a line of its own, is a
 `<figure class="doc-figure">` with the title as its `<figcaption>`. A symbol image (`![Alt](#stem "Caption")`) and an

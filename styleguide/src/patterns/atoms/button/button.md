@@ -1,8 +1,26 @@
 ---
 title: Button
-description: Triggers an action.
+description: A button starts an action on the page, such as sending a form.
 status: stable
+kiosk: true
 ---
+
+A button starts an action on the page, such as sending a form. It comes in two emphases, primary and secondary, and as a button with an icon only.
+
+## When to use
+
+- For an action on the page: sending, opening, closing, copying.
+
+## When not to use
+
+- To go to another page: that is a link.
+
+## Accessibility
+
+- An icon-only button keeps its label as its accessible name.
+- `type` is `button` unless the button sends or resets a form.
+
+## How it is built
 
 Triggers an action. `variant` picks the emphasis.
 

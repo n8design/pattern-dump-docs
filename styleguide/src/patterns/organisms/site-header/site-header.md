@@ -1,7 +1,23 @@
 ---
 title: Site header
 requireScript: [site-header]
+status: stable
+kiosk: true
 ---
+
+The site header is the bar at the top of every page: the logo and the site's name, linking home, then the sections, a link to the code on GitHub and a search field. When they no longer fit in one row, a menu button takes their place and opens them as a menu.
+
+## When to use
+
+- Once per page, at the top.
+
+## Accessibility
+
+- The menu button is named "Menu", and `aria-expanded` follows the menu.
+- Escape and a click outside close the menu, and focus returns to the button.
+- ⌘K or Ctrl K moves focus to the search field.
+
+## How it is built
 
 The bar at the top of every page: the logo mark and the site's name, linking home; the sections
 (`molecules/site-nav`); a link to the project's code on GitHub, when `site.globals.repository` is set, shown as
