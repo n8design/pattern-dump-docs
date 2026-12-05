@@ -63,13 +63,28 @@ So the graph can say when one component's stylesheet reaches into another's clas
 
 Pattern Dump also reads an `assets.css` file in the asset folders and a template's own `<style>` for the classes they define. An `assets.css` given as an address and a template's `<link>` are named in the graph but never fetched, so their classes stay unknown.
 
+The graph also keeps which custom properties each component reads and where they are declared, from the compiled CSS, so a `var()` that a mixin writes counts for the rule that includes it:
+
+`property`
+: A node per custom property.
+
+`uses-property`
+: An edge from the class a rule styles to a property the rule reads, or from the stylesheet for a rule with no class, such as `:root`. `inContext` is `true` when the rule styles the class only inside another one, as `.tile .card` does. `fallback` is the default a `var()` gives, as written, such as `30rem` for `var(--width, 30rem)`; it is left out when one read has none.
+
+`declares`
+: An edge from a stylesheet or a theme to a property it declares, with `--x: …` or `@property --x`. Its `context` is the at-rule the declaration sits in.
+
+Values are not in the graph: they change with every theme. [Design tokens](/reference/design-tokens/) has them.
+
 The Relationships tab shows all of this under Style, in four groups: Stylesheet, Borrows classes from, Styles classes of, and Its classes are styled by. `pd audit` and the Audit tab list these style couplings beside the findings, as information. They are never counted as defects.
 
 ## Pages
 
 A site page is in the graph too. It renders with its layout, and it places every component it shows: each `pd-` tag, each `pattern` fence, its listing's view and that view's card. A layout's queries place their card and view on every page that renders with it, unless the page turns the query off. So for a component, the graph knows every page it appears on, directly or through a component that includes it.
 
-`pd describe`, `pd affected` and `pd mcp` read the site as `pd dev` shows it, drafts and scheduled pages included. The `api/graph.json` that `pd build` writes leaves them out, as the published site does.
+A page's `file`, and the `via` of its layout when a folder's `childLayout` gives it, start at the project's root, as every path in the graph does. A page from `site.pages` names the file it is read from, so `pd affected` on that file finds its page.
+
+`pd graph`, `pd describe` and `pd affected` read the site as `pd build` does: drafts and scheduled pages are left out, as on the published site, so `pd graph --json` is the `api/graph.json` that `pd build` writes. `pd dev` and the MCP server read it as `pd dev` shows it, drafts and scheduled pages included.
 
 ## Scripts and symbol sets roll up
 
