@@ -51,7 +51,6 @@ A diagnostic is what Pattern Dump finds in a component when it renders it: a kin
 `CLOSED_DIALOG`
 : An info, source `render`, when a component renders nothing but closed `<dialog>` elements, so its preview is empty: `this example is a closed dialog, so its preview shows nothing: Pattern Dump doesn't open it. Give its data an open state (the open attribute on the <dialog>) to show it, in a variant of its own if the closed one should stay`. On the component's own Diagnostics tab only. In [Kiosk (component pages)](/reference/kiosk/#examples), such an example says so under its frame.
 
-`CASCADE_WARNING` and `HIGHLIGHT_FALLBACK` are declared kinds, but nothing reports them.
 
 ## The Diagnostics tab
 
