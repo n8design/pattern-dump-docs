@@ -17,7 +17,7 @@ export default defineConfig({
       path: …,
       author: {
         name: …,
-        uri: …,
+        url: …,
       },
     },
   },
@@ -70,8 +70,8 @@ export default defineConfig({
 : With `format: "both"`, `{ atom, rss }`, a name for each. Use it to keep the address a feed already has (see [Addresses](#addresses)).
 
 `site.feeds.author`
-: `{ name, uri }`, `name` required. No default.
-: Who writes the site. An Atom feed needs its `name`. RSS gives the name as each item's `dc:creator`. `uri` is an absolute `http` or `https` URL, a page about the author.
+: `{ name, url }`, `name` required. No default.
+: Who writes the site. An Atom feed needs its `name`. RSS gives the name as each item's `dc:creator`. `url` is an absolute `http` or `https` URL, a page about the author, which an Atom feed writes in its `<uri>` element.
 
 ## Which folders get a feed
 
@@ -158,8 +158,8 @@ Any other `content`
 A limit that isn't a whole number of 1 or more
 : `"site.feeds.limit" must be a whole number of 1 or more, such as 20`
 
-An author's `uri` that isn't an address
-: `"site.feeds.author.uri" must be an absolute http(s) URL, such as "https://example.com/about/"`
+An author's `url` that isn't an address
+: `"site.feeds.author.url" must be an absolute http(s) URL, such as "https://example.com/about/"`
 
 A path that isn't a file name
 : `"site.feeds.path" must be a file name ending in .xml, such as "index.xml", or { atom, rss } for a feed in both formats, such as { atom: "feed.xml", rss: "index.xml" }`
