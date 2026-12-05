@@ -167,6 +167,22 @@ Accessibility, in the Nav Rail, simulates colour-vision deficiencies on the prev
 
 The simulation is a filter on the preview (an SVG `feColorMatrix`), so your markup and CSS stay as they are. The choice is kept in the workbench's address, as `?cvd=`, so a link carries it, and the browser doesn't store it.
 
+## What reloads
+
+`pd dev` watches your project's files and those of every linked pattern package, and takes most changes while it runs. Each change prints one line in the terminal, labelled by its source.
+
+A template, its data, a stylesheet, a theme, a script or an asset
+: The preview on the Stage and the open site pages show the change.
+
+A component's `.md` or a folder's `index.md`
+: The Nav Rail's tree updates, since titles, status and order come from it, and so does the component on the Stage.
+
+A component added or removed
+: The Nav Rail's tree updates, and every open site page reloads, since a page may place the component.
+
+Global data and helper modules
+: Reloaded when the config names them, then the open pages reload. A file that fails to load keeps the last good version in use. The terminal and the open pages say so: `<file>: global data not reloaded, the last good ones are still in use: <file>: <message>`, or `helpers` in place of `global data`. The next good save takes effect.
+
 ## When to restart
 
 Some changes are not taken while `pd dev` runs:
@@ -175,12 +191,12 @@ The config
 : A change to anything in `pattern-dump.config.ts` but `site.globals` prints `[pd] <file> changed: restart pd dev to load it (only site.globals is taken without a restart)` in the terminal, where `<file>` is the config file, and the workbench shows it as an error notice, without `[pd] `. A config that no longer loads leaves `pd dev` running with the config it has.
 
 Pattern packages
-: Installing, updating or adding one.
+: Installing, updating or adding one, or editing an installed copy, which `pd dev` doesn't watch.
 
 Another file in a helper's folder
-: The helper module itself reloads. Any other file in its folder, such as one it imports, asks for a restart.
+: The helper module itself reloads. Any other file in its folder, such as one it imports, asks for a restart: `<file> changed: restart pd dev to load it (a helper's own imports are not reloaded)`.
 
-Global data and helpers, when the config names them, reload while `pd dev` runs. When one fails to load, the last good version stays in use, and the terminal and the open pages say so. The [configuration reference](/reference/configuration/#changes-while-pd-dev-runs) lists the config's messages.
+The [configuration reference](/reference/configuration/#changes-while-pd-dev-runs) lists the config's messages.
 
 ## Your workbench
 
