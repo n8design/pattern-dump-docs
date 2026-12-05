@@ -84,7 +84,19 @@ Every field is optional. Paths are relative to the package's folder, except `sty
 `exclude`
 : Globs of the package's own templates to leave out.
 
-The field is read as written, not validated. Unknown fields are ignored without a message; only `helpers` is checked.
+Pattern Dump checks the field as it checks the config, and names the package in each message as `pattern package "<name>"`:
+
+A field of the wrong type
+: An error that stops `pd`: `pattern package "<name>": "<field>" must be <what it takes>, not <value>`, such as `a list of strings`.
+
+A required field left out
+: An error: `pattern package "<name>": "<field>" is required in "<object>"`, such as `dir` in `styles` or `themes`.
+
+A field that isn't an object of folders
+: An error: `pattern package "<name>": "patternDump" must be an object of the package's folders, such as { "patterns": "patterns" }`.
+
+A field Pattern Dump doesn't know
+: A warning, never an error, so a package written for a later 1.x still loads: `pattern package "<name>": "<field>" is not a field Pattern Dump reads, so it is ignored`, with `: did you mean "<name>"?` when one is close.
 
 ## How sources combine
 
