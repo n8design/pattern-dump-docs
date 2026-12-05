@@ -15,6 +15,15 @@ A button starts an action on the page, such as sending a form. It comes in two e
 
 - To go to another page: that is a link.
 
+## Do
+
+- Give each view one primary button, for its main action.
+- Name the action in the label, as a verb.
+
+## Don't
+
+- Don't put two primary buttons side by side.
+
 ## Accessibility
 
 - An icon-only button keeps its label as its accessible name.

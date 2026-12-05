@@ -14,6 +14,14 @@ A listing card shows one page in a list of pages: its title as a link, its date,
 
 - When every page has an image: the grid shows it.
 
+## Do
+
+- Write each page's description as its teaser.
+
+## Don't
+
+- Don't repeat the title in the description: the card shows both.
+
 ## Accessibility
 
 - Only the title is a link, so a screen reader reads one link per page.

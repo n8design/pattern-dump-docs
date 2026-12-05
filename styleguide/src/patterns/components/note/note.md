@@ -14,6 +14,15 @@ A note is a short aside in the text, between hairlines above and below. Its head
 
 - For the main point of a section: that belongs in the text.
 
+## Do
+
+- Name the kind in the heading, such as "Note" or "Warning".
+- Keep it to a few sentences.
+
+## Don't
+
+- Don't place notes one after another.
+
 ## Accessibility
 
 - A note is an `aside` with the role `note`, so a screen reader announces it as one.

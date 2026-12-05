@@ -12,6 +12,14 @@ A search field is a labelled input with a button that sends the search. It is a 
 
 - For a search form of its own, where the button names the action.
 
+## Do
+
+- Label the input, even when a placeholder shows a hint.
+
+## Don't
+
+- Don't use the placeholder as the label.
+
 ## Accessibility
 
 - The form has the role `search`, and the input has a label of its own.

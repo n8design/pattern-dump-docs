@@ -14,6 +14,14 @@ Breadcrumbs show where a page sits: Home, each folder above it, then the page it
 
 - On the home page, whose trail is empty.
 
+## Do
+
+- Use the folders' titles, so the trail reads like the navigation.
+
+## Don't
+
+- Don't link the current page: it is the trail's last item, as text.
+
 ## Accessibility
 
 - The current page is marked with `aria-current="page"`.

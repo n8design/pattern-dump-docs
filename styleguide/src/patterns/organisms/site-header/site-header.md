@@ -11,6 +11,14 @@ The site header is the bar at the top of every page: the logo and the site's nam
 
 - Once per page, at the top.
 
+## Do
+
+- Keep the sections few and short, so the row holds on a laptop.
+
+## Don't
+
+- Don't add links to the header's row: each one moves the point where it collapses into the menu.
+
 ## Accessibility
 
 - The menu button is named "Menu", and `aria-expanded` follows the menu.

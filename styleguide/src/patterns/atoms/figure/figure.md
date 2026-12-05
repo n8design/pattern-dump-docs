@@ -15,6 +15,15 @@ A figure is an image, a drawing or a table with a caption that says what to take
 
 - For decoration: an image without a caption stays an image and isn't numbered.
 
+## Do
+
+- Say in the caption what the reader should take from the figure.
+- Write alt text that says what it shows.
+
+## Don't
+
+- Don't write the number into the caption: the page writes it.
+
 ## Accessibility
 
 - Enlarge opens the drawing in a full-screen dialog that Close, Esc and the back gesture close, and focus returns to the button.
