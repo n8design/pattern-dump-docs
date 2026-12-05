@@ -123,6 +123,8 @@ The overview's `h1` is "Components". Under it, a line counts the pages, how many
 
 An example is the component's preview in an `iframe`, from the same `/preview/` address the workbench uses, so it links the base layer of the design system the component comes from and none of the skin's. A component whose [preview layout](/reference/component-files/#preview-layout) is `full`, such as a template or a page, is drawn at a desktop width of 80em and scaled to its column, with an "Open full width" link. Without script, it is drawn at the column's width. An example that renders only closed dialogs says so under its frame: "This example is a closed dialog, so it shows nothing until it is opened."
 
+The frame runs the design system's own templates, stylesheets and scripts on the site's origin, without a sandbox, as the workbench's previews do: Pattern Dump trusts them like code, as its [security policy](https://github.com/n8design/pattern-dump/blob/main/SECURITY.md#what-counts) says. The workbench needs frames without a sandbox to track focus, run the accessibility checks and show a full page.
+
 With two or more themes, a theme control changes every example on the page, never the page itself. It offers the themes of the source the component comes from (the design system's, never a skin package's). The control is a radio group, one radio per theme with its name and its swatch, the colours the workbench's theme picker shows, so a theme is never told by colour alone. The next component page opens in the theme last chosen, for the rest of the visit in that tab. Without script, the examples show the default theme and the control isn't shown.
 
 ## Writing the documentation
