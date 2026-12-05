@@ -24,7 +24,15 @@ Every folder path in the config resolves against the project root (`--root`), ne
 
 ## Problems in the config
 
-Pattern Dump validates the config when it loads it, and lists all problems at once: first `<file>: invalid config`, then one line per problem, two spaces and `- <problem>`. `<file>` is the config file, and in the problem lines `<path>` is the key's full path, such as `styles.dir`. The command line prints a config problem without a stack trace.
+Pattern Dump validates the config when it loads it, and lists all problems at once: first `<file>: invalid config`, then one line per problem, two spaces and `- <problem>`. `<file>` is the config file, and in the problem lines `<path>` is the key's full path, such as `styles.dir`. The command line prints a config problem without a stack trace; with `PD_DEBUG=1` set, it prints the stack too.
+
+A config that can't be read stops with one line that names the file:
+
+A JSON config that isn't valid JSON
+: `<file>: not valid JSON (<reason>)`.
+
+A TypeScript config that can't be bundled or imported
+: `<file> could not be loaded: <reason>`, with the place in the file when the bundler names one. When the config can't find `pattern-dump`, the line ends `: Pattern Dump isn't installed where the config can see it; run npm install in the project`.
 
 A missing required key
 : `missing required "<path>"`.
