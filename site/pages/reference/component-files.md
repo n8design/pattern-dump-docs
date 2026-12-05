@@ -114,6 +114,7 @@ Its metadata is read from the `---` block at its top only: a `key:` line in the 
 
 `requireAssets`
 : A symbol set, or a list: `<id>.svg`, else `images/<id>.svg`, from the first asset folder that has it, the project's before the packages'. It is inlined, hidden, into the preview; a preview leaves out a set no folder has without a word, while a site page fails on it.
+: An id is name segments joined by `/`, each of letters, digits, `.`, `_` and `-`, not starting with `.`. Any other id is a set no folder has. The file is looked up inside its asset folder only: a symbolic link there is followed when it stays inside the folder. One that leads out of it is left out with a warning: `symbol set <folder>/<file> is a link to <target>, outside its asset folder: Pattern Dump reads only files inside its asset folder, so it is left out; add the folder it leads into to assets.dir, such as "./node_modules/<package>/<folder>" for a package's files, or remove the link`.
 
 A variant with no `.md`, or an empty one, takes the base's documentation, and keeps its own title, description and status.
 
@@ -122,6 +123,8 @@ The scripts and symbol sets of everything a component includes load with it. A s
 ### A symbol set
 
 A symbol set is one SVG file of `<symbol>` elements, each with an `id`, which a template draws with `<use href="#<id>">`. Pattern Dump inlines the file as it is, hidden: in a preview with `style="display:none;position:absolute" aria-hidden="true"` on its root `<svg>`, and on a site page by its size (`width="0" height="0"`), never with `display:none`, after the page's symbol-image sprite and once per page.
+
+Before a set is inlined, Pattern Dump removes what could run or load from elsewhere: `<script>`, `<foreignObject>`, HTML elements such as `<div>` or `<img>` that would end the drawing on a page, every `on…` attribute, an `href` or `xlink:href` that doesn't start with `#`, and an animation that sets one of those. It warns once per set: `symbol set <id> (<file>): removed <list>`. Colours, styles and ids stay, and a set with nothing to remove is inlined byte for byte.
 
 An icon set, `assets/icons.svg`:
 
