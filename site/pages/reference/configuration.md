@@ -226,7 +226,7 @@ A raster image in an image slot is written as WebP variants. A raster image in a
 `shell.brand.logo`
 : A path, or `{ light, dark }`.
 : The Nav Rail shows the logo instead of the title. A path is used as the `<img src>` exactly as written. `{ light, dark }` renders a `<picture>` with a `(prefers-color-scheme: dark)` source.
-: Any other value: `"shell.brand.logo" must be a path or { light, dark }`.
+: Any other value: `"shell.brand.logo" must be a path or { light, dark }`. Another key in the object: `unknown key "shell.brand.logo.<key>"`, with `: did you mean "shell.brand.logo.<name>"?` when one is close.
 
 `shell.brand.logoAlt`
 : A string. Default: an empty `alt`.
@@ -253,7 +253,7 @@ A raster image in an image slot is written as WebP variants. A raster image in a
 
 `packages`
 : A list of package names or `{ name, exclude?, styles? }` objects.
-: Any other value: `"packages" must be a list of package names or { name, exclude, styles } objects`.
+: Any other value: `"packages" must be a list of package names or { name, exclude, styles } objects`. Another key in an object: `unknown key "packages[<n>].<key>"`, where `<n>` is its place in the list from 0, with `: did you mean "packages[<n>].<name>"?` when one is close.
 : A package is used once, also when it is named and is a peer of another. A package's `exclude` and `styles` apply however it is reached. `exclude` adds globs, relative to the package's patterns folder, to the package's own `exclude`. `styles: false` drops the package's styles, and with them its `documentBase`. With `styles: false` its templates, data, themes, scripts and assets stay.
 
 `exclude`
@@ -270,7 +270,7 @@ A raster image in an image slot is written as WebP variants. A raster image in a
 
 `build.outDir`
 : A string. Default `outDir`.
-: `pd build --out` overrides it. Resolved against the root.
+: `pd build --out` overrides it. Resolved against the root; `--out` against the folder `pd build` runs in.
 : The folder is replaced as a whole, and only at the end of a build that passed every check. The build writes into a hidden folder beside it, `.<folder name>.pd-build-<process id>`, and renames that into the folder's place. The earlier folder is moved aside first and put back if the rename fails. A build that stops before that step leaves the folder as it was.
 : The workbench takes its place before the site. When the site then can't take its own, the build stops with the workbench folder already replaced: `pd build: the workbench in <dir> is this build's, but the site could not take its place in <dir>: the two are out of step. The site in it is the earlier one; run pd build again.`, with the underlying error on a line of its own. The first `<dir>` is the workbench's folder, the second the site's.
 : It may not contain the project: `pd build: --out <dir> would contain the project itself: choose a folder inside or beside it, like ./dist`. It may not overlap anything Pattern Dump reads: the patterns, styles, data, scripts, theme, asset and pages folders, the helpers file or folder, the site's head file, the social images folder (with `site.socialImages`) and each mounted folder (`site.mounts`): `pd build: --out <dir> overlaps <kind> <src>, which Pattern Dump reads: choose another folder`, where `<kind>` says which, such as `the data folder`.
@@ -379,6 +379,8 @@ One folder inside another
 : A host name. Default `live.localhost`.
 : The host `pd dev` serves the site on. A bare host name, with no scheme, port or path, stored lower-cased.
 : Any other value: `"site.host" must be a host name with no scheme, port or path, such as "live.localhost"`.
+: A name of the workbench's, `localhost`, `127.0.0.1`, `pd.localhost`, `::1` or `[::1]`: `"site.host": "<host>" is the workbench's: give the site a name of its own, such as "live.localhost"`.
+: `mcp.localhost` while `mcp.host` is not set, since that is the MCP server's default: `"site.host": "mcp.localhost" is the MCP server's: give the site a name of its own, such as "live.localhost"`.
 : `pd dev` serves the workbench on `pd.localhost`, `localhost` and `127.0.0.1`. Without a `site` object, all three serve the workbench and no host serves a site. A request for any other host name is refused with 403: `Forbidden: this server answers only to its own host names`.
 : `pd dev` listens on `--port`, else `PD_PORT`, else port 4000. Live reload listens on `--ws-port`, else `PD_WS_PORT`, else the HTTP port plus one.
 
@@ -573,9 +575,9 @@ The object takes these keys:
 : The site feed's file name, at the site's root. Any other value: `"site.feeds.path" must be a file name ending in .xml, such as "index.xml", or { atom, rss } for a feed in both formats, such as { atom: "feed.xml", rss: "index.xml" }`. `"sitemap.xml"` is refused: `"site.feeds.path": "sitemap.xml" is the site's sitemap: give the feed another name`. [Feeds](/reference/feeds/) has the checks of a name against the format.
 
 `site.feeds.author`
-: `{ name, uri }`, with `name` required in it.
+: `{ name, url }`, with `name` required in it.
 : Who writes the site. An Atom feed needs a name: `"site.feeds.author.name": an Atom feed needs an author: set site.feeds.author to { name: "<who writes the site>" }, or format: "rss"`. `<who writes the site>` is part of the message, not a placeholder.
-: `site.feeds.author.uri`, when set, must be an absolute http(s) URL: `"site.feeds.author.uri" must be an absolute http(s) URL, such as "https://example.com/about/"`.
+: `site.feeds.author.url`, when set, must be an absolute http(s) URL: `"site.feeds.author.url" must be an absolute http(s) URL, such as "https://example.com/about/"`.
 
 ### Mounts
 
