@@ -56,6 +56,37 @@ A package without the field
 
 `pd dev` prints a line per package, `[components] pattern package <name>@<version>`, with ` (peer)` for a peer, and `: an installed copy, not watched` or `: linked, nothing in it to watch` where that applies; the version defaults to `0.0.0`. A package is used from its real folder, links resolved, and counts as linked when that folder isn't inside a `node_modules`. A linked package is watched like the project's own files; an installed copy is not. Installing, updating or adding a package needs a restart of `pd dev`.
 
+## A package you edit
+
+When the design system is a repository of its own that you change while you build the site, keep it in a folder of the project and link it, rather than install a copy. A git submodule consumed through a relative `file:` dependency is the setup this is made for:
+
+```sh
+git submodule add https://github.com/acme/styleguide.git vendor/styleguide
+npm install --save-dev ./vendor/styleguide
+```
+
+npm writes `"@acme/styleguide": "file:vendor/styleguide"` into `package.json` and links the folder into `node_modules`. The submodule's commit pins the version, and `git submodule update --remote` moves it. Name the package in the config as any other:
+
+```ts
+export default defineConfig({
+  packages: ["@acme/styleguide"],
+});
+```
+
+`pd dev` uses a linked package from its real folder, `vendor/styleguide`, and watches it like the project's own files. An edit there, or through `node_modules/@acme/styleguide`, which is the same file, reloads the open previews and site pages. A workspace package in a monorepo is linked the same way. If the package's helpers are TypeScript, run its watch build beside `pd dev` (see [Helpers ship compiled](#helpers-ship-compiled)).
+
+### Symbolic links
+
+A package is found through `node_modules` as before, so a `file:` dependency outside the project and a package in a folder of the project both work.
+
+Inside the folders Pattern Dump reads, a symbolic link is followed when it leads to a place inside the project, or inside the package whose folder it is in. That holds for the pages, the patterns, the stylesheets, the themes, the assets that `pd build` copies, and the files `pd dev` watches. Any other link is left out and named, and `pd dev` doesn't watch where it leads:
+
+```txt
+<path> is a link to <target>, outside the project: Pattern Dump reads only files inside the project, so it is left out; copy the file in, or remove the link
+```
+
+In the pages folder it is a problem of the page; elsewhere a warning, labelled `[components]` or `[sass]`, and in the summary of `pd build` for an asset. An asset's message names its asset folder in place of the project, and says to add the folder the link leads into to `assets.dir` instead. `pd build` copies an asset link it follows as the file it points to, so no file of a build is a link.
+
 ## The `patternDump` field
 
 Every field is optional. Paths are relative to the package's folder, except `styles.entry`, relative to `styles.dir`, the `exclude` globs, relative to `patterns`, and `styles.documentBase`, relative to `styles.dir`.
