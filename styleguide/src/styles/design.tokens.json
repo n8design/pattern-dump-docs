@@ -1,0 +1,149 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "$description": "The page's ground. Text in text, heading or text-muted sits on it."
+    },
+    "surface-subtle": {
+      "$description": "A ground one step from the page: a field's box, a diagram's plate."
+    },
+    "heading": {
+      "$description": "Headings, and the current item in a navigation."
+    },
+    "text": {
+      "$description": "Running text and labels."
+    },
+    "text-muted": {
+      "$description": "Secondary text: captions, dates, a status, the small print beside a value."
+    },
+    "hairline": {
+      "$description": "A line that separates and decorates: between rows, above a note, beside a table of contents. Never a control's edge."
+    },
+    "border": {
+      "$description": "The edge of a control, such as a field or a secondary button: 3:1 against the page."
+    },
+    "primary": {
+      "$description": "Links and the focus outline."
+    },
+    "primary-hover": {
+      "$description": "A link under the pointer."
+    },
+    "accent": {
+      "$description": "The fill of the main action, such as a primary button or the pager's Next. Text on it uses on-accent."
+    },
+    "on-accent": {
+      "$description": "Text and icons on the accent."
+    },
+    "accent-ink": {
+      "$description": "Marks a position: the current item's underline, done steps, the guide's step numbers."
+    },
+    "highlight": {
+      "$description": "Marks the words found in a search result, and nothing else. Text on it uses on-highlight."
+    },
+    "on-highlight": {
+      "$description": "Text on the highlight."
+    },
+    "logo": {
+      "$description": "The logo mark. It follows the accent and switches with the mode."
+    },
+    "shadow": {
+      "$description": "A shadow that lifts something off a picture, such as a video's play button. The same in both modes."
+    },
+    "code-inline": {
+      "$description": "The ground of inline code in running text."
+    },
+    "code-surface": {
+      "$description": "The ground of a code block: light in light mode and dark in dark mode, for the code colours."
+    },
+    "code-text": {
+      "$description": "Text in a code block that has no colour of its own."
+    },
+    "code-edge": {
+      "$description": "A code block's edge."
+    },
+    "warning": {
+      "$description": "A warning note's line and heading. Amber, since red is for real errors."
+    },
+    "menu-veil": {
+      "$description": "Dims the page under the open phone menu."
+    },
+    "xray-veil": {
+      "$description": "X-ray: the darkened page where backdrop-filter isn't supported. The same in both modes."
+    },
+    "xray-hairline": {
+      "$description": "X-ray: the frame around each marked component."
+    },
+    "xray-glow": {
+      "$description": "X-ray: the glow around the active frame and label, and a label's focus outline."
+    },
+    "xray-glow-soft": {
+      "$description": "X-ray: the wide, soft glow around a label and the active frame."
+    },
+    "xray-tint": {
+      "$description": "X-ray: the blue glow behind each marked component."
+    },
+    "xray-label": {
+      "$description": "X-ray: a label's ground. Its text uses xray-label-ink."
+    },
+    "xray-label-active": {
+      "$description": "X-ray: the ground of the active component's label, and its frame's line."
+    },
+    "xray-label-ink": {
+      "$description": "X-ray: the text on a label."
+    },
+    "diagram-fill": {
+      "$description": "Diagrams: a region, one step from the plate."
+    },
+    "diagram-2": {
+      "$description": "Diagrams and charts: the second series, away from the accent's hue."
+    },
+    "diagram-3": {
+      "$description": "Diagrams and charts: the third series."
+    },
+    "diagram-pass": {
+      "$description": "Diagrams: a state that passes. Always with a marker or a label as well."
+    },
+    "diagram-fail": {
+      "$description": "Diagrams: a state that fails. Always with a marker or a label as well."
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "body": {
+      "$description": "Running text. Lighter in dark mode, where light text on a dark ground looks heavier."
+    },
+    "medium": {
+      "$description": "Navigation links and the search tabs: a little stronger than the body."
+    },
+    "semibold": {
+      "$description": "Labels, the current item and short emphasis."
+    },
+    "heading": {
+      "$description": "Headings below h1, and the terms of a definition list."
+    },
+    "heading-strong": {
+      "$description": "h1, the site's name, the home page's hero and the link-preview images."
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "-1": {
+      "$description": "Small print: labels, the table of contents, captions, a status."
+    },
+    "0": {
+      "$description": "Body text. Fluid up to a 40rem viewport, then fixed, so browser zoom enlarges it fully."
+    },
+    "1": {
+      "$description": "h2, and other headings one step above the text."
+    },
+    "2": {
+      "$description": "A large title inside the text, such as the featured view's first card."
+    },
+    "3": {
+      "$description": "h1: a page's title."
+    },
+    "4": {
+      "$description": "The home page's hero title, and nothing else."
+    }
+  }
+}
