@@ -50,7 +50,7 @@ A package that isn't installed
 : Stops startup: `pattern package "<name>" is not installed. Run: npm install --save-dev <name>`.
 
 A package without the field
-: Stops startup: `"<name>" has no "patternDump" field in its package.json, so Pattern Dump cannot tell where its patterns, styles and themes are. See PackageManifest in @pattern-dump/contracts.`
+: Stops startup: `"<name>" has no "patternDump" field in its package.json, so Pattern Dump cannot tell where its patterns, styles and themes are. See https://pattern-dump.design/reference/pattern-packages/ for the field.`, which links to this page.
 
 ### At startup
 
