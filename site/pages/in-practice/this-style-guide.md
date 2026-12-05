@@ -35,6 +35,29 @@ export default defineConfig({
 });
 ```
 
+## Its component pages
+
+Eight of the style guide's components have a page for readers at [Components](/components/), which `pd build` writes with Kiosk (component pages). Each component's `.md` has `kiosk: true` and a status, and the site's config turns the pages on:
+
+```ts
+export default defineConfig({
+  site: {
+    kiosk: {
+      path: "/components/",
+      sections: [
+        { title: "Atoms", folders: ["atoms"] },
+        { title: "Content", folders: ["components"] },
+        { title: "Molecules", folders: ["molecules"] },
+        { title: "Organisms", folders: ["organisms"] },
+        { title: "Views", folders: ["views"] },
+      ],
+    },
+  },
+});
+```
+
+`layouts/component` and `layouts/components` place the pages on the reading page's grid, with the component navigation where a doc page has its section's pages. The navigation hides drafts until a reader ticks "Show drafts". [Kiosk (component pages)](/reference/kiosk/) has the keys.
+
 ## The folders in the Nav Rail
 
 `src/patterns/index.md` orders the top-level folders:
