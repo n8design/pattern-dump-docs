@@ -120,7 +120,7 @@ A `<style>` may hold only simple class rules, `.name { … }`, of presentation p
 
 Ids are made unique on the page: the symbol's own is `img-<name>`, and each id inside the file becomes `img-<name>--<id>`, with every `url(#…)` and `#` link inside the root `<svg>` changed to match.
 
-Removed, with one warning per file (`<file>: removed <list>`): `<script>`, `<foreignObject>`, `<image>`, every `on…` attribute, and an `href` or `xlink:href` that doesn't start with `#`. `<title>` and `<desc>` are removed without a warning.
+Removed, with one warning per file (`<file>: removed <list>`): `<script>`, `<foreignObject>`, `<image>`, HTML elements such as `<div>` or `<img>` that would end the drawing on a page, every `on…` attribute, an `href` or `xlink:href` that doesn't start with `#`, and an animation that sets one of those. Markup inside `<style>`, `<noscript>` or `<pre>` counts as markup, as a browser reads it in an SVG. `<title>` and `<desc>` are removed without a warning.
 
 ### A source that can't be used
 
@@ -132,6 +132,9 @@ No `<svg>`
 
 No size
 : `it has no viewBox and no width and height, so its size can't be known`.
+
+A `viewBox` that isn't four numbers
+: `its viewBox "<value>" isn't four numbers`.
 
 A colour that isn't a token
 : `<el> <prop>="<value>" is not a colour token: write var(--color-…) or currentColor (or none, transparent)`; in a `style` attribute, `<el> style: <prop>="<value>" is not a colour token: …`.
