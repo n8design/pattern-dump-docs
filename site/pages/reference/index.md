@@ -7,6 +7,7 @@ order: 6
 
 - [Configuration](/reference/configuration/): every key of `pattern-dump.config.ts`.
 - [Themes](/reference/themes/): theme files, the switch modes, swatches, themes on site pages.
+- [Design tokens](/reference/design-tokens/): the tokens' values per theme, the DTCG file, the Tokens view, the MCP tool `tokens` and the findings.
 - [Search and SEO](/reference/search-and-seo/): site search, head tags, link-preview and social images, JSON-LD, sitemap.xml, robots.txt, llms.txt.
 - [Kiosk (component pages)](/reference/kiosk/): a documentation page per component, written into the site: `site.kiosk`, sections, the layouts, the markup.
 - [Feeds](/reference/feeds/): Atom and RSS feeds for dated folders and the site, their addresses, entries and head links.
