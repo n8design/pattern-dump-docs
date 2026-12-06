@@ -43,7 +43,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "styleguide/assets/screenshots");
 const videoDir = join(root, "styleguide/assets/videos");
 
-const WORKBENCH = "http://localhost:4300";
+// WORKBENCH_PORT takes the shots from a workbench that is already running elsewhere, such as one from another
+// Pattern Dump build: `WORKBENCH_PORT=6910 npm run screenshots -- workbench-overview`. The script starts none there.
+const WORKBENCH_PORT = process.env.WORKBENCH_PORT || "4300";
+const WORKBENCH = `http://localhost:${WORKBENCH_PORT}`;
 // SITE_PORT moves this site's `pd dev` off 4000, when another project's holds it: `SITE_PORT=4010 npm run screenshots`.
 // The script starts it there (as PD_PORT) if it isn't running.
 const SITE_PORT = process.env.SITE_PORT || "4000";
@@ -142,8 +145,8 @@ const SHOTS = [
     window: { width: 1440, height: 1300 },
     setup: async (page) => {
       await page.getByRole("button", { name: "Full height" }).click();
-      // the Source dock (bottom) closed, so the layout has the room
-      await page.getByRole("button", { name: "Source dock" }).click();
+      // the Dock (bottom) closed, so the layout has the room
+      await page.getByRole("button", { name: "Dock", exact: true }).click();
       await page.waitForTimeout(1000);
     },
   },
@@ -375,7 +378,11 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   sharp.concurrency(1);
 
-  await ensureServer("workbench", WORKBENCH, ["npm", "run", "dev:styleguide"]);
+  if (process.env.WORKBENCH_PORT) {
+    if (!(await reachable(WORKBENCH))) throw new Error(`no workbench answers at ${WORKBENCH} (WORKBENCH_PORT)`);
+  } else {
+    await ensureServer("workbench", WORKBENCH, ["npm", "run", "dev:styleguide"]);
+  }
   const needsSite = SHOTS.some((s) => s.site);
   if (needsSite) await ensureServer("site", SITE, ["npm", "run", "dev"], { PD_PORT: SITE_PORT });
 
