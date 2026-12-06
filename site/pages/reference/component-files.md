@@ -82,6 +82,8 @@ An included component's own `.json` is only its default. The context it is inclu
 
 Its metadata is read from the `---` block at its top only: a `key:` line in the body, or in a file without the block, is text. A quoted value loses its quotes, and a key with an empty value counts as not set.
 
+A block that is never closed leaves the file without a body, so `pd build` stops on it. In `pd dev` it is an error on the Dock's Diagnostics tab, of the kind `FRONTMATTER_INVALID`: `the frontmatter block opened here is never closed: end it with a line holding only ---`. A `.md` whose first line is a `---` rule, with no second `---` line, is such a block: put front matter above the rule. A variant's `.md` and a folder's `index.md` stop `pd build` the same way.
+
 `title`
 : The name in the Nav Rail and the Inspector. Default: the last segment of the id. A variant without its own `.md` is titled `<name>~<variant>`.
 
@@ -168,9 +170,11 @@ The icon variant has markup of its own, in `button~icon.hbs`.
 
 Each marker is a line of its own, indented three spaces at most. Spaces inside the comment don't matter, so `<!--pd:workbench-->` is a marker too. A marker inside a line of text is text. Inside a code fence, a marker is the fence's code, so a code block can show one. A part stands between blocks: around a paragraph, a table, a list or a code block, never inside one.
 
-The same holds in a variant's `.md` and in a site page. A folder's `index.md` shows the part in the workbench too, but its markers aren't checked.
+The same holds in a variant's `.md`, a folder's `index.md` and a site page.
 
-A marker without its pair, or a part opened inside another, stops `pd build`. In `pd dev` it is an error on the Dock's Diagnostics tab, of the kind `WORKBENCH_MARKER`, with the file and line as its location; a site page shows it on the page. `pd build` starts the message with `<component id>: <file>:<line>: `, or with `<file>:<line>: ` for a site page. `<line>` is the marker's line, counted from the top of the file, front matter included:
+A marker without its pair, or a part opened inside another, stops `pd build`. In `pd dev`, a marker in a component's or variant's `.md` is an error on the Dock's Diagnostics tab, of the kind `WORKBENCH_MARKER`, with the file and line as its location; a site page shows it on the page. Each message starts with `<file>:<line>: `. `<file>` is the `.md`'s path in the project, such as `src/patterns/atoms/button/button.md`, or a site page's file. `<line>` is the marker's line, counted from the top of the file, front matter included. `pd build` lists the problems of every pattern `.md`, unclosed front matter among them, under `pd build: a pattern .md has problems, so nothing was written:`.
+
+The messages:
 
 An opening marker that is never closed
 : `<!-- pd:workbench --> opens a workbench-only part that is never closed: add <!-- /pd:workbench --> where it ends`
