@@ -28,6 +28,7 @@ A figure is an image, a drawing or a table with a caption that says what to take
 
 - Enlarge opens the drawing in a full-screen dialog that Close, Esc and the back gesture close, and focus returns to the button.
 
+<!-- pd:workbench -->
 ## How it is built
 
 Pattern Dump writes the figure itself, from the markdown: an image with a title, on a line of its own, is a
@@ -73,3 +74,4 @@ The template here only shows the figure in the workbench. In x-ray, every `figur
 
 ```pattern atoms/figure
 ```
+<!-- /pd:workbench -->

@@ -25,6 +25,7 @@ The site header is the bar at the top of every page: the logo and the site's nam
 - Escape and a click outside close the menu, and focus returns to the button.
 - ⌘K or Ctrl K moves focus to the search field.
 
+<!-- pd:workbench -->
 ## How it is built
 
 The bar at the top of every page: the logo mark and the site's name, linking home; the sections
@@ -86,3 +87,4 @@ empty and hidden, so it promises nothing.
 
 On a wide screen with room to spare (`64em` wide, `40em` high) the header stays at the top while the page scrolls;
 see `pages/frame`.
+<!-- /pd:workbench -->

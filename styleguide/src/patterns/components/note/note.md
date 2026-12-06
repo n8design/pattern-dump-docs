@@ -27,6 +27,7 @@ A note is a short aside in the text, between hairlines above and below. Its head
 
 - A note is an `aside` with the role `note`, so a screen reader announces it as one.
 
+<!-- pd:workbench -->
 ## How it is built
 
 A short aside, between hairlines above and below. Its heading says what kind of note it is. A warning (`kind:
@@ -42,3 +43,4 @@ Text, in **markdown**.
 Text, in **markdown**.
 </pd-components-note>
 ```
+<!-- /pd:workbench -->

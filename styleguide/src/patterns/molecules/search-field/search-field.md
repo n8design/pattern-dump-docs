@@ -24,6 +24,7 @@ A search field is a labelled input with a button that sends the search. It is a 
 
 - The form has the role `search`, and the input has a label of its own.
 
+<!-- pd:workbench -->
 ## How it is built
 
 Composes two components:
@@ -40,3 +41,4 @@ Submit the form: the query appears in the status line instead of the preview nav
 
 ```pattern molecules/search-field
 ```
+<!-- /pd:workbench -->

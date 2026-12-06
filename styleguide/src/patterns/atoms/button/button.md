@@ -29,6 +29,7 @@ A button starts an action on the page, such as sending a form. It comes in two e
 - An icon-only button keeps its label as its accessible name.
 - `type` is `button` unless the button sends or resets a form.
 
+<!-- pd:workbench -->
 ## How it is built
 
 Triggers an action. `variant` picks the emphasis.
@@ -51,3 +52,4 @@ The base button's markup:
 
 ```src-template atoms/button
 ```
+<!-- /pd:workbench -->
