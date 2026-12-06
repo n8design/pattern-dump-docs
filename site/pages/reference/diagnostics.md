@@ -54,6 +54,9 @@ A diagnostic is what Pattern Dump finds in a component when it renders it: a kin
 `WORKBENCH_MARKER`
 : An error, source `render`, for a `<!-- pd:workbench -->` or `<!-- /pd:workbench -->` line in the component's `.md` without its pair, or a part opened inside another, at the marker's file and line. The message is the one `pd build` stops with, without its prefix. See [For the workbench only](/reference/component-files/#for-the-workbench-only).
 
+`FRONTMATTER_INVALID`
+: An error, source `render`, for a component's `.md` whose front matter is never closed, at line 1 of the file: `the frontmatter block opened here is never closed: end it with a line holding only ---`. The file then has no body to show. `pd build` stops on it. See [The `.md` file](/reference/component-files/#the-md-file).
+
 
 ## The Diagnostics tab
 
