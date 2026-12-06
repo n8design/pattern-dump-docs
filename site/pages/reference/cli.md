@@ -21,6 +21,8 @@ pd --version
 
 The `pattern-dump` package has one command, `pd`. Before you have a project, `npx pattern-dump@latest <command>` runs it; inside one, `npx pd <command>` or an npm script does. The package requires Node.js 22.22 or later, and its library entry exports only `defineConfig` and the config's types.
 
+`pd init` adds `pattern-dump` to the project as a development dependency, and the project's config imports `defineConfig` from it. A `pd` installed globally, with `npm install --global pattern-dump`, can create projects with `pd init` from anywhere. A project still needs its own dependency, since its config's import is resolved from the project's `node_modules`. A global `pd` also runs its own version, never the project's, so inside a project `npx pd <command>` or an npm script runs the version the project pins.
+
 `pd` with no command, `pd help`, `--help` or `-h` prints the usage text and exits with 0. `pd --version` or `pd -v` prints the installed version and exits with 0; the usage text lists it too. `pd help <command>` and `pd <command> --help` print the same full text. An unknown command prints `[pd] Error: unknown command "<cmd>"`, a blank line and the usage text to stderr, and exits with 1.
 
 ## Options and errors
@@ -36,24 +38,32 @@ Options are read strictly. An unknown option, an option without its value, or an
 
 Both paths resolve against the current folder, each on its own. The paths inside the config resolve against the root, never against the config file's folder. A root `package.json` with a `patternDump` field gives the folders the config doesn't name.
 
-A problem in the config prints as `[pd] Error: <message>`, without a stack trace. Other errors from `dev`, `audit` and `export` keep their stack, except a port that is taken in `pd dev`.
+An error stops a command with `[pd] Error: <message>`, without a stack trace, and exit code 1. A wrong option adds a blank line and the usage text, and `pd init`'s refusals print their own `✗` line. A port that is taken in `pd dev` has its own message ([`pd dev`](#pd-dev)).
+
+### Environment
+
+`PD_DEBUG`
+: `1` prints the stack trace of an error after `[pd] Error:`, not its message alone.
+
+`PD_PORT`, `PD_WS_PORT`
+: The ports of `pd dev`, when `--port` and `--ws-port` are not given.
 
 ## `pd init`
 
-Sets up a project in `<folder>`, or in the current folder without one: a design system, a design system with a site, or a site on an existing style guide (`--site`). Exits with 0 when the project is in place, and with 1 when it refuses or the install fails.
+Sets up a project in `<folder>`, or in the current folder without one: a design system, a design system with a site, or a site on an existing style guide (`--styleguide`). Exits with 0 when the project is in place, and with 1 when it refuses or the install fails.
 
 ### Questions
 
 In a terminal and without `--yes`, `pd init` asks, in this order; each option below skips its question:
 
-1. A website on an existing style guide package? (only without `--site` and without any of `--examples`, `--no-examples`, `--with-site`, `--without-site`, `--system-theme`, `--no-system-theme`)
+1. A website on an existing style guide package? (only without `--styleguide` and without any of `--examples`, `--no-examples`, `--with-site`, `--without-site`, `--system-theme`, `--no-system-theme`)
 2. Project name
-3. Title in the Nav Rail (with `--site`: Title of the site)
-4. Include starter components (yes; not asked with `--site`)
-5. Include a website (no; not asked with `--site`)
-6. Include site search (Pagefind) (yes; only with a website or `--site`)
+3. Title in the Nav Rail (with `--styleguide`: Title of the site)
+4. Include starter components (yes; not asked with `--styleguide`)
+5. Include a website (no; not asked with `--styleguide`)
+6. Include site search (Pagefind) (yes; only with a website or `--styleguide`)
 7. Follow the viewer's light or dark setting (a system theme as the default) (yes; only with a website)
-8. The workbench's address (only with `--site`)
+8. The workbench's address (only with `--styleguide`)
 9. Initialise a git repository (only outside a repository)
 10. Run npm install (yes)
 
@@ -65,25 +75,26 @@ A question with a default shows it in brackets, `Question (default): `; the site
 : The `name` in `package.json`. Default: the `name` of a `package.json` already in the folder, else the folder's name: lowercase, each run of characters outside `a-z0-9._~-` turned into `-`, `-`, `.` and `_` trimmed from both ends, and `design-system` when nothing is left. A folder named `styleguide`, `style-guide`, `design-system`, `site`, `website`, `docs` or `www` takes its parent's name as a scope (`acme-web/styleguide` is `@acme-web/styleguide`), unless the parent's name has no letter or digit.
 
 `--brand <title>`
-: The title in the Nav Rail, `shell.brand.title`; with `--site`, the site's title. Default: the name, or for a scoped name made from the folders, the parent folder's name as written. A name you typed is its own default.
+: The title in the Nav Rail, `shell.brand.title`; with `--styleguide`, the site's title. Default: the name, or for a scoped name made from the folders, the parent folder's name as written. A name you typed is its own default.
 
 `--examples`, `--no-examples`
 : The starter components. Default: yes.
 
 `--with-site`, `--without-site`
-: A website beside the design system. Default: no, also with `--yes`. Until 0.8.0 `--storefront` and `--no-storefront`, which still work until 1.0, each after a line such as `! --storefront is now --with-site`.
+: A website beside the design system. Default: no, also with `--yes`. Their names until 0.8.0, `--storefront` and `--no-storefront`, fail with the new one named: `[pd] Error: --storefront is now --with-site`.
 
 `--search`, `--no-search`
-: Site search with Pagefind. Default: yes. Without a website (and without `--site`): `✗ --search is a choice for a website: add --with-site. Nothing was written.`
+: Site search with Pagefind. Default: yes. Without a website (and without `--styleguide`): `✗ --search is a choice for a website: add --with-site. Nothing was written.`
 
 `--system-theme`, `--no-system-theme`
 : A `system` theme as the default, following the viewer's light or dark setting. Default: yes. Without a website: `✗ --system-theme is a choice for a website: add --with-site. Nothing was written.`
 
-`--site <package>`
-: A site on an existing style guide: an npm name (with a version after `@`, or `latest`), or a folder, resolved from the current folder. With it, `--examples`, `--no-examples`, `--with-site`, `--without-site`, `--system-theme` and `--no-system-theme` are refused: `✗ --site writes a website on an existing style guide, so <flags> has nothing to choose. Nothing was written.` See [A site on a style guide](#a-site-on-a-style-guide).
+`--styleguide <package>`
+: A site on an existing style guide: an npm name (with a version after `@`, or `latest`), or a folder, resolved from the current folder. With it, `--examples`, `--no-examples`, `--with-site`, `--without-site`, `--system-theme` and `--no-system-theme` are refused: `✗ --styleguide writes a website on an existing style guide, so <flags> has nothing to choose. Nothing was written.` See [A site on a style guide](#a-site-on-a-style-guide).
+: Its name until 1.0, `--site`, fails: `[pd] Error: --site <package> is now --styleguide <package> (a website beside a new design system: --with-site)`.
 
 `--workbench-url <url>`
-: With `--site` only: where the style guide's workbench is published. Default: `/workbench/`. An `http(s)://` address or a path starting with one `/`. Without `--site`: `✗ --workbench-url is where a style guide's workbench is published, for a site on it: add --site. Nothing was written.`
+: With `--styleguide` only: where the style guide's workbench is published. Default: `/workbench/`. An `http(s)://` address or a path starting with one `/`. Without `--styleguide`: `✗ --workbench-url is where a style guide's workbench is published, for a site on it: add --styleguide. Nothing was written.`
 
 `--git`, `--no-git`
 : Run `git init`. Default: yes, unless the folder is inside a git repository already, where the question isn't asked. `--git` runs it there too. A failed `git init` prints `✗ git init failed: is git installed? (the project is set up regardless)` and `pd init` carries on.
@@ -112,11 +123,11 @@ An existing file
 
 ### What it writes
 
-Every mode but `--site` writes `pattern-dump.config.ts`, `README.md`, `.gitignore`, `tsconfig.json`, `src/scripts/globals.d.ts`, `src/styles/base/_tokens.scss`, `src/styles/base/document.scss`, `themes/light.theme.scss` and `themes/dark.theme.scss`, with empty `assets/` and `src/patterns/` folders. The starter components add `atoms/button` (with the variants `~icon` and `~secondary`), `molecules/search-field` (with a private `input`), `pages/example`, their styles, `src/scripts/search-field.ts` and four `index.md` files.
+Every mode but `--styleguide` writes `pattern-dump.config.ts`, `README.md`, `.gitignore`, `tsconfig.json`, `src/scripts/globals.d.ts`, `src/styles/base/_tokens.scss`, `src/styles/base/document.scss`, `themes/light.theme.scss` and `themes/dark.theme.scss`, with empty `assets/` and `src/patterns/` folders. The starter components add `atoms/button` (with the variants `~icon` and `~secondary`), `molecules/search-field` (with a private `input`), `pages/example`, their styles, `src/scripts/search-field.ts` and four `index.md` files.
 
-A website adds seven pages (`index`, `about`, `guide`, `search`, `articles/index`, `articles/hello`, `articles/related`), seven components (`compact-card`, `feature-card`, `grid-card`, `listing-card`, `note`, `search`, `toc`), nine layouts, the partials `base` and `head`, four views, `assets/icon.svg`, `src/scripts/site-search.ts`, their styles, and `.github/workflows/pages.yml`. With the system theme it adds `themes/system.theme.scss` and `src/styles/base/colors.scss`.
+A website adds seven pages (`index`, `about`, `guide`, `search`, `articles/index`, `articles/hello`, `articles/related`), seven components (`compact-card`, `feature-card`, `grid-card`, `listing-card`, `note`, `search`, `toc`), eleven layouts (`article`, `categories`, `category`, `component`, `components`, `doc`, `home`, `listing`, `page`, `tag`, `tags`), the partials `document`, `head`, `term-index` and `term-listing`, four views, `assets/icon.svg`, `src/scripts/site-search.ts`, `src/scripts/component-nav.ts`, their styles, and `.github/workflows/pages.yml`. With the system theme it adds `themes/system.theme.scss` and `src/styles/base/colors.scss`.
 
-The config sets `sourceDir`, `patternsDir`, `outDir: "./dist"`, the styles, `documentBase: ["base"]`, the themes (default `light`, or `system` with the system theme), the assets, `scriptsDir` and `shell.brand.title`. A website adds the `site` block (`pagesDir: "./pages"`, `outDir: "./site"`, `workbenchUrl: "/workbench/"`, a `notes` category, `globals`) and `build: { basePath: "/workbench/" }`, and `.gitignore` adds `site` and `_site`.
+The config sets `sourceDir`, `patternsDir`, `outDir: "./dist"`, the styles, `documentBase: ["base"]`, the themes (default `light`, or `system` with the system theme), the assets, `scriptsDir` and `shell.brand.title`. A website adds the `site` block (`pagesDir: "./pages"`, `outDir: "./site"`, `workbenchUrl: "/workbench/"`, `lang: "en"`, a `notes` category, `globals`, and `kiosk` for the component pages, commented out) and `build: { basePath: "/workbench/" }`, and `.gitignore` adds `site` and `_site`.
 
 A new `package.json` gets `name`, `version: "0.1.0"`, `private: true`, `type: "module"`, and a `patternDump` field naming the same folders as the config. An existing one is merged, every field kept, and gets no `patternDump` field. Into it go:
 
@@ -129,7 +140,7 @@ When the workflow is written and `pattern-dump` comes from a local file, `pd ini
 
 ### Output
 
-`pd init` prints the `! <old flag> is now <new flag>` lines, then `✓ <n> files written to <folder>` and `✓ package.json created: <name>, with pattern-dump <version>` (or `updated`), the notes and skipped files, the git line, and `… npm install`. It ends with "Next:" and the commands that start the project: `cd <folder>` (left out in the current folder), `npm install` when the install was skipped, and `npm run dev`, with a comment that names the addresses.
+`pd init` prints `✓ <n> files written to <folder>` and `✓ package.json created: <name>, with pattern-dump <version>` (or `updated`), the notes and skipped files, the git line, and `… npm install`. It ends with "Next:" and the commands that start the project: `cd <folder>` (left out in the current folder), `npm install` when the install was skipped, and `npm run dev`, with a comment that names the addresses.
 
 A failed install exits with 1: `✗ npm install failed. The project files are in place.`, then why, and last `  Fix that, then install again:  cd <folder> && npm install`.
 
@@ -144,15 +155,15 @@ npm could not be started
 
 ### A site on a style guide
 
-`--site <package>` writes `pattern-dump.config.ts`, `README.md`, `pages/index.md`, `pages/about.md` and `.gitignore`, and `.github/workflows/pages.yml` only for a style guide from the registry. Its config names the style guide in `packages`, sets the `site` block and `build: { workbench: false }`, and keeps `outDir: "./dist"`, where nothing is written. Its `package.json` gets the scripts `dev` and `build`, and `pattern-dump`, the style guide and, with search, Pagefind as devDependencies; no TypeScript and no `patternDump` field.
+`--styleguide <package>` writes `pattern-dump.config.ts`, `README.md`, `pages/index.md`, `pages/about.md` and `.gitignore`, and `.github/workflows/pages.yml` only for a style guide from the registry. Its config names the style guide in `packages`, sets the `site` block and `build: { workbench: false }`, and keeps `outDir: "./dist"`, where nothing is written. Its `package.json` gets the scripts `dev` and `build`, and `pattern-dump`, the style guide and, with search, Pagefind as devDependencies; no TypeScript and no `patternDump` field.
 
-A folder is written into `package.json` as `file:<path>`, relative to the site. A folder that is no style guide is refused: without a `package.json`, `<folder> has no package.json: --site takes a style guide's npm name, or the folder of one`; the site's own folder, invalid JSON or a missing `name` too. A style guide without a `patternDump` field is a warning, and when its config can be loaded, `pd init` prints the field to add. A name that is neither a folder nor a package name: `"<input>" is neither a folder nor an npm package name (such as @acme/styleguide or @acme/styleguide@1.2.0)`.
+A folder is written into `package.json` as `file:<path>`, relative to the site. A folder that is no style guide is refused: without a `package.json`, `<folder> has no package.json: --styleguide takes a style guide's npm name, or the folder of one`; the site's own folder, invalid JSON or a missing `name` too. A style guide without a `patternDump` field is a warning, and when its config can be loaded, `pd init` prints the field to add. A name that is neither a folder nor a package name: `"<input>" is neither a folder nor an npm package name (such as @acme/styleguide or @acme/styleguide@1.2.0)`.
 
 After the install, a style guide given as `latest` is pinned to the version npm installed (`✓ <name> pinned to <version>`). Then `pd init` asks for every page of the site: `✓ every page renders with <name>`, or `! The pages don't render with <name> yet:` and each problem; it exits with 0 either way. With `--no-install` it says that the pages are checked once the style guide is installed.
 
 ## `pd dev`
 
-Runs the workbench, and the site when the project has one, while you work. Prints `[dev-server] Listening at http://127.0.0.1:<port>`, then the addresses, and ends its startup with `[dev-server] Ready in <ms>ms, <n> components`, variants not counted.
+Runs the workbench, and the site when the project has one, while you work. It clears the terminal once, then prints its start line, `<pd> pattern-dump <version> · http://127.0.0.1:<port>`, then the addresses, and ends its startup with `[pd] Ready in <ms>ms, <n> components`, variants not counted. Each line after the start line begins with the label of its source, such as `[sass]` or `[site]`.
 
 `--port <n>`
 : The HTTP port. Default: the `PD_PORT` environment variable, else `4000`.
@@ -160,7 +171,10 @@ Runs the workbench, and the site when the project has one, while you work. Print
 `--ws-port <n>`
 : The live-reload port. Default: the `PD_WS_PORT` environment variable, else the HTTP port plus 1.
 
-Both take a whole number from 0 to 65535, `0` for any free port; anything else: `--port must be a port number (got "<value>")` (or `--ws-port`), exit code 1. The environment variables are not checked.
+`--clear-screen`, `--no-clear-screen`
+: Whether `pd dev` clears the terminal at start. Default: `dev.clearScreen` in the config, which is `true`. Only the visible screen is cleared, and earlier output stays in the scrollback. It clears only on a terminal, never in a pipe, in CI or with `TERM=dumb`. Both together: `--clear-screen and --no-clear-screen cannot both be given`.
+
+`--port` and `--ws-port` take a whole number from 0 to 65535, `0` for any free port; anything else: `--port must be a port number (got "<value>")` (or `--ws-port`), exit code 1. The environment variables are not checked.
 
 Both bind to `127.0.0.1` only. Before binding, `pd dev` checks the live-reload port, then the HTTP port, on `127.0.0.1` and `::1`, unless the port is `0`. A taken port stops it with exit code 1 and no stack trace: `[pd] Port <n> is already in use, so the workbench cannot start.` (or `so live reload cannot start.`), then `Another `pd dev` is probably still running: stop it, or start this one on other ports:` and `pd dev --port <port + 100>   (live reload then uses <port + 101>)`. When the taken port is a live-reload port you chose, the advice is `pd dev --ws-port <a free port>`.
 
@@ -175,10 +189,10 @@ Both bind to `127.0.0.1` only. Before binding, `pd dev` checks the live-reload p
 
 Any other host, or none, gets `403` and `Forbidden: this server answers only to its own host names`. Live reload accepts a connection only from an `http:` page on one of those names at the HTTP port, or one that names no origin.
 
-With a site, the site is on its host and the workbench on `pd.localhost`, and `localhost` and `127.0.0.1` get the workbench too. It prints `[dev-server] Website:   http://<site host>:<port><base path>` and `[dev-server] Workbench: http://pd.localhost:<port>/`, and with site search, that the index is built by `pd build`, so the search finds nothing in `pd dev`. Without a site it prints `[dev-server] Workbench: http://localhost:<port>/`. After the workbench's line, with or without a site, it prints the MCP server's addresses ([MCP server](/reference/mcp/)). `<mcp host>` is `mcp.host`:
+With a site, the site is on its host and the workbench on `pd.localhost`, and `localhost` and `127.0.0.1` get the workbench too. It prints `[site] Website:   http://<site host>:<port><base path>` and `[pd] Workbench: http://pd.localhost:<port>/`, and with site search, that the index is built by `pd build`, so the search finds nothing in `pd dev`. Without a site it prints `[pd] Workbench: http://localhost:<port>/`. After the workbench's line, with or without a site, it prints the MCP server's addresses ([MCP server](/reference/mcp/)). `<mcp host>` is `mcp.host`:
 
 ```text
-[dev-server] MCP:       http://<mcp host>:<port>/ (or http://localhost:<port>/mcp)
+[mcp] MCP:       http://<mcp host>:<port>/ (or http://localhost:<port>/mcp)
 ```
 
 ### Mounts
@@ -188,18 +202,18 @@ With a site, the site is on its host and the workbench on `pd.localhost`, and `l
 A mount whose folder doesn't exist is one warning at the start, and its addresses are the 404 page until the folder is there. `<from>` is the folder as the config writes it, `<to>` its route:
 
 ```text
-[dev-server] site.mounts: <from>, published at <to>, doesn't exist: its addresses are the 404 page until it does; build it, and the next request serves it (pd build stops without it)
+[site] site.mounts: <from>, published at <to>, doesn't exist: its addresses are the 404 page until it does; build it, and the next request serves it (pd build stops without it)
 ```
 
-A mount that is a file, or that holds a link out of its folder, is a warning at the start too, `[dev-server] ` and the message `pd build` stops on ([Build output](/reference/build-output/#mounts)).
+A mount that is a file, or that holds a link out of its folder, is a warning at the start too, `[site] ` and the message `pd build` stops on ([Build output](/reference/build-output/#mounts)).
 
 A mounted file where `pd build` would stop is a warning, once per file, and `pd dev` goes on:
 
 A mounted file in the place of one the site writes
-: `[dev-server] site.mounts: <from>/<file> would be published at <path>, which is <claim>: pd dev serves the site's, and pd build stops on it; remove the file from the mount, or publish the mount at another route`. `<claim>` names the site's file, such as `the page /about/`.
+: `[site] site.mounts: <from>/<file> would be published at <path>, which is <claim>: pd dev serves the site's, and pd build stops on it; remove the file from the mount, or publish the mount at another route`. `<claim>` names the site's file, such as `the page /about/`.
 
 Two mounts with the same file
-: `[dev-server] site.mounts: <from>/<file> would be published at <path>, which clashes with <from>/<file>: pd dev serves the first mount's, and pd build stops on it; remove the file from one of the mounts`. The later mount's file comes first, the first mount's after `clashes with`.
+: `[site] site.mounts: <from>/<file> would be published at <path>, which clashes with <from>/<file>: pd dev serves the first mount's, and pd build stops on it; remove the file from one of the mounts`. The later mount's file comes first, the first mount's after `clashes with`.
 
 ### Social images
 
@@ -219,7 +233,13 @@ A change to global data or a helper reloads them and what is open; one that fail
 
 ## `pd audit`
 
-Checks every component and every variant, prints the report and writes it outside the project, to `<cache folder>/pattern-dump/<hash>/diagnostics-report.<md|json>`, with the serialized graph, `diagnostics-graph.json`, beside it. [Check your work](/guide/check-your-work/#run-pd-audit) explains the report.
+Checks every component and every variant, prints the report and writes it outside the project, to `<cache folder>/pattern-dump/<hash>/diagnostics-report.<md|json>`, with the serialized graph, `diagnostics-graph.json`, beside it. [Check your work](/guide/check-your-work/#run-pd-audit) explains the report. It opens with what was checked, such as `74 components checked: 20 static defects in 18 of them.`, or `51 components checked: no static defects found.`.
+
+After the findings, the report lists the style couplings: what each component borrows from another, and whose classes its stylesheets style. Beside them are the custom properties nothing declares (`PROPERTY_UNDECLARED`), with a total of their own. Both are read from the stylesheets, so neither is in the defect count, and `--strict` doesn't fail on them. In the JSON report they are `style` and `undeclaredTotals`.
+
+The JSON report starts with `"version": 1`. The version goes up only when a field is removed or renamed, or changes its meaning; a new field leaves it as it is, so a reader skips the fields it doesn't know.
+
+Results are cached per component, and a component is audited again only when it or something it includes has changed. The first line after the report counts both.
 
 `--format <md|text|json>`
 : Default: `md`. Anything else: `--format must be one of md|text|json (got "<value>")`, exit code 1.
@@ -251,7 +271,7 @@ With `--format json`, an error still exits with 1 and stdout stays valid JSON.
 Writes the workbench, and the site when the project has one, as static files. [Build output](/reference/build-output/) lists what it writes, what it checks and what it refuses.
 
 `--out <dir>`
-: The workbench's folder, resolved against the root. Default: `build.outDir`, else `outDir`.
+: The workbench's folder, resolved against the folder you run `pd build` in, as in `pd export`. Default: `build.outDir`, else `outDir`, each resolved against the root.
 
 `--base <path>`
 : The path the workbench is served from. Default: `build.basePath`, else `/`.
@@ -330,7 +350,7 @@ pd graph --json prints it whole; pd describe <id> answers for one component.
 ```
 
 `--json`
-: The whole graph as JSON, `{ "version": 1, "nodes": […], "edges": […] }`, sorted. It is the same JSON as the workbench's `/api/graph` and as `api/graph.json` in the build, and it is printed whether or not `build.graph` is on.
+: The whole graph as JSON, `{ "version": 1, "nodes": […], "edges": […] }`, sorted. It is the same JSON as the workbench's `/api/graph` and as `api/graph.json` in the build, and it is printed whether or not `build.graph` is on. `pd help` names it too.
 
 ## `pd describe`
 
@@ -343,10 +363,10 @@ Answers four questions about one component or variant, by its id (`atoms/button`
 ```text
 atoms/button (component, from @pattern-dump-docs/styleguide)
   Contract: a schema; variants: atoms/button~icon, atoms/button~secondary
-  Used by: molecules/search-field; on pages: none
+  Used by: molecules/search-field, organisms/search; on pages: /search/
   Stylesheets: @pattern-dump-docs/styleguide/src/styles/atoms/button.scss
   Styles classes of: none; its classes are styled by: none
-  Blast radius: 3 components, 0 stylesheets, 0 pages
+  Blast radius: 4 components, 0 stylesheets, 1 pages
 
 pd describe <id> --json gives each part in full, with the path to everything in the blast radius.
 ```
@@ -381,4 +401,4 @@ Serves Pattern Dump's MCP tools over stdio, for a client that starts a process: 
 
 ## For all four
 
-`pd graph`, `pd describe`, `pd affected` and `pd mcp` read the site as `pd dev` shows it, with drafts and scheduled pages. The JSON they print carries `"version": 1`, the graph's version. Files in it are named from the project's root, and a pattern package's as `<name>/<path>`, never with an absolute path.
+`pd graph`, `pd describe` and `pd affected` read the site as `pd build` does, without drafts and scheduled pages, so `pd graph --json` is the build's `api/graph.json`. `pd mcp` reads it as `pd dev` shows it, with them. The JSON they print carries `"version": 1`, the graph's version. A value may be added to any of the graph's lists of values, such as the kinds of node and edge, without raising the version, so a reader ignores the values it doesn't know. Files in it are named from the project's root, and a pattern package's as `<name>/<path>`, never with an absolute path.
