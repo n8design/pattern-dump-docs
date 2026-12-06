@@ -97,6 +97,8 @@ When the workbench's port is the taken one, the message says `so the workbench c
 
 `pd dev` answers only to its own host names, at its own port, in any case: `localhost`, `127.0.0.1`, `pd.localhost` and `mcp.localhost`. A request for any other name, or with none, gets `403` and `Forbidden: this server answers only to its own host names`. Live reload accepts a connection only from an `http:` page on one of those names at that port, or from a connection that names no origin.
 
+An address that can't be read as a URL gets `400` and `Bad Request: the address can't be read as a URL`. A request that fails in any other way gets `500` and `Internal Server Error`, with the error named in the terminal, and `pd dev` keeps running.
+
 With a site, as in this project, one `pd dev` runs both, told apart by host name:
 
 `http://live.localhost:4000/`
