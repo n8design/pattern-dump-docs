@@ -51,6 +51,9 @@ A diagnostic is what Pattern Dump finds in a component when it renders it: a kin
 `CLOSED_DIALOG`
 : An info, source `render`, when a component renders nothing but closed `<dialog>` elements, so its preview is empty: `this example is a closed dialog, so its preview shows nothing: Pattern Dump doesn't open it. Give its data an open state (the open attribute on the <dialog>) to show it, in a variant of its own if the closed one should stay`. On the component's own Diagnostics tab only. In [Kiosk (component pages)](/reference/kiosk/#examples), such an example says so under its frame.
 
+`WORKBENCH_MARKER`
+: An error, source `render`, for a `<!-- pd:workbench -->` or `<!-- /pd:workbench -->` line in the component's `.md` without its pair, or a part opened inside another, at the marker's file and line. The message is the one `pd build` stops with, without its prefix. See [For the workbench only](/reference/component-files/#for-the-workbench-only).
+
 
 ## The Diagnostics tab
 
