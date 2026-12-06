@@ -121,8 +121,11 @@ Some inputs that were taken without a word are refused now, each with a message 
 - The MCP `checks` answer says `from: "last-audit"`, not `"last audit"`.
 - `{{getLastNumericId}}` counts the ids a render has minted: 1, 2, 3. It answered `0` for almost every id, so ids built from it repeated; they differ now, and the markup changes with them.
 - `lt`, `gt`, `lte`, `gte` and `ifCond` compare two numeric strings as numbers: `(lt "9" "10")` is true now.
-- `pattern-dump`'s types declare `defineConfig` and the config types only. A project that imported `validateConfig`, `ConfigError` or another internal name as a type drops it.
-
+- `pattern-dump`'s types declare `defineConfig` and the config types only. A project that imported `validateConfig`, `ConfigError` or another internal name as a type drops it. `DiagnosticKind` no longer lists `CASCADE_WARNING` and `HIGHLIGHT_FALLBACK`, which nothing produced.
+- A layout or listing card whose schema declares `sitemap`, `seo` or `author` renames it: they are keys a page sets for the build now. A layout shows the author through `page.author`. [Frontmatter](/reference/frontmatter/#keys-for-the-build) has the keys.
+- A page's `author:` names a key of `site.authors`, never a name. Declare each author there, and give the page their key. [Configuration](/reference/configuration/#organisation-and-authors) has the key.
+- A symbolic link in the pages, patterns, styles or themes that leads out of the project is left out, and Pattern Dump names it. Copy the file in. [Pattern packages](/reference/pattern-packages/#symbolic-links) has the rule.
+- `pd audit`, the Audit tab and the MCP `checks` answer open with what was checked, such as `74 components checked: 20 static defects in 18 of them.` A script that matches the old headline matches the new one; the JSON keeps its shape.
 - The text below the front matter of the style guide's `src/patterns/index.md` is shown now: without `shell.start`, as the workbench's introduction, and `pd build` publishes it. Move notes not meant for readers out of it.
 - `pd dev` labels each line by its source, such as `[sass]` or `[components]`, not `[dev-server]`, and no longer prints `Listening at`. Its first line is `<pd> pattern-dump <version> · <address>`, and it ends its startup with `[pd] Ready in`. A script that waits for a line waits for the new one.
 - Each source's base layer reaches only the documents that show its components. A pattern package's base layer is at `/_pd/base/<package name>.css`, and a component that read its tokens from the skin's base layer needs them in its own design system's `documentBase`.
