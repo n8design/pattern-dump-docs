@@ -6,7 +6,7 @@ layout: doc
 
 A pages folder with an `index.md` is a collection: Pattern Dump lists its pages on that `index.md`, in the order `sort` gives, as data (`page.children`) or rendered through a view (`page.listing`). A query is a sub-key of a layout's `page` that lists pages by folder, tag or category on any page with that layout. A card is the component every listed page is checked against.
 
-Why it works this way is on [Content rollups and aggregation](/concepts/collections-and-queries/) in Concepts. The examples here are this site's: the Articles folder and the article layout's `related` query.
+Why it works this way is on [Content rollups and aggregation](/concepts/collections-and-queries/) in Concepts. The examples here are from this site's skin: its listing layout and views, and the article layout's `related` query.
 
 ## Collections
 
@@ -82,7 +82,7 @@ Notes on why a date is missing from git are attached to a listing only when it s
 
 ## Dates from git
 
-Pattern Dump reads dates from git only when a page first needs them: a layout that declares `page.created`, a listing, a query or `page.date` falling back to git, or `site.url` set for JSON-LD. It reads them in one `git log -M --name-status -z --format=%x01%aI` pass over the pages folder, using the author date. Renames are followed, copies are not, and an add ends a page's history. The status is read again after a page changes; new commits are seen on restart.
+Pattern Dump reads dates from git only when a page first needs them: a layout that declares `page.created`, a listing, a query or `page.date` falling back to git, or `site.url` set for JSON-LD. It reads them in one `git log -M --name-status -z --format=%x01%aI` pass over the pages folder, using the author date. Renames are followed, copies are not, and an add ends a page's history. A page moved into the pages folder from outside it counts as created at the move: the history is read for the pages folder only, so the move reads as an add. The status is read again after a page changes; new commits are seen on restart.
 
 No repository, or no commits
 : Every page has `null` dates, with one note: `the pages folder is not in a git repository`, or `the repository has no commits`.
@@ -101,7 +101,7 @@ A shallow clone, when the layout needs dates
 
 ## Listing views
 
-A view is a component directly under `views/`, with the id `views/<name>` and no `/` or `~` after it. Its schema declares `entries`, a list with `x-pd-card`, and its template gets `{ entries }` as its only data. The starter that `pd init --with-site` writes ships four views, `compact`, `featured`, `grid` and `list`; the `pd init --site` starter ships none.
+A view is a component directly under `views/`, with the id `views/<name>` and no `/` or `~` after it. Its schema declares `entries`, a list with `x-pd-card`, and its template gets `{ entries }` as its only data. The starter that `pd init --with-site` writes ships four views, `compact`, `featured`, `grid` and `list`; the `pd init --styleguide` starter ships none.
 
 `page.listing`
 : On a folder's `index.md`, the folder's entries rendered once through the view, as HTML. `null` on other pages, and without a view. A layout gets it only when it declares `page.listing`.
@@ -153,7 +153,9 @@ This site's `views/list` names its card:
 }
 ```
 
-Every page of a listing is checked against the view's card. A present value is checked against the card property's declared type, without coercion. A card declares only entry fields.
+Every page of a listing is checked against the view's card. A present value is checked against the card property's declared type, without coercion.
+
+The entry's fields are the base every card shares: a card says which of them it shows and which it requires. A card can also declare fields of its own, such as a logo and a link. Each listed page gives them from its own front matter, as keys its own layout declares, and a page that leaves one out gives `null`. A value reaches the card as the page's layout reads it, then it is checked against the card's type. It is passed as the page writes it: a path isn't resolved against the page, as `image` is, so write it from the site's root. The cards of views and queries take fields of their own the same way.
 
 ### Card messages
 
@@ -163,8 +165,15 @@ A card naming no component
 A card naming a component without a schema
 : The message ends `which has no schema, so a listing's pages can't be checked against it`.
 
-A card that declares or requires a key an entry doesn't have
-: `<id> (<role>, <owner>) declares "<k>", which a page in a listing doesn't have: a card declares only the fields Pattern Dump fills (route, title, ...)`
+A listed page whose layout doesn't declare a field of the card's own
+: Fails the listing page, once per page and field: `<index>: <page> can't give "<k>" to <card label>: its layout "<l>" (<layout id>) doesn't declare it, so declare "<k>" in that layout's schema, or list only pages whose layout does`
+: A near miss of an entry's field, such as `descripton`, is one problem instead: `<index>: <card label> declares "<k>", which is no field of a listing's entry, and <page>'s layout "<l>" doesn't declare it: did you mean "<x>"?`
+
+A card that declares a key a page sets for the build, such as `order`
+: `<id> (<role>, <owner>) declares "<k>", which a page sets for the build, not for its layout, so no page in a listing can give it: rename it in the card's schema`
+
+A card that declares a key Pattern Dump fills, such as `body`
+: `<id> (<role>, <owner>) declares "<k>", which Pattern Dump fills for a page, not a page itself, so no page in a listing can give it: rename it in the card's schema`
 
 A card that declares `tags` items as `"string"`
 : Refused: tags are objects since 0.5.0, with `key`, `label`, `description` and `route`.
@@ -199,7 +208,7 @@ A name that is a `page` sub-key Pattern Dump fills, the retired `modified`, or a
 
 ### Options
 
-Each option has a default for when the layout doesn't set it: `match: any`, `sort: date`, no `order` (dates newest first, titles A to Z), no `limit`, all folders, no view.
+Each option has a default for when the layout doesn't set it: `match: any`, `sort: date`, no `order` (dates newest first, titles A to Z), no `limit`, all folders, no `where`, no view.
 
 `pages`
 : Paths in the pages folder, listed first, in this order.
@@ -214,6 +223,11 @@ Each option has a default for when the layout doesn't set it: `match: any`, `sor
 : Declared keys, or `same`. An old key still works, with a rename warning.
 : `same` on a page with no tags or categories lists no page; on a tag or category page, `same` is that term.
 : Without declared tags, a tag no page has is a problem: `no page has the tag "<t>"`.
+
+`where`
+: Front matter keys, each with the one value a page must have, such as `{ "next": true }`. The layout's only: a page can't change it.
+: Each key is one that the layout of the listed pages declares, and its value is text, a number, `true` or `false`, as that declaration takes it. A page matches when the value its own layout receives is the one named, for every key. A page that doesn't set the key matches neither `true` nor `false`, and neither does a page whose layout doesn't declare it. A value from the folder's `childDefaults` counts like the page's own.
+: `where` filters the pages of the collections; pages listed with `pages` are listed whatever their values.
 
 `match`
 : `any` (the default): a page needs one of the listed values. `all`: a page needs every one. With both `tags` and `categories`, a page must match both lists.
@@ -234,6 +248,21 @@ Each option has a default for when the layout doesn't set it: `match: any`, `sor
 `view`
 : The view that renders `listing`.
 
+A `where` that isn't an object of such values
+: `<at>: where must be an object of frontmatter keys, each with the one value a page must have: text, a number, true or false, such as { "next": true }`
+
+`where` on `tags` or `categories`
+: `<at>: where can't filter on tags: use the query's tags option, such as "tags": ["css"]`, and the same for `categories`, with `["guides"]`.
+
+`where` on a key a page sets for Pattern Dump, such as `date` or `draft`
+: `<at>: where can't filter on "<k>", which a page sets for Pattern Dump, not for its layout: filter on a key the pages' layouts declare`
+
+`where` on a key no layout of the listed pages declares
+: `<at>: where names "<k>", which no layout of the pages in the query's folders declares`, then `: did you mean "<x>"?`, or the keys they declare.
+
+A `where` value of another type than the layouts declare
+: `<at>: where.<k>` and the type's message, then `, as the pages' layouts declare "<k>"`.
+
 An option that doesn't exist
 : In the layout `"<k>" is not an option of a query`, on a page `"<k>" is not an option of <name>`, both with a did-you-mean and the list of options.
 
@@ -246,7 +275,7 @@ related:
   limit: 5
 ```
 
-`related: false` turns the query off on that page: no entries, no listing. `related: true` keeps the layout's options. Any other value:
+`related: false` turns the query off on that page: no entries, no listing. `related: true` keeps the layout's options. `where` in the block: `<at>: where is set by the layout (x-pd-query of page.<name> in <layout>), not by a page: use a layout whose query has the where you need`. Any other value:
 
 ```txt
 <name> must be true, false (no <name> on this page), or its options indented under it, such as
@@ -262,19 +291,6 @@ The current page is never listed, no page is listed twice, and drafts and schedu
 
 Any problem in a query's options makes it list nothing and fails the page. On the 404 page every query lists nothing.
 
-## `site.collections` (deprecated)
+## `site.collections`
 
-`site.collections` is the older way to list a folder on every page. A skin lists folder paths under `site.properties.collections.properties` in the schema of `partials/document`, and every page gets `site.collections.<name>`, the folder's entries sorted as its `index.md` says. It still works, with a warning on every page, said once per build:
-
-```txt
-warning: partials/document lists site.collections (<names>), which is deprecated: declare a query on the layouts that show it instead (x-pd-query on a sub-key of page, such as page.latest with { "collections": ["<first>"], "sort": "date", "limit": 3 })
-```
-
-A listed collection with no folder
-: An empty list, and a note that ends `but the pages folder has no folder "<name>" with an index.md, so it is an empty list`, with a did-you-mean or the list of folders. A problem if the name is in `required`.
-
-A listed collection whose folder `index.md` is a draft left out of the build
-: An empty list, with nothing said.
-
-A shape declared for `site.collections`, or any key but `description` or `title` on a name
-: A problem. Setting `site.globals.collections` in the config is a problem too; its message begins `site.globals.collections is filled by Pattern Dump from the pages folders`.
+`site.collections`, the older way to list a folder on every page, is gone in 1.0. A skin that still lists it gets a problem on every page that names the query to declare instead: [Upgrading to 1.0](/guide/upgrade/#removed-sitecollections) has the message.
