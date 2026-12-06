@@ -112,6 +112,7 @@ Some inputs that were taken without a word are refused now, each with a message 
 - A key that a `packages` object or the `shell.brand.logo` object doesn't have is refused, with the nearest name.
 - `site.host` can't be one of the workbench's names (`localhost`, `127.0.0.1`, `pd.localhost`, `::1`), nor `mcp.localhost` while `mcp.host` is not set.
 - An operator `ifCond` doesn't know fails the render, naming it. It used to render the else branch.
+- A pattern `.md` whose front matter is never closed stops `pd build`. That includes a component's, a variant's or a folder's `.md` whose first line is a `---` rule with no second `---` line: it was read as front matter with no body, without a word. Close the block, or put front matter above the rule. `pd build` lists each file under `pd build: a pattern .md has problems, so nothing was written:`, such as `src/patterns/atoms/chip/chip.md:1: the frontmatter block opened here is never closed: end it with a line holding only ---`. [Component files](/reference/component-files/#the-md-file) has the rule.
 
 ### What else can need an edit
 
