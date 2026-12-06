@@ -5,6 +5,7 @@ layout: listing
 childLayout: article
 sort: date
 order: 2
+draft: true
 nav: false
 index: false
 socialImage: false
