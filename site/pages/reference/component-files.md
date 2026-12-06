@@ -168,11 +168,11 @@ The icon variant has markup of its own, in `button~icon.hbs`.
 <!-- /pd:workbench -->
 ```
 
-Each marker is a line of its own, indented three spaces at most. Spaces inside the comment don't matter, so `<!--pd:workbench-->` is a marker too. A marker inside a line of text is text. Inside a code fence, a marker is the fence's code, so a code block can show one. A part stands between blocks: around a paragraph, a table, a list or a code block, never inside one.
+Each marker is a line of its own, indented three spaces at most. Spaces inside the comment don't matter, so `<!--pd:workbench-->` is a marker too. A marker inside a line of text is text. Inside a code fence, a marker is the fence's code, so a code block can show one. A line that holds only a marker but is indented more, or sits in a list item or a quote, is a problem, since the site would show it as text. So is a marker after a code fence that is never closed. To show a marker as an example, put it in a code fence, in a quote too, not in indented code. A part stands between blocks: around a paragraph, a table, a list or a code block, never inside one.
 
 The same holds in a variant's `.md`, a folder's `index.md` and a site page.
 
-A marker without its pair, or a part opened inside another, stops `pd build`. In `pd dev`, a marker in a component's or variant's `.md` is an error on the Dock's Diagnostics tab, of the kind `WORKBENCH_MARKER`, with the file and line as its location; a site page shows it on the page. Each message starts with `<file>:<line>: `. `<file>` is the `.md`'s path in the project, such as `src/patterns/atoms/button/button.md`, or a site page's file. `<line>` is the marker's line, counted from the top of the file, front matter included. `pd build` lists the problems of every pattern `.md`, unclosed front matter among them, under `pd build: a pattern .md has problems, so nothing was written:`.
+A marker without its pair, or a part opened inside another, stops `pd build`. In `pd dev`, a marker in a component's or variant's `.md` is an error on the Dock's Diagnostics tab, of the kind `WORKBENCH_MARKER`, with the file and line as its location; a site page shows it on the page. Each message starts with `<file>:<line>: `. `<file>` is the `.md`'s path in the project, such as `src/patterns/atoms/button/button.md`, or a site page's file. `<line>` is the marker's line, counted from the top of the file, front matter included. `pd build` lists the problems of every pattern `.md`, unclosed front matter among them, under `pd build: a pattern .md has problems, so nothing was written:`. `pd dev` prints a folder `index.md`'s problems in the terminal, in the same words, at the start and again when the file changes: `[components] <file>:<line>: <message>`.
 
 The messages:
 
@@ -185,6 +185,13 @@ A closing marker with no part open
 
 An opening marker inside an open part
 : `<!-- pd:workbench --> opens a workbench-only part inside the one opened at line <n>: close that one with <!-- /pd:workbench --> first`, where `<n>` is the line of the marker that opened it, counted the same way.
+
+A marker that is indented four spaces or more, or in a list item or a quote
+: `<!-- pd:workbench --> here is indented or inside a list or quote, so it is text the site shows, not a marker: start it at the beginning of a line of its own, three spaces in at most`
+: The message starts with the marker as the file writes it, the closing one too.
+
+A marker after a code fence that is never closed
+: ```` <!-- pd:workbench --> is inside the code fence opened at line <n>, which is never closed, so it is read as code, not as a marker: close the fence with a line of ``` ````, where `<n>` is the fence's line. The message ends with the fence's own characters, as many as open it, such as `~~~`.
 
 ## Folders
 
