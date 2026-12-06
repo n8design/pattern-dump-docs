@@ -29,7 +29,7 @@
     .title { fill: var(--color-heading); font-family: "Archivo", system-ui, sans-serif; font-size: 15px; font-weight: 800 }
   </style>
   <g data-node="folder">
-    <text class="small" x="24" y="60">site/pages/articles/</text>
+    <text class="small" x="24" y="60">pages/articles/</text>
   </g>
   <g data-node="index">
     <text class="label" x="24" y="92">index.md</text>
