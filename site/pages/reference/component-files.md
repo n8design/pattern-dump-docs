@@ -154,6 +154,34 @@ Every preview and every site page that includes the icon, at any depth, then car
 
 Symbol sets and [symbol images](/reference/images/#symbol-images) come from different places: a symbol image is a file in `symbols/`, which a page's markdown places, and a set is `<id>.svg` or `images/<id>.svg`, which a component asks for.
 
+### For the workbench only
+
+A part of a component's `.md` between `<!-- pd:workbench -->` and `<!-- /pd:workbench -->` is shown in the workbench only. The Inspector's Docs tab shows it, without the markers. The site never shows it: not on a component page, in search, in `llms.txt` or in a description. Use it for notes a site's readers don't need, such as where a file is or a live example of each variant.
+
+```md
+A button starts an action on the page.
+
+<!-- pd:workbench -->
+The icon variant has markup of its own, in `button~icon.hbs`.
+<!-- /pd:workbench -->
+```
+
+Each marker is a line of its own, indented three spaces at most. Spaces inside the comment don't matter, so `<!--pd:workbench-->` is a marker too. A marker inside a line of text is text. Inside a code fence, a marker is the fence's code, so a code block can show one. A part stands between blocks: around a paragraph, a table, a list or a code block, never inside one.
+
+The same holds in a variant's `.md` and in a site page. A folder's `index.md` shows the part in the workbench too, but its markers aren't checked.
+
+A marker without its pair, or a part opened inside another, stops `pd build`. In `pd dev` it is an error on the Dock's Diagnostics tab, of the kind `WORKBENCH_MARKER`, with the file and line as its location; a site page shows it on the page. `pd build` starts the message with `<component id>: <file>:<line>: `, or with `<file>:<line>: ` for a site page. `<line>` is the marker's line, counted from the top of the file, front matter included:
+
+An opening marker that is never closed
+: `<!-- pd:workbench --> opens a workbench-only part that is never closed: add <!-- /pd:workbench --> where it ends`
+: Until it is closed, the site leaves out everything after the marker.
+
+A closing marker with no part open
+: `<!-- /pd:workbench --> closes a workbench-only part, but none is open: add <!-- pd:workbench --> where the part starts, or remove this line`
+
+An opening marker inside an open part
+: `<!-- pd:workbench --> opens a workbench-only part inside the one opened at line <n>: close that one with <!-- /pd:workbench --> first`, where `<n>` is the line of the marker that opened it, counted the same way.
+
 ## Folders
 
 A folder's `index.md` gives the folder its title, order and gallery, in its frontmatter; its body renders above the folder's gallery, with live examples and source blocks working. The first `index.md` found across the patterns roots, the project's first, is used whole.
