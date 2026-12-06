@@ -72,7 +72,7 @@ The two projects install and build on their own. A root `package.json` with [npm
   "workspaces": ["styleguide", "site"],
   "scripts": {
     "dev": "npm run dev -w @acme-web/site",
-    "dev:styleguide": "npm run dev -w @acme-web/styleguide -- --port 4300",
+    "dev:styleguide": "npm run dev -w @acme-web/styleguide -- --port 6300",
     "build": "npm run build -w @acme-web/site && npm run build -w @acme-web/styleguide"
   }
 }

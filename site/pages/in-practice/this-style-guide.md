@@ -13,7 +13,7 @@ To see which component is which on any page, switch on X-ray at the foot of the 
 
 ## Its own workbench
 
-In `styleguide/`, `npm run dev` runs `pd dev --port 4300`, so the style guide's workbench and the site's `pd dev` can run side by side. Its config is short, because the folders are named in the `patternDump` field of its `package.json`, which the site reads as well:
+In `styleguide/`, `npm run dev` runs `pd dev --port 6300`, so the style guide's workbench and the site's `pd dev` can run side by side. Its config is short, because the folders are named in the `patternDump` field of its `package.json`, which the site reads as well:
 
 ```ts
 import { defineConfig } from "pattern-dump";

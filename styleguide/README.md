@@ -6,7 +6,7 @@ website (`../site/`) installs for its look. Both are npm workspaces of the repos
 ```bash
 npm install            # at the repository root: both workspaces, linked
 npm run dev            # at the root: the website at http://live.localhost:4000/
-npm run dev:styleguide # at the root: this style guide's own workbench, http://localhost:4300/
+npm run dev:styleguide # at the root: this style guide's own workbench, http://localhost:6300/
 npm run audit          # static defects across every component
 npm run typecheck      # type-check the behaviour scripts
 npm run build:scripts  # here: compile them to lib/scripts (JavaScript + type declarations)

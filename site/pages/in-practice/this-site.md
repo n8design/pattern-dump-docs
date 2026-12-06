@@ -121,7 +121,7 @@ export default defineConfig({
   },
   "scripts": {
     "lint:css": "stylelint \"src/styles/**/*.scss\" \"themes/**/*.scss\"",
-    "dev": "pd dev --port 4300",
+    "dev": "pd dev --port 6300",
     "audit": "pd audit",
     "typecheck": "tsc --noEmit",
     "build:scripts": "tsc",

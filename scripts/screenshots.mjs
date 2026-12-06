@@ -12,7 +12,7 @@
 // A shot names the pattern it photographs. If that pattern no longer exists in the style guide, the shot is not taken
 // (and never swapped for another one), the other shots still are, and the script exits with 1 and lists what was missing.
 //
-// It uses the workbench at http://localhost:4300 and the site at http://live.localhost:4000 if they are running, and
+// It uses the workbench at http://localhost:6300 and the site at http://live.localhost:4000 if they are running, and
 // starts (and stops again) the ones that are not.
 //
 // The demo shots are the one exception to "this repo's own style guide": they photograph the demo (the
@@ -45,7 +45,7 @@ const videoDir = join(root, "styleguide/assets/videos");
 
 // WORKBENCH_PORT takes the shots from a workbench that is already running elsewhere, such as one from another
 // Pattern Dump build: `WORKBENCH_PORT=6910 npm run screenshots -- workbench-overview`. The script starts none there.
-const WORKBENCH_PORT = process.env.WORKBENCH_PORT || "4300";
+const WORKBENCH_PORT = process.env.WORKBENCH_PORT || "6300";
 const WORKBENCH = `http://localhost:${WORKBENCH_PORT}`;
 // SITE_PORT moves this site's `pd dev` off 4000, when another project's holds it: `SITE_PORT=4010 npm run screenshots`.
 // The script starts it there (as PD_PORT) if it isn't running.
