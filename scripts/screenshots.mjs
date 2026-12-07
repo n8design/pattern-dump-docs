@@ -3,7 +3,7 @@
 //
 //   npm run screenshots
 //
-// Writes styleguide/assets/screenshots/<name>.webp, and for the site page <name>-dark.webp too, in lossless WebP at
+// Writes styleguide/assets/screenshots/<name>.webp, and <name>-dark.webp too (but for the demo), in lossless WebP at
 // twice the window's size, so the site serves them at /assets/screenshots/<file>. A page embeds a shot as a markdown
 // image on a line of its own, `![Alt](/assets/screenshots/<name>.webp "Caption")`: Pattern Dump makes it a <figure>,
 // a <picture> with the -dark file as its dark source, and the WebP variants with width and height. The same input gives the same bytes: a fixed
@@ -63,10 +63,10 @@ const SCHEMES = [
   { suffix: "", colorScheme: "light" },
   { suffix: "-dark", colorScheme: "dark" },
 ];
-// The workbench frame has no dark mode yet (only its previews follow the system), so a -dark workbench shot would be a
-// light frame around a dark Stage. Until it has one (1.0), workbench shots are light only and only the site page gets a
-// -dark pair. See "The workbench frame has no dark mode" in pattern-dump-internal/docs/BACKLOG.md.
-const schemesFor = (shot) => (shot.site ? SCHEMES : SCHEMES.filter((s) => s.colorScheme === "light"));
+// The site page and the workbench shots come in light and dark (the workbench's Colours follow the system, Auto, by
+// default). The demo's shots are light only, see the top of this file.
+const schemesFor = (shot) =>
+  shot.site || shot.pattern || shot.view ? SCHEMES : SCHEMES.filter((s) => s.colorScheme === "light");
 // One file per shot, at 2x: Pattern Dump writes the smaller variants from it, so a 1x file would be one more image
 // that no page links to.
 const DEVICE_SCALE_FACTOR = 2;
@@ -98,13 +98,18 @@ const SHOTS = [
     name: "workbench-component-docs",
     pattern: "atoms/button",
     // The Inspector is 20rem by default, too narrow for the button template's `class="button button-{{variant}}"`
-    // line in the docs' src-template block: it is cut off (see "Workbench: a long line in the Inspector's code runs
-    // under the Copy button" in pattern-dump-internal/docs/BACKLOG.md). A wider window doesn't help, the extra width
-    // goes to the Stage. So this shot stores a wider Inspector, as its splitter would, before the page loads: 24rem is
-    // the smallest whole rem at which that line is whole (23rem misses by one pixel). Stored, not dragged, so every run
-    // gets the same width.
+    // line in the docs' src-template block: it scrolls inside the block, cut at the panel's edge. A wider window
+    // doesn't help, the extra width goes to the Stage. So this shot stores a wider Inspector, as its splitter would,
+    // before the page loads. Stored, not dragged, so every run gets the same width.
     viewState: { dims: { sidebarW: "", panelW: "24rem", dockH: "" }, dockVisibility: { rightPanelOpen: true } },
     setup: clickTab("Docs"),
+    // The button's live examples and markup are in its .md's workbench-only part, under "How it is built", at the end
+    // of the Docs tab: scrolled to the top of the Inspector, after the tabs are settled (selecting a tab scrolls back).
+    finish: async (page) => {
+      const heading = page.getByRole("heading", { name: "How it is built" });
+      await heading.waitFor();
+      await heading.evaluate((h) => h.scrollIntoView({ block: "start" }));
+    },
   },
   {
     name: "workbench-theme-picker",
@@ -151,6 +156,16 @@ const SHOTS = [
     },
   },
   {
+    // The Tokens view, from the Tokens link in the Nav Rail: a view of the workbench's own, not a pattern of the tree.
+    name: "workbench-tokens-view",
+    view: "_tokens",
+    setup: async (page) => {
+      await page.getByRole("table").first().waitFor();
+      // the Dock closed, so the tables have the room
+      await page.getByRole("button", { name: "Dock", exact: true }).click();
+    },
+  },
+  {
     name: "workbench-folder-gallery",
     pattern: "molecules",
     setup: async () => {},
@@ -181,7 +196,7 @@ const SHOTS = [
     window: { width: 1280, height: 800 },
     setup: async () => {},
   },
-  // The style guide behind it, in the demo's workbench; light only, as the other workbench shots.
+  // The style guide behind it, in the demo's workbench; light only, as the demo's pages.
   {
     // the landing page's layout, with its docs
     name: "demo-layout-deck",
@@ -383,8 +398,6 @@ async function main() {
   } else {
     await ensureServer("workbench", WORKBENCH, ["npm", "run", "dev:styleguide"]);
   }
-  const needsSite = SHOTS.some((s) => s.site);
-  if (needsSite) await ensureServer("site", SITE, ["npm", "run", "dev"], { PD_PORT: SITE_PORT });
 
   const browser = await chromium.launch();
   const missing = [];
@@ -422,7 +435,10 @@ async function main() {
     }
   }
 
-  // 2. Each shot at 2x, in light, and for the site page in dark too (schemesFor).
+  // The site's `pd dev` only when a site shot is taken.
+  if (todo.some((s) => s.site)) await ensureServer("site", SITE, ["npm", "run", "dev"], { PD_PORT: SITE_PORT });
+
+  // 2. Each shot at 2x, in light and, but for the demo's, in dark too (schemesFor).
   for (const shot of todo) {
     if (shot.demoTour) {
       await recordTour(browser, shot, missing);
@@ -434,7 +450,7 @@ async function main() {
         ? `${DEMO_WORKBENCH}/${shot.demoPattern}`
         : shot.site
           ? `${SITE}${shot.site.url}`
-          : `${WORKBENCH}/${shot.pattern}`;
+          : `${WORKBENCH}/${shot.pattern ?? shot.view}`;
     for (const scheme of schemesFor(shot)) {
       {
         const context = await browser.newContext({
@@ -480,6 +496,7 @@ async function main() {
           await relationships.click();
           await page.getByRole("tab", { name: shot.inspector ?? "Docs", exact: true }).click();
         }
+        if (shot.finish) await shot.finish(page);
         // no hover label, no focus ring left from a click
         await page.evaluate(() => document.activeElement?.blur());
         await page.mouse.move(2, 2);
