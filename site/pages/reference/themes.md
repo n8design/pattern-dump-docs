@@ -84,7 +84,7 @@ After an edit of a theme's `.scss` in `pd dev`, its swatches are read again with
 
 ## The theme picker
 
-The picker applies a theme to the preview on the Stage and to every preview in a folder's gallery. With no theme at all it reads "(no theme)".
+The picker applies a theme to the preview on the Stage and to every preview in a folder's gallery. With no theme at all it reads "(no theme)". It names each theme from its file name, as the site does: `light` reads "Light", and `high-contrast` reads "High contrast". `data-theme` and `?theme=` keep the file name.
 
 Each theme is a chip in the picker. A theme with swatch values shows them, whatever scheme it declares. A theme without them shows the scheme it declares with `color-scheme` on `[data-theme="<name>"]`: `light` or `dark` as "ABC" in that scheme's colours, and `light dark` as both grounds side by side. A theme with neither shows a hatched swatch.
 
