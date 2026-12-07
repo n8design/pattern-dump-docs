@@ -1,6 +1,6 @@
 ---
 title: Kiosk (component pages)
-description: Kiosk writes a documentation page for each chosen component as pages of a Pattern Dump site: site.kiosk, which components get a page, what a page shows, the layouts, the markup and every problem.
+description: Kiosk writes a documentation page for each chosen component of a Pattern Dump site: site.kiosk, what a page shows, its layouts and markup, and every problem.
 layout: doc
 ---
 
