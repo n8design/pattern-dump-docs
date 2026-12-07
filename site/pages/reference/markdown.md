@@ -69,7 +69,39 @@ A target that doesn't exist, variant included, gets `href="#"`, the class `patte
 
 ## Code blocks
 
-Every code block, fenced or indented, is wrapped in a `div.shiki-container` with the raw code in `data-raw`. In the workbench it carries a Copy button, `<button class="copy-btn" type="button" aria-label="Copy source">Copy</button>`; on a site page the markup has none, and the page's script adds one, only where the browser can write to the clipboard. Without script or without a clipboard, a site page has no button at all, so a skin can't show one that does nothing. The button copies the block's `data-raw`, says "Copied" for a moment, and says it in a polite live region too, since the button's name doesn't change.
+Every code block, fenced or indented, is one figure, wherever its markdown is: a component's docs, a site page, or the content of a placed component.
+
+```html
+<figure class="shiki-container pd-codeblock" data-raw="…">
+  <figcaption class="pd-codeblock-label">
+    <span class="pd-codeblock-language">HTML</span>
+    <span class="pd-codeblock-sep" aria-hidden="true">·</span>
+    <span class="pd-codeblock-title">Button component</span>
+  </figcaption>
+  <button class="copy-btn" type="button" aria-label="Copy source">Copy</button>
+  <pre class="shiki" tabindex="0"><code>…</code></pre>
+</figure>
+```
+
+`data-raw` holds the raw code. The caption is the block's label, and a screen reader names the block by it. A block without a title has no dot and no title, and one without a language either has an empty caption.
+
+In the workbench the markup carries the Copy button. On a site page the markup has none, and the page's script puts it after the caption, only where the browser can write to the clipboard. Without script or without a clipboard, a site page has no button at all, so a skin can't show one that does nothing. The button copies the block's `data-raw`, says "Copied" for a moment, and says it in a polite live region too, since the button's name doesn't change.
+
+A fence gives its block a title after the language, `title="…"`: ```` ```html title="Button component" ```` shows "HTML · Button component", and `title="button.hbs"` on a `hbs` fence shows "Handlebars · button.hbs". The title is text, and quotes and angle brackets show as written. Write a `"` inside it as `\"`, or quote the title with `'…'`. A title of one word needs no quotes.
+
+The label names the language:
+
+| Fence | Label |
+|---|---|
+| `html`, `css`, `scss`, `json` | HTML, CSS, SCSS, JSON |
+| `yaml`, `yml` | YAML |
+| `js`, `javascript` | JavaScript |
+| `ts`, `typescript` | TypeScript |
+| `bash`, `sh`, `shell`, `zsh`, `console`, `shell-session` | Shell |
+| `md`, `markdown` | Markdown |
+| `hbs`, `handlebars` | Handlebars |
+| `text`, `txt`, `plaintext` | Text |
+| any other | its name in capitals: `toml` is TOML |
 
 A block is focusable (`tabindex="0"`), so one that scrolls sideways can be scrolled from the keyboard. Style it with `overflow-x: auto` rather than wrapping its lines.
 
@@ -88,7 +120,7 @@ These languages are highlighted, each under any of its names:
 
 Anything else, `text` included, is a plain `<pre class="shiki shiki-plain" tabindex="0">`.
 
-In component docs and page bodies, the whole info string is the language, so `js title=x` is a plain block; only the content of a placed component, and other markdown, uses the first word. The colours are in [Themes](/reference/themes/#code-blocks).
+The colours are in [Themes](/reference/themes/#code-blocks).
 
 ## Headings
 
