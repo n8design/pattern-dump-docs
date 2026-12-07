@@ -9,7 +9,7 @@ order: 10
 
 ## Move the pin
 
-Read the release's upgrade notes first: a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". The sections below sum up the last seven.
+Read the release's upgrade notes first: a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". A release candidate's notes are under the release it leads to, such as 1.0.0 for 1.0.0-rc.2. The sections below sum up the last seven.
 
 Then install the new version, exactly, in the project folder:
 
@@ -22,9 +22,11 @@ npm install --save-dev --save-exact pattern-dump@<version>
 Restart `pd dev`, and run the audit and the build:
 
 ```sh
-npm run audit
-npm run build
+npx pd audit
+npx pd build
 ```
+
+`pd init` writes npm scripts for some of these, but not every project has both, so the commands above call `pd` directly.
 
 ## What 1.x promises
 
