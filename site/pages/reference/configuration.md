@@ -111,7 +111,7 @@ An object. Default `{ strategy: "parallel", dir: "<sourceDir>/styles" }`.
 
 `documentBase`
 : A list of paths relative to `styles.dir`. `"."` is the whole tree.
-: Turns on the base layer, `/_pd/base.css`, which is linked first in every preview. It is linked when the project's list is not empty, or when a package used with its styles declares a non-empty `styles.documentBase`.
+: Turns on the base layer, `/_pd/base.css`, which is linked first in every preview. It is linked when the project's list is not empty, or when a package used with its styles declares a non-empty `styles.documentBase`. A base layer with no rules is neither linked nor written, so a site whose base comes from a skin package has no `/_pd/base.css` of its own.
 : An entry that matches no file warns at startup: `[sass] documentBase "<entry>" matches no stylesheet in <dir>`. For a package's entry the warning ends with ` (<package>)`.
 : Base-layer rules that no component owns and the list doesn't name are summed up in one line at startup. `BASE-LAYER.generated.md` in the scratch folder lists each file that has such rules, with the number of them, most first. It is rewritten at every start.
 
