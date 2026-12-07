@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" data-diagram="flowchart" data-checked="0.8.0" viewBox="0 0 732 366">
+<svg xmlns="http://www.w3.org/2000/svg" data-diagram="flowchart" data-checked="1.0.0" viewBox="0 0 732 366">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
