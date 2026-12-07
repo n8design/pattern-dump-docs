@@ -50,7 +50,9 @@ An error stops a command with `[pd] Error: <message>`, without a stack trace, an
 
 ### Output for scripts
 
-A script or CI job reads the exit code, and from `pd audit` the JSON report that `--format json` prints. Both are the interface for scripts and keep their form within 1.x. Of the lines `pd` prints, scripts can rely on two, both from `pd dev`. Its start line, `<pd> pattern-dump <version> · http://127.0.0.1:<port>`, gives the port. `[pd] Ready in <ms>ms, <n> components` ends its startup. Every other line this page quotes, such as `[pd audit] failed:` or `[pd social]`, shows what `pd` prints today, and its wording may change in any release.
+A script or CI job reads the exit code and the JSON that `pd` prints for it: `pd audit --format json`, and `--json` on `pd graph`, `pd describe` and `pd affected`. The exit codes keep their meaning within 1.x. Each JSON answer starts with `version`, which is `1`. Within 1.x its fields are only added, so a script ignores a field it doesn't know, and a field removed or renamed raises the version. A build's `api/graph.json` is the same JSON as `pd graph --json`, with the same promise and at that path. The other files in `api/` are the workbench's own ([Build output](/reference/build-output/)).
+
+Of the lines `pd` prints, scripts can rely on two, both from `pd dev`. Its start line, `<pd> pattern-dump <version> · http://127.0.0.1:<port>`, gives the port. `[pd] Ready in <ms>ms, <n> components` ends its startup. Each line after the start line begins with the label of its source, such as `[sass]` or `[pd]`, as [Run the workbench](/guide/run-the-workbench/#start-the-workbench) lists them. The label stays at the start of its line within 1.x, and the text after it may change. Every other line this page quotes, such as `[pd audit] failed:` or `[pd social]`, shows what `pd` prints today, and its wording may change in any release.
 
 ## `pd init`
 
