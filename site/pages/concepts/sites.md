@@ -84,4 +84,4 @@ export default defineConfig({
 
 The layouts, the frame and the views all come from that package. `pd init --styleguide <package>` starts a site the same way, on an existing style guide; `pd init --with-site` writes a site and a skin beside a new design system.
 
-A live example on a site page goes the same way: it is the component's preview from the workbench, `/preview/<id>`, in an `iframe`. There is no second renderer for the site: `pd build` asks the same server for every route and writes what it gets.
+A live example on a site page goes the same way: it is the component's preview from the workbench, `/preview/<id>/`, in an `iframe`. There is no second renderer for the site: `pd build` asks the same server for every route and writes what it gets.
