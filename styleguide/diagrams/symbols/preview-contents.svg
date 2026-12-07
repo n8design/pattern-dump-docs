@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" data-diagram="layers" data-checked="0.8.0" viewBox="0 0 732 424">
+<svg xmlns="http://www.w3.org/2000/svg" data-diagram="layers" data-checked="1.0.0" viewBox="0 0 732 424">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
@@ -29,7 +29,7 @@
   </style>
   <g data-node="base-layer">
     <text class="label" x="24" y="72"><tspan class="on">1</tspan>  base layer</text>
-    <text class="small" x="48" y="90">/_pd/base.css, when documentBase is set</text>
+    <text class="small" x="48" y="90">/_pd/base.css and packages’ base layers, with rules</text>
     <path class="hair" d="M 372 68 H 460"/>
     <path class="bar" d="M 476 68 H 620"/>
   </g>
