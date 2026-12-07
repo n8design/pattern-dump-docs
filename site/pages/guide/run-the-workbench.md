@@ -158,9 +158,9 @@ The workbench opens with nothing on the Stage until you pick a component. To ope
 
 The theme picker switches the previews between your themes, and only them: the Nav Rail, the Inspector and the Dock keep their own look, which Colours sets. The starter has two, `light` and `dark`, and `light` is the default, set by `themes.default` in the config. A theme applies to the preview on the Stage and to every preview in a folder's gallery.
 
-![The theme picker open at the top of the Nav Rail, with a strip of swatches for each of three themes, and a button on the Stage.](/assets/screenshots/workbench-theme-picker.webp "The theme picker opens above Accessibility in the Nav Rail. This site's style guide has three themes; the starter has two.")
+![The theme picker open at the top of the Nav Rail, with a chip for each of three themes: ABC on dark, ABC on light, and a light and a dark ground side by side. A button is on the Stage.](/assets/screenshots/workbench-theme-picker.webp "The theme picker opens above Accessibility in the Nav Rail. This site's style guide has three themes; the starter has two.")
 
-Each theme shows as a strip of swatches: the values of the custom properties that `themes.swatch.slots` names. The starter names `--color-surface`, `--color-primary` and `--color-text`.
+Each theme shows as a chip with a strip of swatches: the values of the custom properties that `themes.swatch.slots` names. The starter names `--color-surface`, `--color-primary` and `--color-text`. A theme that sets none of them shows the scheme it declares with `color-scheme` instead, as the themes of this site's style guide do: "ABC" in light or dark, or both grounds side by side for `light dark`. The [themes reference](/reference/themes/#the-theme-picker) has the rules.
 
 The choice is stored in the browser's `localStorage`. Until you pick one, the project's default applies, and a later change of the default carries through. `?theme=<name>` on a workbench address picks a theme once, when it names a known one: the theme is then stored, and the parameter is removed from the address. An unknown name stays in the address and changes nothing. With no theme at all, the picker reads "(no theme)". The [themes reference](/reference/themes/#the-theme-picker) has the details.
 
