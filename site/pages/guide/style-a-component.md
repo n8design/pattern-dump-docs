@@ -45,7 +45,7 @@ A template that uses a class another component owns, without including that comp
 
 ## A rule in the base layer
 
-Some rules belong to no single component: resets, document defaults, `@font-face`. They go into the base layer, `/_pd/base.css`, linked first in every preview.
+Some rules belong to no single component: resets, document defaults, `@font-face`. They go into the base layer, `/_pd/base.css`, linked first in every preview of your components once it has rules.
 
 `documentBase` in the config turns it on, with a list of files and folders relative to `src/styles/`, or `"."` for the whole tree. The starter lists `base`, so every stylesheet in `src/styles/base/` is in it. Add a focus outline for every component to `src/styles/base/document.scss`:
 
