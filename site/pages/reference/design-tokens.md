@@ -105,11 +105,11 @@ A package's token takes its description from the package's own file, else from t
 
 ## In the workbench
 
-Tokens, under Navigation in the Nav Rail above the component search, opens the Tokens view on the Stage: a table per group, the DTCG group or else the first word of the name. Each row has the token and where it is declared, and its value in every theme beside a swatch for a colour or a sample for a length or a font. Then come its description and the components that read it. A filter and "Only undescribed" narrow the list. A value that can't be resolved reads "Can't resolve", with the reason under it.
+Tokens, under Navigation in the Nav Rail above the component search, opens the Tokens view on the Stage: a table per group, the DTCG group or else the first word of the name. Each row has the token and where it is declared, and its value in every theme beside a swatch for a colour or a sample for a length or a font. Then come its description and the components that read it. Themes that give every token of a table the same value share one column, headed with both their names, such as "Light, System (light)". The workbench names a theme as the site does, so `high-contrast` reads "High contrast". The API and the MCP tool keep a value per theme. A filter and "Only undescribed" narrow the list. A value that can't be resolved reads "Can't resolve", with the reason under it.
 
-![The Tokens view on the Stage: "47 tokens from the base layer and the themes, 0 without a description", the filter and Only undescribed, then the color table with --color-accent and --color-accent-ink, each with its swatch in the dark, light and both system themes, its description and the components that use it.](/assets/screenshots/workbench-tokens-view.webp "The Tokens view of this site's style guide, which describes every token in its DTCG file.")
+![The Tokens view on the Stage: "47 tokens from the base layer and the themes, 0 without a description", the filter and Only undescribed, then the color table with --color-accent and --color-accent-ink, each with its swatch in two columns, "Dark, System (dark)" and "Light, System (light)", its description and the components that use it.](/assets/screenshots/workbench-tokens-view.webp "The Tokens view of this site's style guide, which describes every token in its DTCG file.")
 
-The Inspector's Tokens tab lists the tokens the component on the Stage reads, each with its values and its description, or "No description".
+The Inspector's Tokens tab lists the tokens the component on the Stage reads, each with its values and its description, or "No description". A value two themes share is listed once, under both names.
 
 Both read the tokens again when the DTCG file, the base layer or a theme is saved.
 
