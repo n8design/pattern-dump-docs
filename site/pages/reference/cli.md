@@ -48,6 +48,10 @@ An error stops a command with `[pd] Error: <message>`, without a stack trace, an
 `PD_PORT`, `PD_WS_PORT`
 : The ports of `pd dev`, when `--port` and `--ws-port` are not given.
 
+### Output for scripts
+
+A script or CI job reads the exit code, and from `pd audit` the JSON report that `--format json` prints. Both are the interface for scripts and keep their form within 1.x. Of the lines `pd` prints, scripts can rely on two, both from `pd dev`. Its start line, `<pd> pattern-dump <version> · http://127.0.0.1:<port>`, gives the port. `[pd] Ready in <ms>ms, <n> components` ends its startup. Every other line this page quotes, such as `[pd audit] failed:` or `[pd social]`, shows what `pd` prints today, and its wording may change in any release.
+
 ## `pd init`
 
 Sets up a project in `<folder>`, or in the current folder without one: a design system, a design system with a site, or a site on an existing style guide (`--styleguide`). Exits with 0 when the project is in place, and with 1 when it refuses or the install fails.
