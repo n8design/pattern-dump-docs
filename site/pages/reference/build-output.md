@@ -158,8 +158,8 @@ With `html` skipped, the workbench, its Diagnostics tab and the audit carry no `
 
 `api/`
 : `config.json`, `version.json`, `tree.json`, `themes.json`; per component and variant `component/<id>/index.json` and `~<variant>.json`; per folder `overview/<folder>/index.json`, and `overview/index.json` for the style guide's root when there is no `shell.start`; and `audit.json`, when the audit is included.
-: These files are the workbench's own and may change in any release. The one exception is `api/graph.json`, which is public at that path with a documented contract.
-: `graph.json`, the project graph, the same JSON as `pd graph --json` ([Relationships](/concepts/relationships/)). `build.graph: false` leaves it out.
+: These files are the workbench's own and may change in any release.
+: `graph.json` is the exception: the project graph, the same JSON as `pd graph --json` ([Relationships](/concepts/relationships/)), with the same promise and at this path. It starts with `version`, which is `1`. Within 1.x its fields are only added, and a field removed or renamed raises the version ([Command line](/reference/cli/#output-for-scripts)). `build.graph: false` leaves it out.
 
 `preview/`
 : Each component's and variant's preview, `preview/<id>/index.html` and `~<variant>.html`.
