@@ -116,6 +116,8 @@ Some inputs that were taken without a word are refused now, each with a message 
 - An operator `ifCond` doesn't know fails the render, naming it. It used to render the else branch.
 - A pattern `.md` whose front matter is never closed stops `pd build`. That includes a component's, a variant's or a folder's `.md` whose first line is a `---` rule with no second `---` line: it was read as front matter with no body, without a word. Close the block, or put front matter above the rule. `pd build` lists each file under `pd build: a pattern .md has problems, so nothing was written:`, such as `src/patterns/atoms/chip/chip.md:1: the frontmatter block opened here is never closed: end it with a line holding only ---`. [Component files](/reference/component-files/#the-md-file) has the rule.
 
+1.0 also adds checks that only warn, so an audit that was clean before can report findings now. `INLINE_STYLE` warns about a template's `style` attribute that sets more than custom properties, and the audit counts it among its defects. `PROPERTY_UNDECLARED` warns about a custom property that no stylesheet or theme declares, and `pd audit` lists it in a section of its own. Warnings don't fail the audit unless you run it with `--strict`. [Diagnostics](/reference/diagnostics/#kinds) has both.
+
 ### What else can need an edit
 
 - `pd build --out` is resolved against the folder you run `pd build` in, as `pd export --out` is: `pd build --root x --out y` writes to `./y`, not `x/y`. `build.outDir` and `outDir` stay relative to the root.
@@ -135,6 +137,11 @@ Some inputs that were taken without a word are refused now, each with a message 
 - The examples' theme control is a radio group. A skin that styled its `select` styles the radio group.
 - `redirectFrom` refuses an old route that could name another file than it reads as: one with an empty, `.` or `..` part, a query or fragment, a backslash, whitespace other than a space, a control character, a scheme, or an escaped `/`, `.` or `\`. Case, underscores and other escapes are kept. It also refuses an old address of another kind of file, such as `/Downloads/Guide.pdf`, which a static host serves as that file, never as a page that forwards. Fix the route, or forward the address with the host's own redirect rules. [Frontmatter](/reference/frontmatter/#keys-for-the-build) has the rule.
 - A symbol set (`requireAssets`) is looked up inside the asset folders only. A set that a symbolic link brings into an asset folder from outside it is no longer found: name its folder in `assets.dir` instead, such as `./node_modules/<package>/icons`. A pattern package's own `patternDump.assets` needs nothing.
+- A code block is a `figure.shiki-container.pd-codeblock` now, not a `div`, with its label in a `figcaption`. A skin's rules for `figure`, `figcaption` and `pre`, such as a figure's margin, now reach it, so a skin sets `.pd-codeblock` and its parts back where it wants them, and gives the block its surface on the figure. [Markdown](/reference/markdown/#code-blocks) has the markup.
+- A built variant preview moved from `preview/<id>/~<variant>.html` to `preview/<id>~<variant>/index.html`, the address `pd dev` serves, and its `data-component-id` is the variant's own id. [Component files](/reference/component-files/#preview-addresses) has the addresses.
+- A symbol image's root `data-*` attributes now reach the page, on a group around the drawing, as its presentation attributes do.
+- A `childDefaults` value that is wrong on its own is reported once, on the folder's `index.md`. Its pages no longer repeat it.
+- The starter's tag and category partials use `term-title` and `term-description` in place of `page-title` and `page-description`. Only new projects get them.
 - Pattern Dump checks accessibility with axe-core 4.14.1. A build can stop on a finding it didn't have before; [Releases](/reference/releases/) lists the rules that changed.
 
 ## Upgrading to 0.10
