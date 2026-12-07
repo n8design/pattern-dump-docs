@@ -130,7 +130,7 @@ npx pd audit --strict
 
 It exits with 1 too when the audit itself fails, and prints `[pd] Error:` with what went wrong.
 
-For a script or CI, `--format json` prints the report as JSON and nothing else, and sends the `[pd audit]` lines to the error output. An error still exits with 1.
+For a script or CI, `--format json` prints the report as JSON and nothing else, and sends the `[pd audit]` lines to the error output. An error still exits with 1. A script reads the exit code and the JSON, not the `[pd audit]` lines, whose wording may change in any release. [Command line](/reference/cli/#output-for-scripts) says what scripts can rely on.
 
 ## The Audit tab
 
