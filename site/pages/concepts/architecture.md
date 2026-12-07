@@ -84,7 +84,7 @@ Stylesheets
 : The build compiles them, and the dev server works out which component owns each class.
 
 The base layer
-: The stylesheets your config names as `documentBase`, or a pattern package's `styles.documentBase`, which the build compiles into `/_pd/base.css`, linked first in every preview and site page.
+: The stylesheets your config names as `documentBase`, or a pattern package's `styles.documentBase`, which the build compiles into `/_pd/base.css`, or a package's into `/_pd/base/<package name>.css`. A document links the base layers it needs first, and one with no rules is neither linked nor written.
 
 Themes, `<name>.theme.scss`
 : The dev server finds them in your themes folder and the build compiles them, for the previews.
