@@ -35,7 +35,7 @@
           "description": "The page's headings (the home page's body has none)"
         },
         "regions": {
-          "description": "The page's regions: start, the command to copy (a components/labelled-code without a label), and sites, the site cards under the map's groups. The page's markdown body is the promise's two code blocks, each after a line that names its file or command",
+          "description": "The page's regions: start, the command to copy (a components/start-command), and sites, the site cards under the map's groups. The page's markdown body is the promise's two code blocks, each titled with its file or command",
           "x-pd-regions": [
             "start",
             "sites"

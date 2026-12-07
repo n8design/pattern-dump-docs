@@ -4,7 +4,7 @@
 // text as Phosphor's Copy and Check icons (bold weight, MIT; one of the places TASTE.md section 1 allows them):
 // the icon is decoration (aria-hidden), the button's name stays "Copy source", and the announcement stays
 // Pattern Dump's, so it is said once. The Check stays for 2 s. "Not copied" is left as text: it is an error.
-// Loaded on every site page by pages/frame, and by components/labelled-code for its previews.
+// Loaded on every site page by pages/frame, and by components/start-command for its previews.
 
 const COPY = '<svg class="copy-btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg>';
 const CHECK = '<svg class="copy-btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>';

@@ -19,13 +19,12 @@ the hero doesn't; the breadcrumbs and the pager still call the page Home.
 so the eye is led down into the map: the one gradient `TASTE.md` allows, for this place only. A hairline parts each
 section from the next, as before the map.
 
-- **Start in one command:** the page's `start` region, a [labelled code](pattern:components/labelled-code) block
-  without a label holding the command, beside the version, its release date (`site.patternDumpReleased`, from the
-  package's `CHANGELOG.md`), the Node version and the licence. The two start level: side by side, the line is lowered by the
-  command's Copy row (`$copy-button-size` and `$space-sm`), so it starts with the block, not with the button. Below
-  `40em` they stack.
-- **The promise:** the heading and its sentence, the page's `promise` region, two [labelled code](pattern:components/labelled-code)
-  blocks side by side, a page and what `pd build` printed for it, and a line to How checks work and the benchmark.
+- **Start in one command:** the page's `start` region, a [start command](pattern:components/start-command) holding
+  the command's code block, beside the version, its release date (`site.patternDumpReleased`, from the package's
+  `CHANGELOG.md`), the Node version and the licence. The two start level. Below `40em` they stack.
+- **The promise:** the heading and its sentence, the page's `promise` region, two code blocks side by side, a page
+  and what `pd build` printed for it, each titled with its file or command, and a line to How checks work and the
+  benchmark. They are shown, not for copying, so they have no Copy button.
 
 A section whose region is empty is left out, and the band with both.
 

@@ -106,11 +106,11 @@
 
 @media (min-width: 40em) {
   .home-start-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  // Side by side, the line about the release starts level with the command's block, not with the Copy button's row
-  // above it: lowered by that row, the button and the space under it (base/code-block.scss). Only where the button is
-  // there: Pattern Dump adds it only where the browser can write to the clipboard.
-  .home-start-row:has(.copy-btn) .home-start-note { margin-block-start: tokens.$copy-button-size + tokens.$space-sm; }
 }
+
+// The command's block (components/start-command) starts level with the line about the release: no space of its own
+// in the row.
+.home-start-row > .pd-codeblock { margin-block: 0; }
 
 .home-start-note { margin: 0; }
 
@@ -121,9 +121,9 @@
   max-inline-size: 36em;
 }
 
-// The promise's two code blocks, components/labelled-code from the page's markdown: its file or command above each
-// block. From 40em the two sit side by side and their blocks fill one height (the figure is a column whose block
-// grows); below, they stack in source order.
+// The promise's two code blocks, fences in the page's markdown, each titled with its file or command. From 40em the
+// two sit side by side and their code fills one height (the code's row of the block grows); below, they stack in
+// source order.
 .home-promise-code {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -134,11 +134,16 @@
   .home-promise-code { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-// The labels at a paragraph's line height, as the promise is designed; a figcaption alone would have the document's.
-.home-promise-code .labelled-code-label { line-height: 1.7; }
+.home-promise-code > .pd-codeblock {
+  grid-template-rows: minmax(tokens.$copy-button-size, auto) 1fr;
+  margin-block: 0;
+}
+
+// The code at the top of its grown row, under the label, not centred in it.
+.home-promise-code > .pd-codeblock > pre { align-self: start; }
 
 // Shown, not for copying: these blocks are a mistake and its answer, so they carry no copy button (pd's script adds
-// one to every code block).
+// one to every code block). The header row keeps the button's height.
 .home-promise-code .copy-btn { display: none; }
 
 .home-promise-proof {
