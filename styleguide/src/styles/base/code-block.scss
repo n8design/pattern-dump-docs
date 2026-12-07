@@ -1,31 +1,53 @@
 @use "tokens";
 
-// A code block as Pattern Dump writes it: .shiki-container around the <pre>, and, where the browser can write to the
-// clipboard, a .copy-btn that pd's script puts in front of the <pre>. The button is a row of its own above the code,
-// at the inline end, so no line of code can run under it at any width, and space-sm from the block, as
-// components/labelled-code's label is; like the label, the row draws no line of its own. The button keeps its edge,
-// the control's. src/scripts/copy-button.ts draws its text as an icon (TASTE.md section 1: Phosphor's Copy and Check,
-// one of the places it names); until it has, and for Pattern Dump's "Not copied", the button shows the text.
-.shiki-container {
-  display: flex;
-  flex-direction: column;
-  gap: tokens.$space-sm;
-  margin-block-start: 1.25rem;
+// A code block as Pattern Dump writes it: a <figure class="shiki-container pd-codeblock"> holding the label as its
+// <figcaption class="pd-codeblock-label"> (the fence's language, then its title), the .copy-btn that pd's script puts
+// after the caption where the browser can write to the clipboard, and the <pre>. Pattern Dump's pd-code layer lays it
+// out as a grid: a header row at least the button's height, the label at its inline start and the button at its end,
+// the code across the block, and a footer row of the header's height, the block's bottom padding while it holds
+// nothing. These rules win over the layer, and give the block its look: the surface and edge on the figure, so the
+// rows and the code sit on one ground, the label in small mono and the muted text colour, as a file name reads.
+//
+// One space above and below, --space-flow, so a block sits in the text like a paragraph.
+//
+// The button keeps its edge, the control's. src/scripts/copy-button.ts draws its text as an icon (TASTE.md section 1:
+// Phosphor's Copy and Check, one of the places it names); until it has, and for Pattern Dump's "Not copied", the
+// button shows the text.
+.pd-codeblock {
+  column-gap: tokens.$space-md;
+  margin-block: var(--space-flow);
+  padding-block: tokens.$space-sm tokens.$copy-button-size;
+  border: tokens.$hairline solid var(--color-code-edge);
+  background: var(--color-code-surface);
 }
 
-.shiki-container > pre { margin-block-start: 0; }
+.pd-codeblock > figcaption {
+  padding-inline-start: 1.5rem;
+  font-family: tokens.$font-mono;
+  font-size: var(--font-size--1);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+// The code under the header, at the inline padding of every <pre> (base/typography), on the figure's ground.
+.pd-codeblock > pre {
+  margin: 0;
+  padding: tokens.$space-sm 1.5rem 0;
+  border: 0;
+  background: none;
+}
 
 .copy-btn {
   display: inline-flex;
   position: relative;
-  align-self: flex-end;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   min-inline-size: tokens.$copy-button-size;
   block-size: tokens.$copy-button-size;
+  margin-inline-end: tokens.$space-sm;
   padding: 0 0.5rem;
-  border: 0.0625rem solid var(--color-code-text);
+  border: tokens.$hairline solid var(--color-code-text);
   background: var(--color-code-surface);
   color: var(--color-code-text);
   font-family: tokens.$font-mono;
@@ -47,19 +69,22 @@
   block-size: tokens.$copy-icon-size;
 }
 
-// On a touch screen, the button takes a tap from a touch target's square (touch-target) around it: from the row's gap
-// above (space-sm, the space a label keeps), down through the gap below into the code block's padding (above its
-// first line), and out towards the inline start, along the empty row. Never past the block's inline end, so it covers
-// no code text, no label and no other control.
+// On a touch screen, the button takes a tap from a touch target's square (touch-target) around it. Towards the inline
+// end it reaches the block's edge (space-sm) and never past it, so it covers no code text, no label and no other
+// control; the rest goes towards the inline start, along the header row, which keeps space-md between the label and
+// the button. Downwards it reaches through the code's top padding (space-sm), never into its first line; the rest
+// goes up, through the block's top padding and past its edge into the space above the block.
 @media (any-pointer: coarse) {
   .copy-btn::before {
     content: "";
     position: absolute;
     // Offsets from the padding box, so each takes the button's hairline border in.
     inset-block:
-      calc(-1 * (#{tokens.$space-sm} + #{tokens.$hairline}))
-      calc(#{tokens.$copy-button-size} + #{tokens.$space-sm} - #{tokens.$touch-target} - #{tokens.$hairline});
-    inset-inline: calc(#{tokens.$copy-button-size} - #{tokens.$touch-target} - #{tokens.$hairline}) calc(-1 * #{tokens.$hairline});
+      calc(-1 * (#{tokens.$touch-target} - #{tokens.$copy-button-size} - #{tokens.$space-sm} + #{tokens.$hairline}))
+      calc(-1 * (#{tokens.$space-sm} + #{tokens.$hairline}));
+    inset-inline:
+      calc(-1 * (#{tokens.$touch-target} - #{tokens.$copy-button-size} - #{tokens.$space-sm} + #{tokens.$hairline}))
+      calc(-1 * (#{tokens.$space-sm} + #{tokens.$hairline}));
   }
 }
 

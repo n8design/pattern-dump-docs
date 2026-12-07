@@ -145,5 +145,11 @@
     "4": {
       "$description": "The home page's hero title, and nothing else."
     }
+  },
+  "space": {
+    "$type": "dimension",
+    "flow": {
+      "$description": "The space above and below a block in the text, such as a code block, so it sits in the text like a paragraph: the body text size, fluid with it."
+    }
   }
 }

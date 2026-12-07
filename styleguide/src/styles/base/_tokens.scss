@@ -1,7 +1,8 @@
 @use "sass:map";
 
 // Sass tokens shared by every stylesheet. Emits no CSS; @use it where needed.
-// Colors and font sizes are not here: they are custom properties, in colors.scss and typography.scss.
+// Colors, font sizes and the flow (--space-flow, the space around a block in the text) are not here: they are custom
+// properties, in colors.scss and typography.scss.
 $space-xs: 0.25rem;
 $space-sm: 0.5rem;
 $space-md: 1rem;
@@ -40,11 +41,11 @@ $font-weights: (
 // the sticky offsets and scroll-padding, so the numbers live in one place.
 $hairline: 0.0625rem;
 $touch-target: 2.75rem;
-// The code blocks' Copy button (base/code-block.scss): a square, and its icon. The home page's start row derives the
-// Copy row's height from these (layouts/home).
+// The code blocks' Copy button (base/code-block.scss): a square, and its icon. The block's header row is the button's
+// height, and its footer row too.
 $copy-button-size: 1.5rem;
-// About the label's line box above a code block (components/labelled-code: font-size--1 at line height 1.5, 1.19 to
-// 1.25rem), so the icon sits where a line of the label would.
+// About the line box of a code block's label (base/code-block: font-size--1 at line height 1.5, 1.19 to 1.25rem), so
+// the icon sits where a line of the label would.
 $copy-icon-size: 1.25rem;
 $header-padding-block: 1rem;
 $footer-padding-block: 1.75rem;

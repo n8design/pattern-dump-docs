@@ -48,6 +48,10 @@ $max-ratio: math.sqrt(2);
   @each $n in (1, 2, 3, 4) {
     --font-size-#{$n}: #{-step($n)};
   }
+
+  // The flow: the space above and below a block in the text, such as a code block (base/code-block), so it sits in
+  // the text like a paragraph, whose browser margin is 1em of the body size. Fluid with the body text, in rem.
+  --space-flow: var(--font-size-0);
 }
 
 :where(body) {
