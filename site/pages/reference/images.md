@@ -167,7 +167,7 @@ Each symbol is also served as a file of its own at `/_pd/symbols/<name>.svg`, an
 `assets.symbols.currentColor`
 : The colour token `currentColor` becomes in the standalone file: a name such as `--color-text`, the default. Else: `"assets.symbols.currentColor" must be a colour token's name, such as "--color-text"`.
 
-The token values come from the compiled base layer, `/_pd/base.css`, never from Sass: the `--color-*` declared on `:root` or `html`, `light-dark(a, b)` as light `a` and dark `b`, and the dark values in `@media (prefers-color-scheme: dark)`. A token the base layer doesn't have: `<token> is not in the base layer`; one it can't resolve: `<token> can't be resolved from the base layer: <why>`. The route then answers 500, and `pd build` stops.
+The token values come from the compiled base layers, never from Sass: every source's together, the pattern packages' first and the project's last, so the project's own value wins. That is `/_pd/base.css` when the project's base layer has rules, and each package's `/_pd/base/<package name>.css`, so a site whose tokens come from a skin package reads them there. Pattern Dump reads the `--color-*` declared on `:root` or `html`, `light-dark(a, b)` as light `a` and dark `b`, and the dark values in `@media (prefers-color-scheme: dark)`. A token the base layer doesn't have: `<token> is not in the base layer`; one it can't resolve: `<token> can't be resolved from the base layer: <why>`. The route then answers 500, and `pd build` stops.
 
 Where only an image file can be shown, such as a README on GitHub, point at the standalone file by its full address on the published site:
 
