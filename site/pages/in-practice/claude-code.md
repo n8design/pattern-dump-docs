@@ -1,6 +1,6 @@
 ---
 title: Claude Code on this site
-description: Claude Code with MCP on this site's repository: the .mcp.json that starts pd mcp, and what Pattern Dump 1.0.0-rc.0 answers to three questions about this style guide.
+description: Claude Code with MCP on this site's repository: the .mcp.json that starts pd mcp, and what Pattern Dump 1.0.0-rc.0 answers to three questions.
 layout: doc
 order: 2
 ---
