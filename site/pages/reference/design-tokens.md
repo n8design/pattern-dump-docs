@@ -1,6 +1,6 @@
 ---
 title: Design tokens
-description: Design tokens as data: the custom properties of the base layer and the themes, their values per theme, the DTCG file that says when to use them, the workbench's Tokens view, the MCP tool tokens and the findings.
+description: Design tokens as data: their values per theme from the CSS, the DTCG file that describes them, the Tokens view, the MCP tool tokens and the findings.
 layout: doc
 ---
 
