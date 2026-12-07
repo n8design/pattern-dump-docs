@@ -90,7 +90,7 @@ The frame every layout fills is `partials/document`, and Pattern Dump reads the 
 partials/base is now partials/document: rename the file
 ```
 
-Rename the component's folder and files, `partials/base/base.hbs` (and its `.json`, `.md` and `.schema.json`) to `partials/document/document.hbs` and the others. Where the frame has a stylesheet, `styles/partials/base.scss` becomes `styles/partials/document.scss`, and every layout includes `{{#> partials-document}}` in place of `{{#> partials-base}}`. A skin whose layouts fill a frame under another name renames `partials/base` all the same: Pattern Dump reads the schema there. The base layer, `documentBase`, `styles/base/` and the base path keep their names.
+Rename the component's folder and files, `partials/base/base.hbs` (and its `.json`, `.md` and `.schema.json`) to `partials/document/document.hbs` and the others. Where the frame has a stylesheet, `styles/partials/base.scss` becomes `styles/partials/document.scss`, and every layout opens with `{{#> partials-document}}` in place of `{{#> partials-base}}` and closes with `{{/partials-document}}` in place of `{{/partials-base}}`. Search the layouts for `partials-base` alone, since a layout may write a space before the `}}`. A layout with only its opening tag renamed fails every page with Handlebars' own message, such as `partials-document doesn't match partials-base - 1:5`. A skin whose layouts fill a frame under another name renames `partials/base` all the same: Pattern Dump reads the schema there. The base layer, `documentBase`, `styles/base/` and the base path keep their names.
 
 A skin that comes from a pattern package is renamed in that package, and a site on it moves both pins together.
 
