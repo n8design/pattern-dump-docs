@@ -162,7 +162,7 @@ With `html` skipped, the workbench, its Diagnostics tab and the audit carry no `
 : `graph.json` is the exception: the project graph, the same JSON as `pd graph --json` ([Relationships](/concepts/relationships/)), with the same promise and at this path. It starts with `version`, which is `1`. Within 1.x its fields are only added, and a field removed or renamed raises the version ([Command line](/reference/cli/#output-for-scripts)). `build.graph: false` leaves it out.
 
 `preview/`
-: Each component's and variant's preview, `preview/<id>/index.html` and `~<variant>.html`.
+: Each component's preview, `preview/<id>/index.html`, and each variant's, `preview/<id>~<variant>/index.html`, at the address `pd dev` serves it ([Preview addresses](/reference/component-files/#preview-addresses)).
 
 `source/`
 : What the Dock's Source and HTML tabs show: per component `source/<id>/rendered.html` and `data.html`, and `rendered~<variant>.html` and `data~<variant>.html` per variant, where there is one.
