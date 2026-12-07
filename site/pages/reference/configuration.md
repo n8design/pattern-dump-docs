@@ -20,7 +20,7 @@ A `.ts` config is bundled with esbuild, with its imports inlined, and its defaul
 
 Every folder path in the config resolves against the project root (`--root`), never against the config file's folder or the current folder, even when `--config` points outside the root.
 
-`defineConfig()` only gives the object its type and returns it unchanged, without defaults. Pattern Dump fills in the defaults when it validates the config, after merging in the folders from the `patternDump` field of the project's `package.json`. A top-level `$schema` key is accepted, as a string.
+`defineConfig()` only gives the object its type and returns it unchanged, without defaults. Pattern Dump fills in the defaults when it validates the config, after merging in the folders from the `patternDump` field of the project's `package.json`. A top-level `$schema` key is accepted, as a string, and the config's type has it too: an editor can check a JSON config against the JSON Schema it names. No part of Pattern Dump reads it.
 
 ## Problems in the config
 
