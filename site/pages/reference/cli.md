@@ -44,6 +44,7 @@ An error stops a command with `[pd] Error: <message>`, without a stack trace, an
 
 `PD_DEBUG`
 : `1` prints the stack trace of an error after `[pd] Error:`, not its message alone.
+: In `pd dev`, `1` also prints a line to stderr for each event a file watcher receives, handles or drops, with the reason it was dropped, such as `[pd] watch: handling change <file>` or `[pd] watch: dropped change <file>: as it was when last handled`. A save that doesn't show up in the workbench can be followed this way.
 
 `PD_PORT`, `PD_WS_PORT`
 : The ports of `pd dev`, when `--port` and `--ws-port` are not given.
