@@ -141,7 +141,7 @@ Every preview is a document of its own, with its stylesheets linked in this orde
 
 Open the badge's `warning` variant in the workbench and switch between `light` and `dark` in the theme picker. The badge takes each theme's values, and the swatches show each theme's `--color-surface`, `--color-primary` and `--color-text`.
 
-![The theme picker open at the top of the Nav Rail, with a strip of swatches for each theme, and a button on the Stage.](/assets/screenshots/workbench-theme-picker.webp "Each theme in the picker shows its swatches. This site's style guide has three themes; the starter has two.")
+![The theme picker open at the top of the Nav Rail, with a chip for each of three themes: ABC on dark, ABC on light, and a light and a dark ground side by side. A button is on the Stage.](/assets/screenshots/workbench-theme-picker.webp "The theme picker of this site's style guide. Its three themes set no swatch values, so each chip shows the theme's scheme; the starter's two show their swatches.")
 
 ## Your styled component
 
