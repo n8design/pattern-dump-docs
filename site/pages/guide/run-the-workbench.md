@@ -186,7 +186,7 @@ A component added or removed
 Global data and helper modules
 : Reloaded when the config names them, then the open pages reload. A file that fails to load keeps the last good version in use. The terminal and the open pages say so: `<file>: global data not reloaded, the last good ones are still in use: <file>: <message>`, or `helpers` in place of `global data`. The next good save takes effect.
 
-If a save doesn't show up in the workbench, save the file again.
+If a save doesn't show up in the workbench, save the file again. To see what the file watcher did with each save, start `pd dev` with [`PD_DEBUG=1`](/reference/cli/#environment).
 
 ## When to restart
 
