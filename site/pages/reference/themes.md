@@ -86,6 +86,10 @@ After an edit of a theme's `.scss` in `pd dev`, its swatches are read again with
 
 The picker applies a theme to the preview on the Stage and to every preview in a folder's gallery. With no theme at all it reads "(no theme)".
 
+Each theme is a chip in the picker. A theme with swatch values shows them, whatever scheme it declares. A theme without them shows the scheme it declares with `color-scheme` on `[data-theme="<name>"]`: `light` or `dark` as "ABC" in that scheme's colours, and `light dark` as both grounds side by side. A theme with neither shows a hatched swatch.
+
+A theme that uses `light-dark()` or a `prefers-color-scheme` query, but declares `color-scheme` nowhere in its stylesheet, warns when it compiles: `[sass] The theme "<name>" uses light-dark(), which needs a color-scheme, but declares no color-scheme on [data-theme="<name>"]: the picker shows it as a brand theme until it declares one (light, dark, or light dark to follow the viewer)`, where `<name>` is the theme's name. With a `prefers-color-scheme` query, the message says "follows prefers-color-scheme" in place of "uses light-dark(), which needs a color-scheme".
+
 The picker lists the themes in the same order on every machine: those `themes.order` names first, then the rest sorted by name, whatever order the file system lists them in. Until 0.10.0 they followed the file system's listing, which is sorted on macOS and not on Linux. A theme added or removed while `pd dev` runs takes its place in that order.
 
 The choice is stored in the browser's `localStorage`. Until one is picked, the project's default applies, and a later change of the default carries through.
