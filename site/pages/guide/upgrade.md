@@ -9,7 +9,7 @@ order: 10
 
 ## Move the pin
 
-Read the release's upgrade notes first: a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". A release candidate's notes are under the release it leads to, such as 1.0.0 for 1.0.0-rc.2. The sections below sum up the last seven.
+Read the release's upgrade notes first: from 0.7 on, a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". A release candidate's notes are under the release it leads to, such as 1.0.0 for 1.0.0-rc.2. The sections below sum up the last seven.
 
 Then install the new version, exactly, in the project folder:
 
@@ -92,7 +92,7 @@ The frame every layout fills is `partials/document`, and Pattern Dump reads the 
 partials/base is now partials/document: rename the file
 ```
 
-Rename the component's folder and files, `partials/base/base.hbs` (and its `.json`, `.md` and `.schema.json`) to `partials/document/document.hbs` and the others. Where the frame has a stylesheet, `styles/partials/base.scss` becomes `styles/partials/document.scss`, and every layout opens with `{{#> partials-document}}` in place of `{{#> partials-base}}` and closes with `{{/partials-document}}` in place of `{{/partials-base}}`. Search the layouts for `partials-base` alone, since a layout may write a space before the `}}`. A layout with only its opening tag renamed fails every page with Handlebars' own message, such as `partials-document doesn't match partials-base - 1:5`. A skin whose layouts fill a frame under another name renames `partials/base` all the same: Pattern Dump reads the schema there. The base layer, `documentBase`, `styles/base/` and the base path keep their names.
+Rename the component's folder and files, `partials/base/base.hbs` (and its `.json`, `.md` and `.schema.json`) to `partials/document/document.hbs` and the others. A frame kept as loose files beside the other partials, `partials/base.hbs` and its siblings, becomes `partials/document.hbs` and its siblings. Where the frame has a stylesheet, `styles/partials/base.scss` becomes `styles/partials/document.scss`, and every layout opens with `{{#> partials-document}}` in place of `{{#> partials-base}}` and closes with `{{/partials-document}}` in place of `{{/partials-base}}`. Search the layouts for `partials-base` alone, since a layout may write a space before the `}}`. A layout with only its opening tag renamed fails every page with Handlebars' own message, such as `partials-document doesn't match partials-base - 1:5`. A skin whose layouts fill a frame under another name renames `partials/base` all the same: Pattern Dump reads the schema there. The base layer, `documentBase`, `styles/base/` and the base path keep their names.
 
 A skin that comes from a pattern package is renamed in that package, and a site on it moves both pins together.
 
@@ -276,7 +276,10 @@ A `<name>~<variant>.json` with no `<name>.hbs` to overlay is left out, as before
 
 ## Before 0.7
 
-The upgrade notes for 0.6 and earlier are in their releases' entries, from [0.6.0](/reference/releases/#060-2026-11-18) on down.
+Releases before 0.7 have no "Upgrading from" section: what can need an edit is under Changed in each entry, from [0.6.0](/reference/releases/#060-2026-11-18) on down. From 0.5.x, two changes in [0.5.3](/reference/releases/#053) can need one:
+
+- `pd audit` fails when it finds an error, with exit code 1, so a CI step that runs it can fail where it passed before. Correct the errors, or run `pd audit || true` where the step should only report.
+- The navigation a layout gets is read-only, and a helper that changes a nav entry stops the render. Copy the entry in the helper before changing it.
 
 ## Up to date
 
