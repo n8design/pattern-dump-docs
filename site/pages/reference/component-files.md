@@ -68,7 +68,28 @@ A variant is a file beside the template, `<name>~<variant>`. Its name is the tex
 
 A component made of variants with markup of their own alone, with no `<name>.hbs`, gets a base that renders empty, titled from `<name>.md` when there is one, with its variants listed.
 
-A variant included or previewed by its own id, such as `atoms/chip~danger`, is the base rendered with that variant. It gets the base's data with the variant's on top, and the base's template unless it has its own. `/preview/<base>~<variant>` is the same document as `/preview/<base>?variant=<variant>`.
+A variant included or previewed by its own id, such as `atoms/chip~danger`, is the base rendered with that variant. It gets the base's data with the variant's on top, and the base's template unless it has its own. Its preview is at `/preview/<base>~<variant>/`.
+
+## Preview addresses
+
+Every component and every variant has one preview address, the same in `pd dev` and in a build, under the base path when there is one:
+
+| Preview | Address | File in the build |
+|---|---|---|
+| A component | `/preview/<id>/` | `preview/<id>/index.html` |
+| A variant | `/preview/<id>~<variant>/` | `preview/<id>~<variant>/index.html` |
+
+`<id>` is the component's folder path, such as `atoms/chip`, and `<variant>` is the part of the variant's file name after `~`, as in `/preview/atoms/chip~danger/`. A static host serves each built preview as its folder's `index.html`, with no rewrite rule. The document's `<body>` carries the id in `data-component-id`, and a variant's preview carries the variant's own id.
+
+An address takes these parameters:
+
+`theme=<name>`
+: In `pd dev`, the preview renders with that theme. A name the project has no theme for gives the default theme. A built preview shows the default theme.
+
+`scheme=light`, `scheme=dark`
+: Reserved, with no effect yet.
+
+Pattern Dump ignores any other parameter, in `pd dev` and on a built file.
 
 ## Includes
 
