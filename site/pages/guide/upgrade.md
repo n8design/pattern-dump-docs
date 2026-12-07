@@ -126,7 +126,7 @@ Some inputs that were taken without a word are refused now, each with a message 
 - The MCP `checks` answer says `from: "last-audit"`, not `"last audit"`.
 - `{{getLastNumericId}}` counts the ids a render has minted: 1, 2, 3. It answered `0` for almost every id, so ids built from it repeated; they differ now, and the markup changes with them.
 - `lt`, `gt`, `lte`, `gte` and `ifCond` compare two numeric strings as numbers: `(lt "9" "10")` is true now.
-- `pattern-dump`'s types declare `defineConfig` and the config types only. A project that imported `validateConfig`, `ConfigError` or another internal name as a type drops it. `DiagnosticKind` no longer lists `CASCADE_WARNING` and `HIGHLIGHT_FALLBACK`, which nothing produced.
+- `pattern-dump`'s types declare `defineConfig`, the config types and the answers' types only. A project that imported `validateConfig`, `ConfigError` or another internal name as a type drops it. `DiagnosticKind` no longer lists `CASCADE_WARNING` and `HIGHLIGHT_FALLBACK`, which nothing produced.
 - A layout or listing card whose schema declares `sitemap`, `seo` or `author` renames it: they are keys a page sets for the build now. A layout shows the author through `page.author`. [Frontmatter](/reference/frontmatter/#keys-for-the-build) has the keys.
 - A page's `author:` names a key of `site.authors`, never a name. Declare each author there, and give the page their key. [Configuration](/reference/configuration/#organisation-and-authors) has the key.
 - A symbolic link in the pages, patterns, styles or themes that leads out of the project is left out, and Pattern Dump names it. Copy the file in. [Pattern packages](/reference/pattern-packages/#symbolic-links) has the rule.
