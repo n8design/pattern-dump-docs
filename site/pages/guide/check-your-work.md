@@ -136,7 +136,7 @@ For a script or CI, `--format json` prints the report as JSON and nothing else, 
 
 The workbench shows the same audit in the Inspector's Audit tab: the headline and totals, Rules by blast radius, Per component and the Scope.
 
-![The workbench with atoms/button on the Stage and the Audit tab open in the Inspector: 0 defects across 0 of 39 components, no rule findings, no components with findings, and the Scope section listing what the audit covers.](/assets/screenshots/workbench-audit-tab.webp "The Audit tab of this site's style guide, clean.")
+![The workbench with atoms/button on the Stage and the Audit tab open in the Inspector: 53 components checked and no static defects found, no rule findings, no components with findings, then the style couplings, listed as information, not defects.](/assets/screenshots/workbench-audit-tab.webp "The Audit tab of this site's style guide, clean.")
 
 `pd build` writes the audit into the static workbench too, so the published Audit tab shows a snapshot, headed with the date it was taken. `--no-audit` leaves it out.
 
