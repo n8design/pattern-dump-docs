@@ -1,6 +1,6 @@
 ---
 title: Figure
-description: An image with a caption, numbered in the article.
+description: A figure is an image, a drawing or a table with a caption that says what to take from it.
 status: stable
 kiosk: true
 ---
