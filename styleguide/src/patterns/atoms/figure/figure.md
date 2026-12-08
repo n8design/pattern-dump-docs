@@ -5,7 +5,7 @@ status: stable
 kiosk: true
 ---
 
-A figure is an image, a drawing or a table with a caption that says what to take from it. The page numbers its figures in order, and on a narrow screen a drawing too small to read gets an Enlarge button.
+A figure is an image, a drawing or a table with a caption that says what to take from it. On a narrow screen a drawing too small to read gets an Enlarge button.
 
 ## When to use
 
@@ -13,7 +13,7 @@ A figure is an image, a drawing or a table with a caption that says what to take
 
 ## When not to use
 
-- For decoration: an image without a caption stays an image and isn't numbered.
+- For decoration: an image without a caption stays an image.
 
 ## Do
 
@@ -22,7 +22,7 @@ A figure is an image, a drawing or a table with a caption that says what to take
 
 ## Don't
 
-- Don't write the number into the caption: the page writes it.
+- Don't refer to a figure by a number: figures aren't numbered.
 
 ## Accessibility
 
@@ -33,8 +33,7 @@ A figure is an image, a drawing or a table with a caption that says what to take
 
 Pattern Dump writes the figure itself, from the markdown: an image with a title, on a line of its own, is a
 `<figure class="doc-figure">` with the title as its `<figcaption>`. A symbol image (`![Alt](#stem "Caption")`) and an
-image from the assets (`![Alt](/assets/… "Caption")`) both become one. Without a title, an image stays an image, and
-isn't numbered.
+image from the assets (`![Alt](/assets/… "Caption")`) both become one. Without a title, an image stays an image.
 
 ```md
 ![What the image shows](/assets/screenshots/workbench-component-preview.webp "What it shows and why it is there")
@@ -42,15 +41,12 @@ isn't numbered.
 
 The styles are this entry's (`atoms/figure.scss`), so a page that has a figure links them:
 
-- **Numbered in the article:** the caption starts with "Fig. 1:", "Fig. 2:", in the page's order, counted afresh in
-  each article. The number is generated, never written in the caption.
 - **The caption** is in Georgia, upright, muted, a little smaller than the text, 0.875rem below the image: the look
-  of a figure in a paper or a textbook. "Fig. n:" is at the semibold weight, in the text colour.
-- **A live example** (a `pattern` fence, `figure.doc-example`) is a figure too: numbered with the images, its caption
-  set the same way. Its frame and variants are in the base layer (`base/doc-example.scss`).
+  of a figure in a paper or a textbook.
+- **A live example** (a `pattern` fence, `figure.doc-example`) is a figure too, its caption set the same way. Its frame and variants are in the base layer (`base/doc-example.scss`).
 
 **A table as a figure** (`figures/`): included as a block, `{{#> atoms-figure caption=caption}}…{{/atoms-figure}}`,
-the figure holds the block in place of the image, with the same caption and number. The table's look is in the base
+the figure holds the block in place of the image, with the same caption. The table's look is in the base
 layer (`base/doc-table.scss`).
 
 **Enlarge, for drawings on a narrow screen** (`src/scripts/figure-enlarge.ts`, loaded on every site page by

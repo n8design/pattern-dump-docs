@@ -4,14 +4,12 @@
 // `![Alt](/assets/… "Caption")`, which Pattern Dump writes as figure.doc-figure, and a live example (figure.doc-example,
 // base/doc-example.scss), whose caption names the component.
 //
-// Each is numbered: the counter starts with each article (base/page.scss), so the numbers follow the page's order and
-// never need writing by hand. An image without a caption isn't a figure and isn't numbered. The caption breaks the
-// site's type on purpose, in Georgia (tokens.$font-caption): the look of a figure in a paper or a textbook. Upright,
+// Figures aren't numbered: no page refers to one by number, and a number drawn by CSS isn't in the HTML, so a screen
+// reader wouldn't read it. An image without a caption isn't a figure. The caption breaks the site's type on purpose, in Georgia (tokens.$font-caption): the look of a figure in a paper or a textbook. Upright,
 // for legibility; the weights are the site's, light and dark.
 .doc-figure,
 .doc-example {
   margin-inline: 0;
-  counter-increment: figure;
 }
 
 .doc-figure figcaption,
@@ -21,13 +19,6 @@
   font-family: tokens.$font-caption;
   font-size: 0.9375em;
   font-weight: var(--font-weight-body);
-}
-
-.doc-figure figcaption::before,
-.doc-example figcaption::before {
-  content: "Fig. " counter(figure) ": ";
-  color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
 }
 
 // Enlarge (src/scripts/figure-enlarge.ts): a drawing whose smallest text falls below 12 px at the default text size
