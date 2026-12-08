@@ -1,6 +1,6 @@
 ---
 title: From Pattern Lab to Pattern Dump
-description: How Pattern Dump grew out of Pattern Lab, Simple Style and hTWOo, told by Stefan Bauer, who built it.
+description: How Pattern Dump grew out of Pattern Lab, Simple Style and hTWOo, and why I built it.
 layout: doc
 order: 2
 ---
