@@ -18,7 +18,11 @@
   --reading-gap: 4rem;
   --reading-toc: 15rem;
   --site-gutter-min: clamp(1rem, 5cqi, 2rem);
-  --site-container: calc(var(--reading-column) + var(--reading-gap) + var(--reading-toc) + 2 * var(--site-gutter-min));
+  // At least a reading page's width; on wider screens it grows to 90% of the window, for every page, so the header and
+  // the content stay aligned, up to 76rem of content (a 1440px window's), centred beyond it. A reading page keeps its
+  // text column and gives the rest to the table of contents (base/reading); component pages give it to their examples.
+  --site-container-reading: calc(var(--reading-column) + var(--reading-gap) + var(--reading-toc) + 2 * var(--site-gutter-min));
+  --site-container: max(var(--site-container-reading), min(90cqi, 76rem + 2 * var(--site-gutter-min)));
   --site-gutter: max(var(--site-gutter-min), (100cqi - var(--site-container)) / 2 + var(--site-gutter-min));
 
   display: grid;

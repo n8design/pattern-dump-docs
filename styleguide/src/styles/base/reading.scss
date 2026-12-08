@@ -26,6 +26,16 @@
 
 .reading-article { min-inline-size: 0; max-inline-size: var(--reading-column); }
 
+// Component pages and their overview (site.kiosk, .kiosk): the main column takes the room, the component navigation
+// keeps the table of contents' width. Text stays at the reading width; an example spans the column.
+@media (min-width: 56em) {
+  .reading.kiosk .reading-row { grid-template-columns: minmax(0, 1fr) var(--reading-toc); }
+}
+.reading.kiosk .reading-article { max-inline-size: none; }
+.reading.kiosk .reading-article :where(h1, h2, h3, p, ul, ol, dl, fieldset, .component-lead, .component-toc, .component-pair, .component-data-wrap) {
+  max-inline-size: var(--reading-column);
+}
+
 // A page in a section with no pages of its own, and no table of contents: the aside has nothing in it.
 .reading-aside:empty { display: none; }
 
