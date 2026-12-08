@@ -2,7 +2,36 @@
 title: Definition list
 description: Terms and what is said about them, for a reference.
 status: stable
+kiosk: true
 ---
+
+A definition list pairs terms with what is said about them, as a reference page lists the keys of a config.
+
+## When to use
+
+- For terms and what each one means or does, such as config keys or command options.
+
+## When not to use
+
+- For steps in order: that is a numbered list.
+- For items of one kind with nothing to say about each: that is a bullet list.
+
+## Do
+
+- Write the term as code when it is code.
+- Give each aspect of a term a statement of its own.
+
+## Don't
+
+- Don't put several aspects into one long statement.
+
+## Accessibility
+
+- It is a plain `<dl>`, so assistive technology reads each term with its statements.
+- The hairline beside the statements is drawn by CSS only; the structure is in the markup.
+
+<!-- pd:workbench -->
+## How it is built
 
 A plain `<dl>`, styled in the base layer (`base/definition-list.scss`) with no classes, so markdown and templates get
 it as they write it.
@@ -16,3 +45,4 @@ it as they write it.
 
 ```pattern atoms/definition-list
 ```
+<!-- /pd:workbench -->
