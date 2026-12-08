@@ -123,7 +123,9 @@
 
 // The promise's two code blocks, fences in the page's markdown, each titled with its file or command. From 40em the
 // two sit side by side and their code fills one height (the code's row of the block grows); below, they stack in
-// source order.
+// source order. Side by side, each column is as wide as its code where the row allows (auto tracks share the space
+// until the narrower one fits, then the wider one takes the rest), so a line that fits at full width doesn't scroll
+// for a few pixels.
 .home-promise-code {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -131,16 +133,13 @@
 }
 
 @media (min-width: 40em) {
-  .home-promise-code { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-promise-code { grid-template-columns: repeat(2, minmax(0, auto)); }
 }
 
 .home-promise-code > .pd-codeblock {
   grid-template-rows: minmax(tokens.$copy-button-size, auto) 1fr;
   margin-block: 0;
 }
-
-// The code at the top of its grown row, under the label, not centred in it.
-.home-promise-code > .pd-codeblock > pre { align-self: start; }
 
 // Shown, not for copying: these blocks are a mistake and its answer, so they carry no copy button (pd's script adds
 // one to every code block). The header row keeps the button's height.

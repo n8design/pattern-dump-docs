@@ -29,8 +29,12 @@
   color: var(--color-text-muted);
 }
 
-// The code under the header, at the inline padding of every <pre> (base/typography), on the figure's ground.
+// The code under the header, at the inline padding of every <pre> (base/typography), on the figure's ground. It fills
+// its row: where a layout makes the block taller than its code (two blocks side by side, one height), the text still
+// starts under the label and a sideways scrollbar sits at the bottom of the code, not in the middle of the box. In a
+// block as tall as its code, the row is the code's height, so nothing changes.
 .pd-codeblock > pre {
+  align-self: stretch;
   margin: 0;
   padding: tokens.$space-sm 1.5rem 0;
   border: 0;
