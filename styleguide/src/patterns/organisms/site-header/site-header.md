@@ -11,6 +11,10 @@ The site header is the bar at the top of every page: the logo and the site's nam
 
 - Once per page, at the top.
 
+## When not to use
+
+- Inside a page's content: `pages/frame` already puts it at the top of every page, as the page's `<header>`.
+
 ## Do
 
 - Keep the sections few and short, so the row holds on a laptop.
