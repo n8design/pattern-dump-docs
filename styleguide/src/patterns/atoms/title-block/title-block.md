@@ -1,11 +1,11 @@
 ---
 title: Title block
-description: A figure's name and Pattern Dump's version, set like a drawing's title block.
+description: A title block names a figure made in HTML and the Pattern Dump version it shows, as the drawings' title blocks do.
 status: stable
 kiosk: true
 ---
 
-A title block names a figure made in HTML, such as a table, and the Pattern Dump version it shows, set like the title block of this site's drawings.
+A title block names a figure made in HTML and the Pattern Dump version it shows, as the drawings' title blocks do.
 
 ## When to use
 
