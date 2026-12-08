@@ -2,7 +2,33 @@
 title: Title block
 description: A figure's name and Pattern Dump's version, set like a drawing's title block.
 status: stable
+kiosk: true
 ---
+
+A title block names a figure made in HTML, such as a table, and the Pattern Dump version it shows, set like the title block of this site's drawings.
+
+## When to use
+
+- Under a figure made in HTML, so it carries a title and a version as the drawings do.
+
+## When not to use
+
+- On a drawing: the drawings have a title block of their own.
+
+## Do
+
+- Give it a short name, not a sentence: the caption says what to take from the figure.
+
+## Don't
+
+- Don't type the version: it comes from the installed Pattern Dump.
+
+## Accessibility
+
+- It is a `<dl>`, so each name is read with its value: Title, then the figure's name; Version, then the release.
+
+<!-- pd:workbench -->
+## How it is built
 
 The title block of a figure in HTML, such as a table (`figures/`), set like the one in the drawings
 (`diagrams/kit.svg`): one compact row in a box ruled in the text colour, the names in small mono above the values.
@@ -21,3 +47,4 @@ There is no Scale, as in the drawings.
 
 It is a `<dl>`, a name and its value per cell, without the base layer's definition-list look (no hairline, no
 indent).
+<!-- /pd:workbench -->
