@@ -74,11 +74,13 @@
 // A notice, as components/note: between hairlines, no colour, no ground.
 .component-notice { margin-block: 1.25rem 0; padding-block: tokens.$space-md; border-block: tokens.$hairline solid var(--color-hairline); }
 
-// "On this page", as components/toc, here in the column after the intro.
+// "On this page", in the column after the intro: Pattern Dump writes it, every h2 with its h3s below. The right
+// column holds the component navigation, so here it is one row of the sections, wrapping, and the h3s are left out
+// (display: none takes them out for screen readers too): the list stays short above the text.
 .component-toc { margin-block-start: 2.5rem; padding-inline-start: 1.25rem; border-inline-start: tokens.$hairline solid var(--color-hairline); font-size: 0.9375rem; }
 .component-toc-title { @include tokens.eyebrow; margin: 0 0 0.875rem; }
-.component-toc ol { display: flex; flex-direction: column; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
-.component-toc ol ol { margin-block-start: 0.625rem; padding-inline-start: tokens.$space-md; }
+.component-toc ol { display: flex; flex-flow: row wrap; gap: 0.625rem tokens.$space-md; margin: 0; padding: 0; list-style: none; }
+.component-toc ol ol { display: none; }
 .component-toc a { color: var(--color-text); text-decoration: none; }
 .component-toc a:focus-visible { outline: 0.125rem solid var(--color-primary); outline-offset: 0.125rem; }
 
