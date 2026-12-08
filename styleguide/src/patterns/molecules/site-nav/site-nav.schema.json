@@ -17,6 +17,10 @@
     }
   },
   "properties": {
+    "kiosk": {
+      "enum": ["overview", "page"],
+      "description": "Set by layouts/components and layouts/component: marks the Components link on the component pages"
+    },
     "nav": {
       "type": "array",
       "description": "The site's navigation: Pattern Dump fills it from the pages, one level deep",

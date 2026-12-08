@@ -4,6 +4,11 @@
     Credits and Search stay out with nav: false in their own frontmatter. --}}
     {{#each nav}}{{#unless (eq route "/")}}
     <li class="site-nav-item"><a class="site-nav-link" href="{{route}}"{{#if current}} aria-current="page"{{else}}{{#each children}}{{#if current}} aria-current="true"{{/if}}{{/each}}{{/if}}>{{title}}</a></li>
+    {{#if (eq route "/reference/")}}
+    {{!-- The component pages, at site.kiosk.path in the site's config, which no template can read: they aren't in the
+    pages folder, so not in nav. layouts/components and layouts/component pass kiosk, "overview" or "page". --}}
+    <li class="site-nav-item"><a class="site-nav-link" href="/components/"{{#if (eq ../kiosk "overview")}} aria-current="page"{{else if (eq ../kiosk "page")}} aria-current="true"{{/if}}>Components</a></li>
+    {{/if}}
     {{/unless}}{{/each}}
   </ul>
 </nav>

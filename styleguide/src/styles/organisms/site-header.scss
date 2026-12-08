@@ -116,8 +116,12 @@
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  // 15rem where there is room; never wider than the header (enlarged text on a phone).
-  min-inline-size: min(15rem, 100%);
+  // 11rem where there is room, so the row holds the sections, Components included, at a desktop width; never wider
+  // than the header (enlarged text on a phone). A width, not a minimum: the input's own default width would widen it,
+  // and a fixed one, so the row sizes the field at 11rem too (a percentage in it would leave that to the input). In
+  // the menu, the field spans the panel (the query below).
+  inline-size: 11rem;
+  max-inline-size: 100%;
   min-block-size: tokens.$touch-target;
   padding-inline: 0.75rem;
   @include tokens.field-box;

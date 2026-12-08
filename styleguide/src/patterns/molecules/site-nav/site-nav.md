@@ -11,3 +11,7 @@ page, so the template skips its route. A folder's pages aren't listed here; the 
 
 The current page's link has `aria-current="page"`. On one of a section's pages, the section's link has
 `aria-current="true"`, so an article marks Articles. Both show as weight and an underline.
+
+Components follows Reference: the component pages (`site.kiosk`) aren't in the pages folder, so `nav` doesn't have
+them. Their overview's layout passes `kiosk="overview"` and a component page's `kiosk="page"`, which mark the link as a
+section's are.
