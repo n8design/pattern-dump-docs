@@ -22,6 +22,12 @@ The grid shows a listing as cards side by side, each with the page's image, titl
 
 - Don't use it for a listing whose pages are read by date: the list view shows dates and teasers.
 
+## Accessibility
+
+- The list keeps `role="list"`, so a screen reader still announces it as a list, without bullets.
+- Each card's image is decorative (`alt=""`): the title, a heading that links to the page, names it.
+- The cards fill the rows in reading order, so what you see and what a screen reader reads go in the same order.
+
 <!-- pd:workbench -->
 ## How it is built
 
