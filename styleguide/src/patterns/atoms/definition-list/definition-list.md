@@ -1,6 +1,6 @@
 ---
 title: Definition list
-description: Terms and what is said about them, for a reference.
+description: A definition list pairs terms with what is said about them, as a reference page lists the keys of a config.
 status: stable
 kiosk: true
 ---
