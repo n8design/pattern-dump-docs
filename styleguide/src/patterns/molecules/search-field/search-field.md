@@ -12,6 +12,10 @@ A search field is a labelled input with a button that sends the search. It is a 
 
 - For a search form of its own, where the button names the action.
 
+## When not to use
+
+- For the site's search: that is the search component, which shows results from the site's search index.
+
 ## Do
 
 - Label the input, even when a placeholder shows a hint.
