@@ -1,6 +1,6 @@
 ---
 title: Search field
-description: A labelled search input with a submit button.
+description: A search field is a labelled input with a button that sends the search.
 requireScript: [search-field]
 status: draft
 kiosk: true
