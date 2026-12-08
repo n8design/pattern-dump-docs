@@ -24,6 +24,13 @@
   background: var(--color-surface);
 }
 
+// An image never runs past its column, in a component's preview too, where the site's frame (pages/frame) isn't
+// loaded: at most the width it's given, its height following. A default, like the rest here: a component's own rule
+// for its image wins.
+:where(img) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
 // Links follow the theme: the browser's own link blue is hard to read on a dark surface.
 :where(a) {
   color: var(--color-primary);
