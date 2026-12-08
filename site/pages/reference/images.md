@@ -116,7 +116,7 @@ A symbol's name is letters, digits, `-` and `_`, starting with a letter or digit
 
 Colours, in `fill`, `stroke`, `stop-color`, `color`, `flood-color` and `lighting-color`, as an attribute, in a `style` attribute or in a `<style>` rule, may only be `var(--color-…)`, `currentColor`, `none`, `transparent` or `url(#…)`.
 
-A `<style>` may hold only simple class rules, `.name { … }`, of presentation properties such as `fill`, `stroke`, `opacity` and the font properties. Each declaration becomes an attribute on the elements with that class, and the `<style>` and every `class` attribute go.
+A `<style>` may hold only simple class rules, `.name { … }`, of presentation properties such as `fill`, `stroke`, `opacity` and the font properties. Each declaration becomes an attribute on the elements with that class, and the `<style>` and every `class` attribute go. A class on the root `<svg>` element gets none of its rules yet ([#268](https://github.com/n8design/pattern-dump/issues/268)).
 
 Ids are made unique on the page: the symbol's own is `img-<name>`, and each id inside the file becomes `img-<name>--<id>`, with every `url(#…)` and `#` link inside the root `<svg>` changed to match.
 
