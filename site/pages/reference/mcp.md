@@ -1,5 +1,5 @@
 ---
-title: MCP server
+title: Design system MCP server
 description: The design system MCP server in pd dev and pd mcp: where it answers, how a client connects, its eight read-only tools and what it refuses.
 layout: doc
 ---
