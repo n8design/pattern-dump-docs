@@ -54,7 +54,7 @@ A theme that doesn't declare it
 
 ## The DTCG file
 
-The DTCG file describes the tokens: when to use each, its type, and whether it is deprecated. It is optional, and it never sets a value.
+The DTCG file, in the Design Tokens Community Group's format, describes the tokens: when to use each, its type, and whether it is deprecated. It is optional, and it never sets a value.
 
 `styles.tokens`
 : A path from the project's root, or `false`. Default: `design.tokens.json` in `styles.dir`, when it exists.
