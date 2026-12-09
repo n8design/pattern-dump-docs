@@ -1,6 +1,6 @@
 ---
 title: Concepts
-description: What Pattern Dump does with your design system and why, explained one idea at a time.
+description: What Pattern Dump does with your design system and why, explained one idea at a time, so you can predict what it will do with your own files.
 layout: doc
 order: 5
 ---
