@@ -1,5 +1,7 @@
 ---
 title: Grid
+seo:
+  description: The grid shows a listing as cards side by side, each with the page's image, title and date. Every page in the listing needs an image of its own.
 status: stable
 kiosk: true
 ---
