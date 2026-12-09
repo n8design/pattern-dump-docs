@@ -1,6 +1,8 @@
 ---
 title: Search field
 description: A search field is a labelled input with a button that sends the search.
+seo:
+  description: A search field is a labelled input with a button that sends the search. A draft: in this style guide it shows the words it was sent, not results.
 requireScript: [search-field]
 status: draft
 kiosk: true
