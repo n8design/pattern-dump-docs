@@ -26,7 +26,7 @@ const body = changelog
 
 const page = `---
 title: Releases
-description: Every release of Pattern Dump, what it added, changed and fixed, and what to change when you upgrade.
+description: Every release of Pattern Dump, newest first: what it added, changed and fixed, and what to change in your project when you upgrade to it.
 layout: doc
 ---
 
