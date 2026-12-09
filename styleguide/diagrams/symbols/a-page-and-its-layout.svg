@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" data-diagram="flowchart" data-checked="0.8.0" viewBox="0 0 732 452">
+<svg xmlns="http://www.w3.org/2000/svg" data-diagram="flowchart" data-checked="1.0.0" viewBox="0 0 732 452">
   <style>
     .frame { fill: none; stroke: var(--color-hairline); stroke-width: 0.75; vector-effect: non-scaling-stroke }
     .line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke }
@@ -41,8 +41,8 @@
   </g>
   <g data-node="reserved-keys">
     <text class="label" x="24" y="204">date</text>
-    <text class="label" x="24" y="228">tags</text>
-    <text class="label" x="24" y="252">categories</text>
+    <text class="label" x="24" y="228">draft</text>
+    <text class="label" x="24" y="252">nav</text>
   </g>
   <g data-node="body">
     <text class="label" x="24" y="300">body</text>
@@ -80,7 +80,7 @@
     <text class="label" x="436" y="152">title, description</text>
   </g>
   <g data-node="layout-reserved">
-    <text class="label" x="436" y="228">page.date, page.tags</text>
+    <text class="label" x="436" y="228">page.date</text>
   </g>
   <g data-node="layout-related">
     <text class="label" x="436" y="264">page.related</text>
