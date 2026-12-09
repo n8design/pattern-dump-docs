@@ -258,4 +258,4 @@ Without `404.md`, a built-in page goes through the default layout, `page`. It ha
 
 Since the 404 page is served at every address, every address in its `href`, `src`, `poster`, `action` and `srcset`, from the head, the layout and the body, must start at the root (`/…`), be a fragment (`#…`) or have a scheme. Else the page fails: `the 404 page (<path>): the URL "<u>" is relative, and the 404 page is served at every address, so it only works from the site's root: use "/<x>" instead`, or `write it from the site's root ("/…") instead`.
 
-A problem on the 404 page is printed as `[site] null:` when the address has a file extension, as `/404.html` does, and with the address otherwise.
+A problem on the 404 page is printed under its address, `[site] /404.html:`.
