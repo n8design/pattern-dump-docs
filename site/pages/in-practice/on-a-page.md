@@ -41,7 +41,7 @@ The note needs a heading. Without `heading="Note"`, Pattern Dump reports the mis
 
 ## A link into the workbench
 
-A link whose address starts with `pattern:` leads to a component in the workbench: [the note in the workbench](pattern:components/note). When it builds this site, Pattern Dump writes it as `/workbench/components/note`, from `site.workbenchUrl` in the config. In `pd dev`, it leads to the workbench that `pd dev` runs.
+A link whose address starts with `pattern:` leads to a component in the workbench: [the note in the workbench](pattern:components/note). When it builds this site, Pattern Dump writes it as `/workbench/components/note/`, from `site.workbenchUrl` in the config. In `pd dev`, it leads to the workbench that `pd dev` runs.
 
 ```md
 [the note in the workbench](pattern:components/note)
