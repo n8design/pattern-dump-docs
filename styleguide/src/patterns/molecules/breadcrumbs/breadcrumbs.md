@@ -1,5 +1,7 @@
 ---
 title: Breadcrumbs
+seo:
+  description: Breadcrumbs show where a page sits: Home, each folder above it, then the page itself, each a link but the last, which is the page you are on.
 status: stable
 kiosk: true
 ---
