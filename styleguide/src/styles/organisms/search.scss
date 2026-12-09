@@ -17,7 +17,7 @@
   gap: 1.5rem;
   overflow-x: auto;
   // Room for the focus ring, which a scroll container would clip. The row stays inside the component, so the first tab
-  // sits 0.25rem in from the field's edge (Stefan, 2026-11-24).
+  // sits 0.25rem in from the field's edge.
   padding: 0.25rem;
   font-weight: var(--font-weight-medium);
 }

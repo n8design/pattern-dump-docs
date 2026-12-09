@@ -1,6 +1,6 @@
 <!-- The Pattern Dump mark, drawn by Stefan Bauer, part of this repository, MIT. A favicon doesn't see the page's
      custom properties, so its colours are written here, the colors.scss tokens: light, the berry mark with no ground;
-     with the system's dark setting, the lime mark on its shield in the dark surface. The shield is Stefan's squircle with
+     with the system's dark setting, the lime mark on its shield in the dark surface. The shield is a squircle with
      its edges and corners joined by one continuous curve (curvature without a jump), drawn as 48 cubic curves. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699.52 699">
   <style>

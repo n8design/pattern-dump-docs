@@ -64,7 +64,7 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-search]")) {
     teaser.className = "search-result-teaser";
     // Pagefind's excerpt is the page's text, escaped, with the words found in <mark>. It is cut from the text: where it
     // doesn't start at the text's start, an ellipsis says so; at the end too, unless it ends a sentence (. ? !), which
-    // reads as an end already (Stefan, 2026-11-24). The words stay as they are.
+    // reads as an end already. The words stay as they are.
     teaser.innerHTML = d.excerpt;
     const text = squash(teaser.textContent ?? "");
     const whole = squash(d.content);
