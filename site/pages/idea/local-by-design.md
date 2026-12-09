@@ -32,4 +32,4 @@ A feature that ever needs the network will be opt-in, documented and off by defa
 
 ## Not part of the tool
 
-This website, pattern-dump.design, is separate from the tool: its analytics are on [Credits & legal](/credits/#legal--publisher). Editors, extensions and agents you use with Pattern Dump have their own settings for what they send.
+This website, pattern-dump.design, is separate from the tool. It measures its visits with Ahrefs Web Analytics, which sets no cookies and stores nothing in your browser. It sends the address of each page you open, the page you came from, your browser's language, your screen size and the links you follow to other sites; [Credits & legal](/credits/#legal--publisher) has the rest. Editors, extensions and agents you use with Pattern Dump have their own settings for what they send.
