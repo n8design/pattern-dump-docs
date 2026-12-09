@@ -30,7 +30,7 @@ In the workbench's Docs
 : The component's rendered HTML, inline in a `<div class="doc-example">`, styled by the workbench. A component or variant that doesn't exist renders `<p class="doc-error">[pattern: <spec> · render error]</p>`, and a block with no id an empty code block.
 
 On a site page
-: A `<figure class="doc-example">` with the component's preview in an `<iframe src="/preview/<id>/" title="<id>" loading="lazy">`. Under it, a list of its variants, `ul.doc-example-variants`, each a link to its preview, with the base first as `default` and `aria-current` on the one shown, left out without variants. Last, a `<figcaption>` with the id and `Open <id> in the workbench`. The workbench link is the workbench's address plus the id (and `#<variant>`): in `pd dev` the same process's workbench, in `pd build` `site.workbenchUrl`.
+: A `<figure class="doc-example">` with the component's preview in an `<iframe src="/preview/<id>/" title="<id>" loading="lazy">`. Under it, a list of its variants, `ul.doc-example-variants`, each a link to its preview, with the base first as `default` and `aria-current` on the one shown, left out without variants. Last, a `<figcaption>` with the id and `Open <id> in the workbench`. The workbench link is the workbench's address, the id and a slash (and `#<variant>` after it): in `pd dev` the same process's workbench, in `pd build` `site.workbenchUrl`.
 
 On a site page, a component or variant that doesn't exist marks the spot and is a problem of the page, so the build fails: `pattern <spec>: there is no such component`.
 
