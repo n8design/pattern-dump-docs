@@ -1,6 +1,8 @@
 ---
 title: Definition list
 description: A definition list pairs terms with what is said about them, as a reference page lists the keys of a config.
+seo:
+  description: A definition list pairs terms with what is said about them, as a reference page lists the keys of a config, each with its type and what it does.
 status: stable
 kiosk: true
 ---
