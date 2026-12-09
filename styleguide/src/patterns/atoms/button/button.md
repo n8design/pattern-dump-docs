@@ -1,6 +1,8 @@
 ---
 title: Button
 description: A button starts an action on the page, such as sending a form.
+seo:
+  description: A button starts an action on the page, such as sending a form. It comes in two emphases, primary and secondary, and as a button with an icon only.
 status: stable
 kiosk: true
 ---
