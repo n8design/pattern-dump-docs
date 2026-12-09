@@ -56,6 +56,8 @@ export default defineConfig({
     // sections follow the style guide's folders; the layouts are layouts/component and layouts/components.
     kiosk: {
       path: "/components/",
+      // The overview's meta description ends with this, after "Browse 10 Pattern Dump components, including …".
+      descriptionSuffix: "each with live examples, when to use it and how it is built.",
       sections: [
         { title: "Atoms", folders: ["atoms"] },
         { title: "Content", folders: ["components"] },
