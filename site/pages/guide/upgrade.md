@@ -36,7 +36,7 @@ The promise covers what you write and what a skin relies on: the config keys, fr
 
 - the classes `doc-figure`, `doc-image`, `doc-example*`, `doc-error`, `shiki-container`, `copy-btn` and `pd-problems`, and the `component-` classes of Kiosk (component pages);
 - the attributes `data-pd-theme`, `data-pd-site`, `data-pd-regions` and `data-theme`;
-- the workbench's addresses `<workbench>/<id>`, `#<variant>` and `?theme=`;
+- the workbench's addresses `<workbench>/<id>/` (the form without the slash still reaches it), `#<variant>` and `?theme=`;
 - the search index's fields `section`, `tag`, `category`, `title` and `teaser`;
 - `site.globals.title` and `site.globals.description`.
 
