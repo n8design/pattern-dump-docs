@@ -94,7 +94,7 @@ Self-hosted from `@fontsource-variable` 5.3.0, Latin only.
 
 - [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance), Apache 2.0 licence: the
   practices the HTML, CSS and scripts were checked against.
-- [MDN Web Docs](https://developer.mozilla.org): reference for HTML, CSS and browser support.
+- [MDN Web Docs](https://developer.mozilla.org/en-US/): reference for HTML, CSS and browser support.
 
 ## Legal & publisher
 
