@@ -9,7 +9,7 @@ A site needs lists of its own pages: every article on one page, and a few relate
 
 You add a page, and the lists it belongs on include it, with no link to write.
 
-![On the left, a folder pages/articles: index.md with sort: date, and the two articles that are not drafts, related.md dated 2026-11-15 and hello.md dated 2026-11-14. A bracket across the two articles leads to two lists. The first is the listing on index.md, through views/list: both articles, newest first, each checked against components/listing-card. The second is the related list on hello.md, through views/compact: only related.md, because a query leaves out the page it is on.](#collection-and-query "The Articles folder, listed twice. The folder's index.md lists every article; each article's layout asks for a query that lists the others from the same folder.")
+![On the left, an example folder pages/articles: index.md with sort: date, two articles, related.md dated 2026-11-15 and hello.md dated 2026-11-14, and draft.md, a draft that is left out. A bracket across the two articles leads to two lists. The first is the listing on index.md, through views/list: both articles, newest first, each checked against components/listing-card. The second is the related list on hello.md, through views/compact: only related.md, because a query leaves out the page it is on.](#collection-and-query "An example folder of articles, listed twice. The folder's index.md lists every article; each article's layout asks for a query that lists the others from the same folder.")
 
 ## A folder is a collection
 
