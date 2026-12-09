@@ -1,5 +1,7 @@
 ---
 title: Note
+seo:
+  description: A note is a short aside in the text, between hairlines above and below. Its heading says what kind of note it is; a warning shows in the warning colour.
 status: stable
 kiosk: true
 ---
