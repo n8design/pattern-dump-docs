@@ -1,6 +1,8 @@
 ---
 title: Figure
 description: A figure is an image, a drawing or a table with a caption that says what to take from it.
+seo:
+  description: A figure is an image, a drawing or a table with a caption that says what to take from it. On a narrow screen, a small drawing can be enlarged.
 status: stable
 kiosk: true
 ---
