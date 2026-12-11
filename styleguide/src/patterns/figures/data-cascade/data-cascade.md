@@ -1,7 +1,10 @@
 ---
 title: Data cascade
 description: The data a component renders with, layer over layer, for a variant and for an include.
+visibility: private
 ---
+
+Private: drawn for one page of these docs, not a part to reuse.
 
 On [Components](/concepts/components/#data-cascade). Two tables, one above the other at every width: the
 columns are the same keys, but the layers aren't (three in the first, two in the second), so their rows don't
