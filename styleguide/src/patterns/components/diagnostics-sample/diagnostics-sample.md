@@ -2,7 +2,10 @@
 title: Diagnostics sample
 description: Kept for the Diagnostics screenshot. Not for pages.
 status: draft
+visibility: private
 ---
+
+Private: kept for one screenshot, not a part to reuse.
 
 This component exists for one screenshot: `workbench-diagnostics-tab`, taken by `npm run screenshots`. A clean
 style guide has no findings to show, so this one keeps a single finding on purpose.
