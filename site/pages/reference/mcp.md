@@ -26,7 +26,7 @@ A client reaches it in one of two ways: over HTTP from a `pd dev` that is alread
 
 On `pd.localhost` and on the site's host, `/mcp` is an address of the workbench or the site, not the server's. On the server's own host, any path but `/` and `/mcp` gets `404` and `Not Found: this host is the MCP server's, at / (POST)`.
 
-A client that connects over HTTP names the address in its config. For Claude Code, in a `.mcp.json` in the project folder:
+A client that connects over HTTP names the address in its config. For Claude Code and VS Code, in a `.mcp.json` in the project folder:
 
 ```json
 {
@@ -45,12 +45,13 @@ The port is `pd dev`'s, `4000` unless `--port` or `PD_PORT` sets another. The cl
 
 `pd mcp` serves the same tools to a client that starts a process: a `.mcp.json` with a command, or the Claude desktop app. It runs your project's `pd dev` in the same process, on free ports on `127.0.0.1` with its watcher, so its answers are `pd dev`'s and follow every save. It ends when the client closes its input.
 
-For Claude Code, in a `.mcp.json` in the project folder:
+For Claude Code and VS Code, in a `.mcp.json` in the project folder:
 
 ```json
 {
   "mcpServers": {
     "pattern-dump": {
+      "type": "stdio",
       "command": "npx",
       "args": ["--no-install", "pd", "mcp"]
     }
@@ -60,11 +61,13 @@ For Claude Code, in a `.mcp.json` in the project folder:
 
 `--no-install` makes `npx` run the `pd` your project installed, or stop with an error where there is none. Without it, `npx` in a folder without Pattern Dump would download `pd` from npm, an unrelated package of the same name.
 
+VS Code reads this file at the workspace root, with the same `mcpServers` block, as its [MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) describes. Claude Code reads it in the project folder and asks once before it starts a server from it.
+
 `pd mcp` takes `--root` and `--config`, as `pd dev` does, and nothing else ([Command line](/reference/cli/#pd-mcp)). Its standard output carries the protocol only. `pd dev`'s own lines, warnings and errors go to standard error, where a client logs them.
 
 ## Other MCP clients
 
-`pd mcp` speaks standard MCP over stdio, and `pd dev` over HTTP, so the server isn't tied to Claude Code: a client that speaks MCP either way can start or reach it. Where the configuration goes, and in what shape, is in your client's MCP docs, such as [VS Code's](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
+`pd mcp` speaks standard MCP over stdio, and `pd dev` over HTTP, so the server isn't tied to Claude Code: a client that speaks MCP either way can start or reach it. Where the configuration goes, and in what shape, is in your client's MCP docs.
 
 ## What to ask it
 
