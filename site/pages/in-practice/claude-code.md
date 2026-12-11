@@ -18,13 +18,13 @@ This page shows the file and three questions, each with the tools Claude Code ca
   "mcpServers": {
     "pattern-dump": {
       "command": "npx",
-      "args": ["pd", "mcp", "--root", "site"]
+      "args": ["--no-install", "pd", "mcp", "--root", "site"]
     }
   }
 }
 ```
 
-Claude Code starts `pd mcp` in the repository and talks to it over stdio. `--root site` points it at the site, not at the style guide: the site's project loads the style guide as a package, so its graph holds both, the components and the pages that use them. `pd mcp` runs the site's `pd dev` inside, so an answer after a save is about the files as they are.
+Claude Code starts `pd mcp` in the repository and talks to it over stdio. `--no-install` keeps `npx` to the Pattern Dump the repository installed ([MCP server](/reference/mcp/#over-stdio-with-pd-mcp) says why). `--root site` points it at the site, not at the style guide: the site's project loads the style guide as a package, so its graph holds both, the components and the pages that use them. `pd mcp` runs the site's `pd dev` inside, so an answer after a save is about the files as they are.
 
 Claude Code asks once before it uses a server from a project's `.mcp.json`.
 
