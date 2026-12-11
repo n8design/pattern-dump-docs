@@ -170,6 +170,8 @@ Accessibility, in the Nav Rail, simulates colour-vision deficiencies on the prev
 
 The simulation is a filter on the preview (an SVG `feColorMatrix`), so your markup and CSS stay as they are. The choice is kept in the workbench's address, as `?cvd=`, so a link carries it, and the browser doesn't store it.
 
+Safari doesn't apply the filter to a preview that scrolls, or that has fixed or animated parts, so such a preview keeps its own colours there: [WebKit bug 335579](https://bugs.webkit.org/show_bug.cgi?id=335579).
+
 ## What reloads
 
 `pd dev` watches your project's files and those of every linked pattern package, and takes most changes while it runs. Each change prints one line in the terminal, labelled by its source.
