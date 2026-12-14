@@ -63,7 +63,7 @@ A style guide without a skin fails here: the pages are listed with their problem
 
 ## One repository
 
-The two projects install and build on their own. A root `package.json` with [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces) installs both with one `npm install` and runs their scripts from the root:
+The two projects install and build on their own. A root `package.json` with [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces/) installs both with one `npm install` and runs their scripts from the root:
 
 ```json
 {
@@ -80,7 +80,7 @@ The two projects install and build on their own. A root `package.json` with [npm
 
 `npm run dev` runs the site's `pd dev`, at `http://live.localhost:4000/`. `npm run dev:styleguide` runs the style guide's on other ports, so both can run at once. The style guide is linked, so an edit there shows on the site's pages too.
 
-`pd init` wrote a GitHub Pages workflow into `styleguide/.github/`. GitHub reads workflows only from [the repository's `.github/workflows` folder](https://docs.github.com/en/actions/writing-workflows/about-workflows), so it does nothing there: delete it. The site gets no workflow, since its style guide is a folder.
+`pd init` wrote a GitHub Pages workflow into `styleguide/.github/`. GitHub reads workflows only from [the repository's `.github/workflows` folder](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows), so it does nothing there: delete it. The site gets no workflow, since its style guide is a folder.
 
 ## One published folder
 
