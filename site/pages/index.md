@@ -1,6 +1,8 @@
 ---
 title: Design system documentation, derived from the code
 layout: home
+seo:
+  title: "Pattern Dump: design system documentation for HTML and CSS"
 headline: [Build your design system., Reuse it everywhere., Iterate in one place.]
 lede: A design system workbench: components with a contract, documentation derived from the code, and a build that refuses what breaks either. The same components also build sites like this one.
 description: Pattern Dump is a design system workbench: components with a contract, a living style guide derived from the code, and a build that refuses what breaks either.
