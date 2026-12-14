@@ -48,6 +48,14 @@ export default defineConfig({
     ...(siteUrl ? { url: siteUrl } : {}),
     // The link-preview image of a page that names none and gets no social image; used once site.url is set.
     image: "/assets/social-preview.png",
+    // The organisation in the home page's JSON-LD (Organization, with sameAs), once site.url is set. Its url is the
+    // site's address; the logo is the square app icon, a raster image as the schema asks; the profiles are the
+    // project's own pages.
+    organization: {
+      name: "Pattern Dump",
+      logo: "/assets/apple-touch-icon.png",
+      profiles: ["https://github.com/n8design/pattern-dump", "https://www.npmjs.com/package/pattern-dump"],
+    },
     // Every page without an image of its own gets a link-preview card rendered from this component (the style guide's
     // partials/social-image), once site.url is set. Cloudflare's build has no Chromium, so the cards are rendered
     // with `npx pd social` (from site/, with PD_SITE_URL set) and committed in site/social/.
