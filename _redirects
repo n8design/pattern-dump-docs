@@ -1,0 +1,25 @@
+# Cloudflare Pages' redirects for pattern-dump.design, copied to _site/ by scripts/assemble-pages.mjs.
+# Pattern Dump can't redirect a workbench address itself: redirectFrom refuses a route at or under the workbench.
+# These are the workbench addresses of the parts that moved to partials/ (2026-12-14): each part's page, with its
+# variants page, its previews and the variants' previews, and the Pages folder they left, which is gone.
+
+/workbench/pages/frame /workbench/partials/frame/ 301
+/workbench/pages/frame/* /workbench/partials/frame/:splat 301
+/workbench/preview/pages/frame /workbench/preview/partials/frame/ 301
+/workbench/preview/pages/frame/* /workbench/preview/partials/frame/:splat 301
+/workbench/pages /workbench/partials/ 301
+/workbench/pages/ /workbench/partials/ 301
+
+/workbench/components/start-command /workbench/partials/start-command/ 301
+/workbench/components/start-command/* /workbench/partials/start-command/:splat 301
+/workbench/preview/components/start-command /workbench/preview/partials/start-command/ 301
+/workbench/preview/components/start-command/* /workbench/preview/partials/start-command/:splat 301
+
+/workbench/components/social-image /workbench/partials/social-image/ 301
+/workbench/components/social-image/* /workbench/partials/social-image/:splat 301
+/workbench/preview/components/social-image /workbench/preview/partials/social-image/ 301
+/workbench/preview/components/social-image/* /workbench/preview/partials/social-image/:splat 301
+/workbench/preview/components/social-image~long-title /workbench/preview/partials/social-image~long-title/ 301
+/workbench/preview/components/social-image~long-title/* /workbench/preview/partials/social-image~long-title/:splat 301
+/workbench/preview/components/social-image~short-title /workbench/preview/partials/social-image~short-title/ 301
+/workbench/preview/components/social-image~short-title/* /workbench/preview/partials/social-image~short-title/:splat 301

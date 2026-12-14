@@ -20,6 +20,11 @@ cpSync(site, out, { recursive: true });
 cpSync(styleguide, join(out, "workbench"), { recursive: true });
 console.log(`${out}: the website, and the style guide's workbench under workbench/`);
 
+// Cloudflare Pages reads _redirects at the artifact's root: the workbench addresses of parts that moved, which Pattern
+// Dump can't redirect itself (redirectFrom refuses a route under the workbench). GitHub Pages ignores the file.
+cpSync("_redirects", join(out, "_redirects"));
+console.log(`${out}: _redirects for the workbench addresses that moved`);
+
 const robots = join(out, "robots.txt");
 if (!process.argv.includes("--noindex") && existsSync(robots)) {
   // After pd build's own Disallow lines, before the Sitemap line.
