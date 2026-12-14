@@ -64,21 +64,21 @@ export default defineConfig({
 
 ```yaml
 ---
-order: [atoms, molecules, organisms, pages, layouts, ...]
+order: [atoms, molecules, organisms, ...]
 ---
 ```
 
-`...` stands for every folder the list doesn't name. Here those are `components`, `partials` and `views`, which follow in alphabetical order. The Nav Rail shows eight folders: Atoms, Molecules, Organisms, Pages, Layouts, Components, Partials and Views.
+`...` stands for every folder the list doesn't name, in alphabetical order. The Nav Rail shows the style guide's own folders first: Atoms, Molecules, Organisms, Components and Figures. Figures holds only private components, so it shows only with Show private ticked. Under them is Site, a closed folder with Layouts, Partials and Views: what the site's pages are built from.
 
 Five of the folders have an `index.md` of their own, with a title, how their components are previewed, and a line or two of text:
 
 `atoms`, `molecules`
 : `preview: centered`: a component renders in the middle of the Stage and takes the room it needs.
 
-`organisms`, `pages`, `layouts`
+`organisms`, `layouts`, `figures`
 : `preview: full`: a component fills the Stage, as the site's header, footer and whole pages do.
 
-`components`, `partials` and `views` have none. Their titles come from the folder names, and their components are previewed centred.
+`components`, `partials` and `views` have none. Their titles come from the folder names, and their components are previewed centred, except `partials/frame`, which sets `preview: full` itself.
 
 The search field in Molecules owns a component, its input, so it has an arrow in the tree. The input is private: it shows only with Show private ticked.
 
@@ -91,10 +91,10 @@ The text of a folder's `index.md` shows above its gallery, the page that lists e
 The site's pages render with components from three folders:
 
 `layouts/`
-: One component per layout a page can name in its frontmatter: `article`, `categories`, `category`, `doc`, `home`, `listing`, `page`, `tag` and `tags`. Each fills `pages/frame`, the site's frame, so it previews as a whole page.
+: One component per layout a page can name in its frontmatter: `article`, `categories`, `category`, `doc`, `home`, `listing`, `page`, `tag` and `tags`. Each fills `partials/frame`, the site's frame, so it previews as a whole page.
 
 `partials/`
-: `base`, whose schema declares what `site.globals` may hold, and `head`, what the style guide adds to every page's `<head>`. The frame around every layout is `pages/frame`.
+: `document`, whose schema declares what `site.globals` may hold, `head`, what the style guide adds to every page's `<head>`, and `frame`, the frame around every layout. With them are the two parts only the site uses: `start-command`, the home page's command to copy, and `social-image`, the card each page's link preview is rendered from.
 
 `views/`
 : How a listing shows its pages: `compact`, `featured`, `grid` and `list`.
