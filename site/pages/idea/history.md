@@ -1,6 +1,6 @@
 ---
 title: From Pattern Lab to Pattern Dump
-description: How Pattern Dump grew out of Pattern Lab, Simple Style and hTWOo, and why I built it.
+description: "How Pattern Dump grew out of Pattern Lab, Simple Style and hTWOo: the problems I wanted it to solve, where its name comes from, and who I built it for."
 layout: doc
 order: 2
 ---
@@ -57,4 +57,4 @@ I see Pattern Dump as a design system tool for anyone who wants reliable design 
 
 If Pattern Dump helps you, you can [sponsor it](https://github.com/sponsors/StfBauer).
 
-[Stefan Bauer](https://www.linkedin.com/in/stfbauer/), [n8d](https://n8d.at)
+[Stefan Bauer](https://www.linkedin.com/in/stfbauer), [n8d](https://n8d.at)
