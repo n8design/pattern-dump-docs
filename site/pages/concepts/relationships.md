@@ -18,15 +18,15 @@ Pattern Dump uses the graph in five places. The workbench's Relationships tab sh
 An include in either form is an edge: `{{> <handle> }}`, and the block form, which wraps content. This site's doc layout, [`layouts/doc`](pattern:layouts/doc), puts the page into its frame with one:
 
 ```hbs
-{{#> pages-frame }}
+{{#> partials-frame }}
 <div class="reading">
   {{> molecules-guide-progress }}
   …
 </div>
-{{/pages-frame}}
+{{/partials-frame}}
 ```
 
-That is three edges, from `layouts/doc` to [`pages/frame`](pattern:pages/frame), to `molecules/guide-progress`, and to the others the layout includes further down.
+That is three edges, from `layouts/doc` to [`partials/frame`](pattern:partials/frame), to `molecules/guide-progress`, and to the others the layout includes further down.
 
 Pattern Dump reads the template as written, without rendering it. So two things are not edges:
 
@@ -42,9 +42,9 @@ An unquoted name counts when it starts with a letter and goes on with letters, d
 
 Each edge reads two ways. Down the graph, a component uses what it includes. Up the graph, it is used by what includes it. The Relationships tab in the workbench's Inspector shows both for the component on the Stage.
 
-![Four of this site's components in a column, each including the next: layouts/doc, pages/frame, organisms/site-header and molecules/site-nav. Between each pair, an arrow down marked uses and an arrow up marked used by. Beside organisms/site-header, its Relationships: uses molecules/site-nav, used by pages/frame. The main paths are the two arrows at organisms/site-header; the other arrows are secondary.](#uses-and-used-by "Part of this site's include graph. Each include reads both ways: organisms/site-header uses the site navigation and is used by the frame, which every layout of this site includes.")
+![Four of this site's components in a column, each including the next: layouts/doc, partials/frame, organisms/site-header and molecules/site-nav. Between each pair, an arrow down marked uses and an arrow up marked used by. Beside organisms/site-header, its Relationships: uses molecules/site-nav, used by partials/frame. The main paths are the two arrows at organisms/site-header; the other arrows are secondary.](#uses-and-used-by "Part of this site's include graph. Each include reads both ways: organisms/site-header uses the site navigation and is used by the frame, which every layout of this site includes.")
 
-On this site, [`organisms/site-header`](pattern:organisms/site-header) uses [`molecules/site-nav`](pattern:molecules/site-nav) and is used by `pages/frame`. Change the navigation, and the tab of `molecules/site-nav` names the header as its user, the first step up to every layout.
+On this site, [`organisms/site-header`](pattern:organisms/site-header) uses [`molecules/site-nav`](pattern:molecules/site-nav) and is used by `partials/frame`. Change the navigation, and the tab of `molecules/site-nav` names the header as its user, the first step up to every layout.
 
 ## Stylesheets and classes
 
@@ -59,7 +59,7 @@ Mentions
 Borrows
 : A template borrows every class it writes, its own included.
 
-So the graph can say when one component's stylesheet reaches into another's classes, a coupling no include shows. On this site, `pages/frame.scss` and `base/xray.scss` both name `.site-header`, the header's class. Neither belongs to the header, but a change to the header's markup can change what they style.
+So the graph can say when one component's stylesheet reaches into another's classes, a coupling no include shows. On this site, `partials/frame.scss` and `base/xray.scss` both name `.site-header`, the header's class. Neither belongs to the header, but a change to the header's markup can change what they style.
 
 Pattern Dump also reads an `assets.css` file in the asset folders and a template's own `<style>` for the classes they define. An `assets.css` given as an address and a template's `<link>` are named in the graph but never fetched, so their classes stay unknown.
 
@@ -90,7 +90,7 @@ A page's `file`, and the `via` of its layout when a folder's `childLayout` gives
 
 A component asks for a script with `requireScript` in its `.md`, and for a symbol set with `requireAssets`. Pattern Dump takes them from the component and from everything in its include tree, each once, and guards against an include that leads back round. So a preview of a parent loads its children's scripts and symbol sets, without the parent naming them.
 
-![On the left, five components, indented by how deep they are included: layouts/doc asks for the script example-variants, pages/frame for copy-button and figure-enlarge, organisms/site-header for site-header, molecules/site-nav for nothing, and organisms/site-footer for site-footer. A bracket across all five leads to the preview of layouts/doc, which holds the markup and then the five scripts.](#requires-roll-up "The preview of layouts/doc loads its own script and those of everything it includes. Each script is named only by the pattern that needs it.")
+![On the left, five components, indented by how deep they are included: layouts/doc asks for the script example-variants, partials/frame for copy-button and figure-enlarge, organisms/site-header for site-header, molecules/site-nav for nothing, and organisms/site-footer for site-footer. A bracket across all five leads to the preview of layouts/doc, which holds the markup and then the five scripts.](#requires-roll-up "The preview of layouts/doc loads its own script and those of everything it includes. Each script is named only by the pattern that needs it.")
 
 The preview of `layouts/doc` loads `example-variants`, which the layout asks for, then `copy-button` and `figure-enlarge` from the frame, and `site-header` and `site-footer` from the header and the footer. Each script is named only by the pattern that needs it: `site-header` by [`organisms/site-header`](pattern:organisms/site-header), two levels down. The scripts load as modules after the markup, after the `globalScripts` from the config.
 
@@ -117,7 +117,7 @@ The blast radius of a component is everything a change to it reaches. Pattern Du
 - the templates that write its classes without including it;
 - every page that places or renders anything reached.
 
-It walks breadth first, so each thing comes with its shortest path, the chain of edges that connects it. Classes count only from the changed component's own. On this site, a change to `organisms/site-header` reaches 11 components, 2 stylesheets and every page: `pages/frame` includes the header, and every layout includes the frame.
+It walks breadth first, so each thing comes with its shortest path, the chain of edges that connects it. Classes count only from the changed component's own. On this site, a change to `organisms/site-header` reaches 11 components, 2 stylesheets and every page: `partials/frame` includes the header, and every layout includes the frame.
 
 `affected` is the same walk for a change, not a component. It takes the component ids or files you changed and gives one flat list, the components and pages to check before you hand the change over. Other tools call this impact analysis. A file is mapped to what it is: a template, a schema, a component's docs, a stylesheet, a shared Sass module or a page.
 

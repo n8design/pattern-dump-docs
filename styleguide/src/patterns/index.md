@@ -1,3 +1,3 @@
 ---
-order: [atoms, molecules, organisms, pages, layouts, ...]
+order: [atoms, molecules, organisms, ...]
 ---

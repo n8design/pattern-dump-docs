@@ -48,7 +48,7 @@ returns by itself. How `pd-` tags work:
 | `src/patterns/layouts/page/` | the layout every page renders with; its schema is what a page's frontmatter may set |
 | `src/patterns/layouts/home/` | the home page: the hero, then `organisms/page-map`, the map of every page built from `nav` |
 | `src/patterns/layouts/doc/`, `layouts/article/` | the reading pages: progress, the text at 42rem with the pager at its end, the table of contents beside it (sticky on a wide screen); an article adds its related articles |
-| `src/patterns/pages/frame/` | the frame around every page, at least the viewport's height: header, main, footer, no rail. The header and footer stick on a wide screen with room to spare (64em by 40em), with `scroll-padding` for both; layouts fill it with `{{#> pages-frame }}` |
+| `src/patterns/partials/frame/` | the frame around every page, at least the viewport's height: header, main, footer, no rail. The header and footer stick on a wide screen with room to spare (64em by 40em), with `scroll-padding` for both; layouts fill it with `{{#> partials-frame }}` |
 | `src/patterns/organisms/site-header/`, `site-footer/` | the header (the site's name, the sections in `molecules/site-nav`, and a search field) and the footer |
 | `src/patterns/molecules/guide-progress/`, `pager/` | a page's section and step (from `nav`), and its previous and next page: the reading layouts include them |
 | `src/patterns/molecules/breadcrumbs/` | the breadcrumb trail above a page's heading: on the articles, the listings and every doc page except the Guide's steps |

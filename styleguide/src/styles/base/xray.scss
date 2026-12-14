@@ -122,7 +122,7 @@ html[data-xray-room] :is(figure.doc-figure, figure.doc-example) + :is(figure.doc
 .xray-frame.xray-in-bar { z-index: 40; }
 // The bars run the window's width and stay over the page as it scrolls under them, so a line outside them would cross
 // it: their frames sit on their own edge, and their chips inside the bar, in its padding (the header's on its bottom
-// line, the footer's under its top line), starting where their content does, at the page gutter (pages/frame).
+// line, the footer's under its top line), starting where their content does, at the page gutter (partials/frame).
 .xray-frame.xray-bar-frame { margin: 0; }
 .xray-label.xray-bar-label { margin-inline-start: var(--site-gutter, 1.5rem); }
 .xray-label.xray-bar-top { inset-block-end: anchor(bottom); }

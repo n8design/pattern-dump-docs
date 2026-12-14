@@ -37,7 +37,7 @@ $font-weights: (
   }
 }
 
-// The bars (organisms/site-header, organisms/site-footer). Their heights are derived from these in pages/frame, for
+// The bars (organisms/site-header, organisms/site-footer). Their heights are derived from these in partials/frame, for
 // the sticky offsets and scroll-padding, so the numbers live in one place.
 $hairline: 0.0625rem;
 $touch-target: 2.75rem;

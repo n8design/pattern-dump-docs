@@ -1,6 +1,7 @@
 ---
 title: Frame
 requireScript: [copy-button, figure-enlarge]
+preview: full
 ---
 
 The frame every layout fills: the header (`organisms/site-header`: the name, the sections and the search), the main
@@ -18,7 +19,7 @@ With classic scrollbars, the page keeps the scrollbar's gutter whether it scroll
 so its width doesn't change from page to page.
 
 The frame is at least as tall as the viewport, so a short page keeps its footer at the bottom. A layout fills it with
-`{{#> pages-frame }} … {{/pages-frame}}`.
+`{{#> partials-frame }} … {{/partials-frame}}`.
 
 It loads `src/scripts/copy-button.ts` (`requireScript`) for every page, since any page's markdown can hold a code
 block: the script draws each code block's Copy button as an icon (`base/code-block.scss`). For the same reason it loads

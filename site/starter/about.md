@@ -15,7 +15,7 @@ components so its workbench shows each part of it:
 - `src/patterns/layouts/page`: the layout every page renders with, unless it names another
 - `src/patterns/layouts/home`: the home page, the map of every page (`organisms/page-map`)
 - `src/patterns/layouts/article`: an article's, with its related articles
-- `src/patterns/pages/frame`: the frame around it: `organisms/site-header` (the name, the sections in
+- `src/patterns/partials/frame`: the frame around it: `organisms/site-header` (the name, the sections in
   `molecules/site-nav` and a search field) and `organisms/site-footer`
 - `src/patterns/molecules/guide-progress` and `src/patterns/molecules/pager`: where a page sits in its section, and
   the previous and next page, which the reading layouts show

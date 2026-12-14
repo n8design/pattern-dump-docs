@@ -108,7 +108,7 @@
   .home-start-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-// The command's block (components/start-command) starts level with the line about the release: no space of its own
+// The command's block (partials/start-command) starts level with the line about the release: no space of its own
 // in the row.
 .home-start-row > .pd-codeblock { margin-block: 0; }
 

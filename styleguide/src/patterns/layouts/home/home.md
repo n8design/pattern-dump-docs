@@ -19,7 +19,7 @@ the hero doesn't; the breadcrumbs and the pager still call the page Home.
 so the eye is led down into the map: the one gradient `TASTE.md` allows, for this place only. A hairline parts each
 section from the next, as before the map.
 
-- **Start in one command:** the page's `start` region, a [start command](pattern:components/start-command) holding
+- **Start in one command:** the page's `start` region, a [start command](pattern:partials/start-command) holding
   the command's code block, beside the version, its release date (`site.patternDumpReleased`, from the package's
   `CHANGELOG.md`), the Node version and the licence. The two start level. Below `40em` they stack.
 - **The promise:** the heading and its sentence, the page's `promise` region, two code blocks side by side, a page

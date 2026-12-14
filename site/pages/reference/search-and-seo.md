@@ -214,7 +214,7 @@ export default defineConfig({
 });
 ```
 
-A social image is a link-preview card that Pattern Dump renders from a component of the style guide, for each page that has no `image` of its own. The component is an ordinary one: it shows in the workbench with its sample data, and its variants are the designs a folder or a page picks. This site's is `components/social-image`.
+A social image is a link-preview card that Pattern Dump renders from a component of the style guide, for each page that has no `image` of its own. The component is an ordinary one: it shows in the workbench with its sample data, and its variants are the designs a folder or a page picks. This site's is `partials/social-image`.
 
 `site.socialImages`
 : An object with one key, `component`, which it requires. No default: left out, no page gets a social image.

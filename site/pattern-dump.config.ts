@@ -49,11 +49,11 @@ export default defineConfig({
     // The link-preview image of a page that names none and gets no social image; used once site.url is set.
     image: "/assets/social-preview.png",
     // Every page without an image of its own gets a link-preview card rendered from this component (the style guide's
-    // components/social-image), once site.url is set. Cloudflare's build has no Chromium, so the cards are rendered
+    // partials/social-image), once site.url is set. Cloudflare's build has no Chromium, so the cards are rendered
     // with `npx pd social` (from site/, with PD_SITE_URL set) and committed in site/social/.
     // Render them again after every pattern-dump pin: a card's hash covers Pattern Dump's version, so an upgrade
     // makes every card stale, and each page falls back to `image` above.
-    socialImages: { component: "components/social-image" },
+    socialImages: { component: "partials/social-image" },
     // Kiosk: a page for each component whose .md says kiosk: true, under /components/, with an overview there. The
     // sections follow the style guide's folders; the layouts are layouts/component and layouts/components.
     kiosk: {

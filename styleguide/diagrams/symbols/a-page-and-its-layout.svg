@@ -65,7 +65,7 @@
   </g>
   <g data-node="frame">
     <rect class="line" x="400.5" y="36.5" width="308" height="340"/>
-    <text class="small" x="416" y="56">pages/frame</text>
+    <text class="small" x="416" y="56">partials/frame</text>
     <text class="label" x="416" y="82">organisms/site-header</text>
     <path class="hair" d="M400 94H709"/>
     <path class="hair" d="M400 330H709"/>

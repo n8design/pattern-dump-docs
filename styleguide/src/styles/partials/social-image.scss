@@ -1,6 +1,6 @@
 @use "../base/tokens";
 
-// A page's link-preview card (components/social-image): 1200 x 630, the size Pattern Dump requires, in rem (75rem x
+// A page's link-preview card (partials/social-image): 1200 x 630, the size Pattern Dump requires, in rem (75rem x
 // 39.375rem at the 16px root it is rendered with). Light, and dark only where data-theme says so: the workbench's dark
 // theme sets it on the preview's body, and pd social renders with no theme, so the published cards are always light,
 // whatever the system setting of the machine that renders them. No prefers-color-scheme here: the scheme and the

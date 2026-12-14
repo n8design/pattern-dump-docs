@@ -168,7 +168,7 @@
 // adds no box of its own (display: contents), so they sit in the header's row as always. Collapsed, it is the menu:
 // full width, directly under the header, opened by the menu button (popovertarget, which needs no script).
 
-// The header's one row with the button, from the rem values the bar is built from (pages/frame derives the same).
+// The header's one row with the button, from the rem values the bar is built from (partials/frame derives the same).
 $menu-top: tokens.$header-padding-block * 2 + tokens.$touch-target + tokens.$hairline;
 
 .site-menu-button { display: none; }
@@ -321,7 +321,7 @@ $grain: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160
 }
 
 // While it is open the page under it doesn't scroll, so the header stays where the menu hangs from. The scrollbar's
-// gutter (pages/frame, there against the page's width changing between pages) goes too, so the glass and the panel
+// gutter (partials/frame, there against the page's width changing between pages) goes too, so the glass and the panel
 // reach the window's right edge: the browser paints nothing but the page's background into a gutter. In its place the
 // page gets padding of the same width, measured once by the header's script (--scrollbar-width), so nothing in it
 // moves; the header reaches across it, so its line and its button stay where they were. Without the script (or with

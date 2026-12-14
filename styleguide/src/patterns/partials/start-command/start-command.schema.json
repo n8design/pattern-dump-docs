@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Start command",
-  "description": "The command that starts a project, as a code block for a layout's region. On a page: <pd-components-start-command region=\"start\"> holding one fenced code block.",
+  "description": "The command that starts a project, as a code block for a layout's region. On a page: <pd-partials-start-command region=\"start\"> holding one fenced code block.",
   "type": "object",
   "required": [
     "code"

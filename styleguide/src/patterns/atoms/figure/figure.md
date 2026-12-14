@@ -52,7 +52,7 @@ the figure holds the block in place of the image, with the same caption. The tab
 layer (`base/doc-table.scss`).
 
 **Enlarge, for drawings on a narrow screen** (`src/scripts/figure-enlarge.ts`, loaded on every site page by
-`pages/frame`): a symbol image is drawn at the column's width, so on a phone its text shrinks. Per figure, the script
+`partials/frame`): a symbol image is drawn at the column's width, so on a phone its text shrinks. Per figure, the script
 works out the drawing's effective text size, its smallest text times its scale (rendered width over viewBox width).
 Below 12 px, at the default text size and scaled with the reader's, the figure gets an "Enlarge" button on a row of
 its own between the drawing and the caption; at or above it, nothing changes. It checks again on every resize and

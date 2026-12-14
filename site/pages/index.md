@@ -8,11 +8,11 @@ lede: A design system workbench: components with a contract, documentation deriv
 description: Pattern Dump is a design system workbench: components with a contract, a living style guide derived from the code, and a build that refuses what breaks either.
 ---
 
-<pd-components-start-command region="start">
+<pd-partials-start-command region="start">
 ```sh
 npx pattern-dump@latest init
 ```
-</pd-components-start-command>
+</pd-partials-start-command>
 
 <pd-components-site-cards region="sites">
 <pd-components-site-card title="The demo" image="/assets/screenshots/demo-home.webp" alt="The demo's cover: the title Pattern Dump on a dark plum panel, over waves running from purple to orange." line="A Pattern Dump tour in eleven slides, on Sunset waves." href="/in-practice/demo/" link-label="See how the demo is built" />

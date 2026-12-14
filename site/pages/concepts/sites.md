@@ -9,7 +9,7 @@ A docs site or a blog usually gets a theme of its own, and then two sets of comp
 
 So a page is data for its layout. Its frontmatter is checked against the layout's schema, Pattern Dump adds what it works out for the page, and the layout renders all of it. The same render path draws the layout in the workbench and the page on the site.
 
-![On the left, this site's page site/pages/articles/hello.md: its frontmatter keys title, description, date, draft and nav, and its markdown body. Arrows lead into the page as it renders: title and description, which layouts/article declares, go into the layout; date, draft and nav are reserved for Pattern Dump, which hands the layout page.date; set apart below them, page.related is the result of a query; the body goes into the layout's body. The layout sits inside pages/frame, between organisms/site-header and organisms/site-footer. The main path is title and description into the layout, which declares them; the reserved keys and the body are secondary.](#a-page-and-its-layout "A page of this site and its layout. The page writes values; layouts/article declares what it takes, and pages/frame puts the same header and footer around every layout.")
+![On the left, this site's page site/pages/articles/hello.md: its frontmatter keys title, description, date, draft and nav, and its markdown body. Arrows lead into the page as it renders: title and description, which layouts/article declares, go into the layout; date, draft and nav are reserved for Pattern Dump, which hands the layout page.date; set apart below them, page.related is the result of a query; the body goes into the layout's body. The layout sits inside partials/frame, between organisms/site-header and organisms/site-footer. The main path is title and description into the layout, which declares them; the reserved keys and the body are secondary.](#a-page-and-its-layout "A page of this site and its layout. The page writes values; layouts/article declares what it takes, and partials/frame puts the same header and footer around every layout.")
 
 ## A layout is a component
 
@@ -17,7 +17,7 @@ A layout is a component directly under `layouts/`, named by its folder, or a com
 
 Besides its layouts, a site needs a few components with fixed names: `partials/document` declares the values every layout reads as `site`, `partials/head` adds to the `<head>` (it is optional), and `components/toc` is the table of contents. Together with the listing views, these make up the skin, the part of a design system a site is built with.
 
-This site's layouts are in its style guide: `layouts/doc`, which this page uses, `layouts/article`, `layouts/listing`, `layouts/home` and the pages for tags and categories. Each of them includes [`pages/frame`](pattern:pages/frame), the header, the main content and the footer, so every page of the site has the same frame.
+This site's layouts are in its style guide: `layouts/doc`, which this page uses, `layouts/article`, `layouts/listing`, `layouts/home` and the pages for tags and categories. Each of them includes [`partials/frame`](pattern:partials/frame), the header, the main content and the footer, so every page of the site has the same frame.
 
 ## The frontmatter is a contract
 

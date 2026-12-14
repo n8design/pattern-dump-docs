@@ -35,7 +35,7 @@ const fontsDir = join(root, "styleguide/assets/fonts");
 const styles = [
   "styleguide/src/styles/organisms/site-header.scss",
   "styleguide/src/styles/molecules/site-nav.scss",
-  "styleguide/src/styles/pages/frame.scss",
+  "styleguide/src/styles/partials/frame.scss",
   "styleguide/src/styles/base/_tokens.scss",
 ];
 

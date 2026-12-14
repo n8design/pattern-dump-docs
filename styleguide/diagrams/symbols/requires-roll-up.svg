@@ -32,7 +32,7 @@
     <text class="small" x="24" y="82">requireScript: [example-variants]</text>
   </g>
   <g data-node="frame">
-    <text class="label" x="48" y="128">pages/frame</text>
+    <text class="label" x="48" y="128">partials/frame</text>
     <text class="small" x="48" y="146">requireScript: [copy-button, figure-enlarge]</text>
   </g>
   <g data-node="site-header">

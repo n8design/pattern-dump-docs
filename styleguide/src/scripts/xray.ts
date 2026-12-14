@@ -5,7 +5,7 @@
 // example (Pattern Dump's figure.doc-example, whose frame's title is the component's id) and every figure with a
 // caption (Pattern Dump's figure.doc-figure, styled by atoms/figure). The page goes dark under a veil; the marked
 // components sit above it. Each gets a frame and a label, the label a link to the component in the published
-// workbench. Frames and labels live at the end of .site (the frame, pages/frame), outside the components
+// workbench. Frames and labels live at the end of .site (the frame, partials/frame), outside the components
 // (whose filter would touch them) and, since .site makes no stacking context, in the root one above the veil, each anchored to its component with CSS anchor positioning.
 // Nothing wraps them: an opacity, filter, transform or animation on a wrapper would make a stacking context and drop
 // them under the veil's backdrop-filter. The styles are in base/xray.scss.

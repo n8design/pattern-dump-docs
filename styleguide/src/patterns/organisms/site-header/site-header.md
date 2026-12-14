@@ -13,7 +13,7 @@ The site header is the bar at the top of every page: the logo and the site's nam
 
 ## When not to use
 
-- Inside a page's content: `pages/frame` already puts it at the top of every page, as the page's `<header>`.
+- Inside a page's content: `partials/frame` already puts it at the top of every page, as the page's `<header>`.
 
 ## Do
 
@@ -90,5 +90,5 @@ writes that hint into the field; with the menu collapsed, it opens the menu firs
 empty and hidden, so it promises nothing.
 
 On a wide screen with room to spare (`64em` wide, `40em` high) the header stays at the top while the page scrolls;
-see `pages/frame`.
+see `partials/frame`.
 <!-- /pd:workbench -->

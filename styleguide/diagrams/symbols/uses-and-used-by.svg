@@ -33,7 +33,7 @@
     <text class="label" x="160" y="56" text-anchor="middle">layouts/doc</text>
   </g>
   <g data-node="frame">
-    <text class="label" x="160" y="152" text-anchor="middle">pages/frame</text>
+    <text class="label" x="160" y="152" text-anchor="middle">partials/frame</text>
   </g>
   <g data-node="site-header">
     <text class="label" x="160" y="248" text-anchor="middle">organisms/site-header</text>
@@ -81,7 +81,7 @@
     <text class="label" x="388" y="256">Uses</text>
     <text class="label" x="484" y="256">molecules/site-nav</text>
     <text class="label" x="388" y="280">Used by</text>
-    <text class="label" x="484" y="280">pages/frame</text>
+    <text class="label" x="484" y="280">partials/frame</text>
   </g>
   <rect class="line" x="24.5" y="392.5" width="276" height="36"/>
   <path class="line" d="M200 392V428"/>
