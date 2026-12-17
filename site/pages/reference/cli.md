@@ -284,6 +284,30 @@ and `[pd audit] warning: <image warning>` once when sharp can't load. It exits w
 
 With `--format json`, an error still exits with 1 and stdout stays valid JSON.
 
+### Pattern Lab's rules
+
+With `compat` in the config ([Configuration](/reference/configuration/#data-and-helpers)), the audit also lists each place that relies on Pattern Lab's rules. It renders every component and variant with each rule off in turn, on every run, since a cached result can't say. A component relies on a rule when its markup changes without it, or, for the body class, when its data puts a class on `<body>`.
+
+Each line names the component, the rule and the file to change. The rules are `include data`, `body class` and `name lookup`. The file is the template for an include's data and a name lookup, and the data file that sets `bodyClass` for a body class. The text report has them after the style couplings and the custom properties:
+
+```txt
+3 places rely on Pattern Lab compatibility (compat: "pattern-lab-mustache"):
+  atoms/quote · name lookup · src/patterns/atoms/quote/quote.hbs
+  molecules/list · include data · src/patterns/molecules/list/list.hbs
+  organisms/dialog~open · body class · src/patterns/organisms/dialog/dialog~open.json
+```
+
+The Markdown report has the same as a section, and the JSON report as `patternLab`: `compat`, `places`, each with `component`, `behaviour` (`includeData`, `bodyClass` or `lookup`) and `file`, and `unchecked`. These lines are never findings, so they don't count as defects and don't fail the audit, with `--strict` or without.
+
+A component whose markup differs on every render, such as one with a random id
+: Can't be checked, and is listed apart: `Not checked, their markup differs on each render (a random id?): <ids>`.
+
+Nothing relies on the rules
+: `Nothing relies on it: remove compat: "<value>" from the config.`
+
+After the report
+: `[pd audit] <n> places rely on Pattern Lab compatibility (compat: "<value>"): see the report.`, or `: it can be switched off.` when nothing does.
+
 ## `pd build`
 
 Writes the workbench, and the site when the project has one, as static files. [Build output](/reference/build-output/) lists what it writes, what it checks and what it refuses.
