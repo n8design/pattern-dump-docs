@@ -97,6 +97,16 @@ When it renders
 
 `helpers` in the config names a file or folder of helpers of your own, which a pattern package can bring too, in its `patternDump` field. They are registered after the built-ins: the packages' first, in package order, and the project's last, so a name registered later replaces an earlier one. A helpers module is either an object of name and function, or a registrar in Pattern Lab's style, given the Handlebars environment; a registrar that fails is logged and skipped. The [configuration reference](/reference/configuration/) has the `helpers` key.
 
+### A helper named like a built-in
+
+A helper of your own with a built-in's name replaces it, which is common in a library from Pattern Lab that brings its own `getId` or `ifCond`. A template that calls the short name gets yours, and `pd dev`, `pd build` and `pd audit` say so once per helper, where `<file>` is your helper module and `<name>` the helper:
+
+```
+[components] <file> replaces the built-in helper <name>: {{<name>}} calls the project's. {{pd-<name>}} still calls Pattern Dump's.
+```
+
+Every built-in on this page except `pd-image` is also registered as `pd-<name>`, after every helper of your own, so that name always calls Pattern Dump's: `{{pd-id 'label'}}`, `{{pd-getId 'label'}}`, `{{#pd-ifCond a "==" b}}`, `{{#if (pd-eq a b)}}`. Use it where a template needs Pattern Dump's version next to yours. The MCP server's `checks` lists the same replacements as `replacedHelpers` ([MCP server](/reference/mcp/#the-tools)).
+
 A package's helpers must be JavaScript: a `.ts` file stops startup, `pattern package "<name>": its helpers are TypeScript (<path>), which Node does not load from an installed package. Ship compiled helpers: …`, and so does a folder with TypeScript and no `.js`. With both, the `.js` loads, and a warning names the TypeScript it skipped.
 
 In `pd dev`, a change to a helper reloads it, and what is open. A helper that fails to load keeps its last good version, and the terminal and the open pages say so. A change to another file in a helper's folder, such as one it imports, asks for a restart.
