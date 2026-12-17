@@ -21,7 +21,7 @@ Kiosk (component pages) is the part of Pattern Dump that turns a style guide int
 
 The pages are what `pd build` publishes, not a view to work in: `pd dev` serves none of them. The workbench stays the place to build and check a component.
 
-This site shows its own style guide this way, at [Components](/components/), with the keys on [This style guide](/in-practice/this-style-guide/#its-component-pages).
+The live example is this site's own: [its component pages](/components/), written from its style guide. [This style guide](/in-practice/this-style-guide/#its-component-pages) has the keys it sets.
 
 ## Turn it on
 
