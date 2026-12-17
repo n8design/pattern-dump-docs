@@ -45,6 +45,7 @@
   "devDependencies": {
     "pattern-dump": "1.1.0",
     "postcss-scss": "4.0.9",
+    "sass": "1.109.0",
     "stylelint": "17.16.0",
     "typescript": "^5.9.0"
   }
