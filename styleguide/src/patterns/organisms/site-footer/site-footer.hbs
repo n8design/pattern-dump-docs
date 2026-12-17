@@ -4,6 +4,8 @@
     <p class="site-footer-text">{{site.footer}}{{#if site.author}} A project by <a href="{{site.author.href}}">{{site.author.name}}</a>{{#if site.author.location}}, {{site.author.location}}{{/if}}.{{/if}}</p>
   </div>
   <ul class="site-footer-links">
+    {{!-- The component pages, at site.kiosk.path in the site's config, which no template can read. --}}
+    <li><a href="/components/">Components</a></li>
     {{#if site.workbenchUrl}}<li><a href="{{site.workbenchUrl}}layouts/home/">Style guide</a></li>{{/if}}
     {{#if site.sponsor}}<li><a href="{{site.sponsor.href}}">Sponsor</a></li>{{/if}}
     <li><a href="/credits/">Credits &amp; legal</a></li>
