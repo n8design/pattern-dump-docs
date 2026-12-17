@@ -95,7 +95,7 @@ Pattern Dump ignores any other parameter, in `pd dev` and on a built file.
 
 `{{> <handle> }}` includes another component, and the block form `{{#> <handle>}}…{{/<handle>}}` wraps content, which the included component places with `{{> @partial-block}}`. `{{#if @partial-block}}` is true only in a block call, and a block partial viewed on its own renders an empty block. A handle with `~` is quoted: `{{> "atoms-button~secondary" }}`.
 
-An included component's own `.json` is only its default. The context it is included in, with the include's arguments, goes over it: a field of the including component with the same name wins, even when it isn't passed. A variant included by its handle gets its base's `.json` beneath its own. Inside an include, `@root` is still the top-level render's data, and `@index` and the like stay visible. An include on an indented line is not indented again, so a `<pre>` inside it keeps its text.
+An included component's own `.json` is only its default. The context it is included in, with the include's arguments, goes over it: a field of the including component with the same name wins, even when it isn't passed. A variant included by its handle gets its base's `.json` beneath its own. With `compat` set, for a library from Pattern Lab, an include gets only that context and its arguments, as in Pattern Lab, not its own `.json` ([Configuration](/reference/configuration/#data-and-helpers)). Inside an include, `@root` is still the top-level render's data, and `@index` and the like stay visible. An include on an indented line is not indented again, so a `<pre>` inside it keeps its text.
 
 [Relationships](/concepts/relationships/#what-counts-as-an-include) explains which includes count.
 
