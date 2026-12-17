@@ -175,6 +175,7 @@ The server has eight tools, each marked read-only. Every answer is JSON with `"v
 `checks`
 : The latest audit results: for one component its findings, or the project's summary without one. Optional argument: `id`.
 : It reads the running `pd dev`'s audit, else the last one saved, and never runs one. Its `from` says which: `"workbench"` for the running `pd dev`'s, `"last-audit"` for the last one saved. With none, `from` is `null` and its answer is `No audit results yet: run pd audit, or open the workbench's Audit tab, then ask again.`
+: `replacedHelpers` lists each built-in helper a helper module of the project replaces, such as `{ "name": "getId", "file": "src/helpers/ids.cjs", "builtIn": "pd-getId" }`: the helper, the module and the name that still calls Pattern Dump's. It is read from the helpers the running `pd dev` has loaded, not from the audit. So it is in every answer, with an audit or without one, and left out when nothing is replaced. [Helpers](/reference/helpers/#a-helper-named-like-a-built-in) says what the replacement means.
 
 `tokens`
 : The design tokens: the custom properties the base layer and the themes declare on `:root`, each with its value in every theme, its description from the DTCG file, where it is declared and the components that read it.
