@@ -216,6 +216,12 @@ A raster image in an image slot is written as WebP variants. A raster image in a
 `helpers`
 : A string.
 : The project's own Handlebars helpers. A helper module exports functions by name, or registrars that are given the Handlebars environment (the Pattern Lab form). Project helpers are registered after the built-in ones and after the packages' helpers, so a project helper replaces a package's helper of the same name.
+: A helper named like a built-in one replaces it too, and `pd dev`, `pd build` and `pd audit` warn once per helper. The built-in stays available as `pd-<name>` ([Helpers](/reference/helpers/#a-helper-named-like-a-built-in)).
+
+`compat`
+: `"pattern-lab-handlebars"` or `"pattern-lab-mustache"`. Left out, Pattern Dump renders by its own rules.
+: Renders as Pattern Lab does, for a library that moves from it. The value names the template engine the library used there: its `@pattern-lab/engine-*` dependency in `package.json`. Both values give an include only the data its caller passes, not the included component's own `.json`. Both also put the data's `bodyClass` on the `<body>` of a component preview. `"pattern-lab-mustache"` adds Mustache's name lookup: a name the current data lacks is looked up in the data around it.
+: `pd audit` lists each place that relies on it. Once it lists none, remove the setting ([Command line](/reference/cli/#pattern-labs-rules)).
 
 ## Workbench
 
