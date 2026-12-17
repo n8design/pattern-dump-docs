@@ -1,6 +1,6 @@
 ---
 title: Upgrade
-description: Move Pattern Dump to a new version: the exact npm version your project pins, what to read first, and what changed in 1.0, 0.10, 0.9, 0.8.2, 0.8.1, 0.8 and 0.7.
+description: Move Pattern Dump to a new version: the exact npm version your project pins, what to read first, and what changed in 1.1, 1.0, 0.10, 0.9, 0.8.2, 0.8.1, 0.8 and 0.7.
 layout: doc
 order: 10
 ---
@@ -9,7 +9,7 @@ order: 10
 
 ## Move the pin
 
-Read the release's upgrade notes first: from 0.7 on, a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". A release candidate's notes are under the release it leads to, such as 1.0.0 for 1.0.0-rc.2. The sections below sum up the last seven.
+Read the release's upgrade notes first: from 0.7 on, a release's entry in [Releases](/reference/releases/) starts with what to change when you come from the release before, under "Upgrading from". A release candidate's notes are under the release it leads to, such as 1.0.0 for 1.0.0-rc.2. The sections below sum up the last eight.
 
 Then install the new version, exactly, in the project folder:
 
@@ -41,6 +41,20 @@ The promise covers what you write and what a skin relies on: the config keys, fr
 - `site.globals.title` and `site.globals.description`.
 
 It does not cover the workbench's view parameters (`?vp=`, `?layout=` and `?cvd=`), or the wording of messages, which can change in any release: a script should not match a message's text. Config, site and build errors have no error codes in 1.0.
+
+## Upgrading to 1.1
+
+### Sass is your project's
+
+Pattern Dump 1.1 compiles your styles with the project's own `sass`, 1.72.0 or later, so installing Pattern Dump no longer changes the project's `sass` version. npm installs `sass` with `pattern-dump` when the project has none. A project on an older one updates it first:
+
+```sh
+npm install --save-dev sass@latest
+```
+
+### Social images, once more
+
+Coming from 1.0.3 or earlier, run `npx pd social` once more and commit `social/`: 1.0.4 changed how a social image's hash is made, so every committed card is stale. The hash no longer covers Pattern Dump's version, so from then on an upgrade keeps the committed cards, unless a release's notes say that how cards are rendered changed. `pd build` counts the pages whose committed card is stale ([Search and SEO](/reference/search-and-seo/#social-images)).
 
 ## Upgrading to 1.0
 
