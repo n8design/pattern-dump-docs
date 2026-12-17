@@ -252,7 +252,7 @@ A page with a card gets it as its link-preview image, with the image tags of [Li
 
 ### Where a card goes
 
-A card's address is `/_pd/social/<route>/card.<hash>.png`, and the home page's `/_pd/social/card.<hash>.png`. `<hash>` is the first 10 hex digits of a SHA-256 over the render settings, the Pattern Dump version and the card's document as the site serves it. That document holds the rendered variant, with the stamps of every stylesheet, font and image it loads, so a change to anything the card shows gives it a new hash, and so does an upgrade. A change to the date style renders again only the cards that show `dateText`. A card is served as `image/png` with `Cache-Control: public, max-age=31536000, immutable`.
+A card's address is `/_pd/social/<route>/card.<hash>.png`, and the home page's `/_pd/social/card.<hash>.png`. `<hash>` is the first 10 hex digits of a SHA-256 over the render settings, how Pattern Dump renders a card, and the card's document as the site serves it. That document holds the rendered variant, with the stamps of every stylesheet, font and image it loads, so a change to anything the card shows gives it a new hash. Pattern Dump's version isn't part of it since 1.0.4, so an upgrade keeps every card, unless a release changes how cards are rendered, which its notes then say. A change to the date style renders again only the cards that show `dateText`. A card is served as `image/png` with `Cache-Control: public, max-age=31536000, immutable`.
 
 ### How `pd build` renders it
 
@@ -332,7 +332,8 @@ A Chromium that won't start
 : `[pd build]   warning: <page>: no social image: its card is missing or stale and Chromium didn't start (<reason>): run pd social, or npx playwright install chromium`
 
 The pages without a card, next to last in the report
-: `[pd build] NO SOCIAL IMAGE: <n> pages use the site image instead (run pd social, or install Playwright)`, or `1 page uses the site image instead`. Without `site.image`: `<n> pages have no link-preview image`, or `1 page has no link-preview image`.
+: `[pd build] NO SOCIAL IMAGE: <n> pages use the site image instead (run npx pd social and commit social/, or install Playwright)`, or `1 page uses the site image instead`. Without `site.image`: `<n> pages have no link-preview image`, or `1 page has no link-preview image`.
+: When `social/` holds an older card for some of those pages, the line says how many before the parentheses: `; their cards are stale` when it is all of them (`; its card is stale` for one), or `; <k> of them have stale cards` (`; 1 of them has a stale card`). `<k>` is how many of them have one.
 
 ## JSON-LD
 
