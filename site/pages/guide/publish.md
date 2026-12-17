@@ -126,7 +126,7 @@ A site with social images (`site.socialImages`) has `pd build` render each page'
 2. Run `npx pd social` with `site.url` set, as the host builds it: without `site.url`, no page has a card.
 3. Commit the `social/` folder that `pd social` writes beside the pages folder.
 
-The host's build then takes each card from `social/` and needs no Chromium. A card is made for its page and for the Pattern Dump version, so run `pd social` again after changing a page or upgrading, and commit what changed. It removes the cards no page uses any more.
+The host's build then takes each card from `social/` and needs no Chromium. A card is made for its page, so run `pd social` again after changing a page, and commit what changed. An upgrade keeps the cards, unless the release's notes say to render them again. It removes the cards no page uses any more.
 
 This site sets `site.url` from `PD_SITE_URL`, runs `npx pd social` in `site/` and commits its cards in `site/social/`. Its Cloudflare Pages build reports:
 
@@ -134,7 +134,7 @@ This site sets `site.url` from `PD_SITE_URL`, runs `npx pd social` in `site/` an
 [pd build] social images: 50 pages (50 committed)
 ```
 
-A card that is missing or stale doesn't stop the build: the page takes `site.image`, when the site has one, and the summary ends with a `[pd build] NO SOCIAL IMAGE:` line that counts those pages. [Command line](/reference/cli/#pd-social) has what `pd social` prints, and [Build output](/reference/build-output/#social-images) the build's side.
+A card that is missing or stale doesn't stop the build: the page takes `site.image`, when the site has one, and the summary ends with a `[pd build] NO SOCIAL IMAGE:` line that counts those pages, and how many of them have a stale card in `social/`. [Command line](/reference/cli/#pd-social) has what `pd social` prints, and [Build output](/reference/build-output/#social-images) the build's side.
 
 ## Another tool's files
 
