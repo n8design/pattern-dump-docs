@@ -211,7 +211,7 @@ Every reference to a file Pattern Dump serves (`/_pd/…`, `/assets/…`) in `hr
 
 ## Social images
 
-With `site.socialImages` set, `pd build` gives each page that gets a social image its card, before it checks the pages. A card's address is `/_pd/social/<route>/card.<hash>.png`, where `<hash>` is 10 hex digits over the card's document, the render settings and the Pattern Dump version. The build takes the card's bytes from the cache, `node_modules/.cache/pattern-dump/social/`, else from `social/` beside the pages folder, where [`pd social`](/reference/cli/#pd-social) writes them, and renders the rest in Chromium with the project's own Playwright. A card with problems stops the build. [Search and SEO](/reference/search-and-seo/) has the component and which pages get a card.
+With `site.socialImages` set, `pd build` gives each page that gets a social image its card, before it checks the pages. A card's address is `/_pd/social/<route>/card.<hash>.png`, where `<hash>` is 10 hex digits over the card's document, the render settings and how Pattern Dump renders a card. Pattern Dump's version isn't part of it since 1.0.4, so committed cards stay valid across an upgrade. The build takes the card's bytes from the cache, `node_modules/.cache/pattern-dump/social/`, else from `social/` beside the pages folder, where [`pd social`](/reference/cli/#pd-social) writes them, and renders the rest in Chromium with the project's own Playwright. A card with problems stops the build. [Search and SEO](/reference/search-and-seo/) has the component and which pages get a card.
 
 Without Playwright, the build goes on. Each page without its card takes `site.image`, or has no link-preview image without one, and the summary says so for each page:
 
@@ -224,10 +224,12 @@ When Chromium doesn't start, the warning ends `and Chromium didn't start (<reaso
 The summary's next-to-last line counts those pages:
 
 With `site.image`
-: `[pd build] NO SOCIAL IMAGE: <n> pages use the site image instead (run pd social, or install Playwright)`, and for one page `1 page uses the site image instead`.
+: `[pd build] NO SOCIAL IMAGE: <n> pages use the site image instead (run npx pd social and commit social/, or install Playwright)`, and for one page `1 page uses the site image instead`.
 
 Without `site.image`
-: `[pd build] NO SOCIAL IMAGE: <n> pages have no link-preview image (run pd social, or install Playwright)`, and for one page `1 page has no link-preview image`.
+: `[pd build] NO SOCIAL IMAGE: <n> pages have no link-preview image (run npx pd social and commit social/, or install Playwright)`, and for one page `1 page has no link-preview image`.
+
+When `social/` holds an older card for some of those pages, the line says how many before the brackets: `; their cards are stale` for all of them, or `; <k> of them have stale cards`, where `<k>` is how many have one.
 
 ## Mounts
 
