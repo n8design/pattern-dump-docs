@@ -130,7 +130,7 @@ A required field that is missing
 : Each name in `required` whose value is absent or `null` is an `UNFILLED_REQUIRED` error: `Required field "<key>" is absent in the merged data`. `<key>` is the field's name.
 
 A value of the wrong type
-: Each property with a `type` that the value doesn't match is a `SHAPE_MISMATCH` warning: `Field "<key>" expected <types> but got <type>`, where `<types>` is what the schema allows, joined with ` | `, and `<type>` the value's type. A list counts as `array`, a whole number as `integer` and `number`. Nested properties are not checked.
+: Each property with a `type` that the value doesn't match is a `SHAPE_MISMATCH` warning: `Field "<key>" expected <types> but got <type>`, where `<types>` is what the schema allows, joined with ` | `, and `<type>` the value's type. A list counts as `array`, a whole number as `integer` and `number`. Properties inside an object or a list's items are checked too, and `<key>` is then the field's path, such as `items[1].title`.
 
 A schema that isn't valid JSON
 : A `SCHEMA_INVALID` error at its line and column: `<file> is not valid JSON (<reason>), so <id> isn't checked against its schema until it's fixed`. With a site, it also stops `pd build`.
