@@ -52,7 +52,7 @@ Files belong to a template by its exact name, in its folder: `<name>.json`, `<na
 : The component's documentation, shown in the Inspector's Docs tab, with its metadata in the frontmatter (see [The `.md` file](#the-md-file)).
 
 `<name>.schema.json`
-: A JSON Schema for the component's data, checked against the merged data on every render. A name in the top-level `required` that is missing or `null` is an `UNFILLED_REQUIRED` error. A top-level property whose value doesn't match its `type` is a `SHAPE_MISMATCH` warning; nested properties aren't type-checked. Every variant is checked against the base component's schema. A schema that isn't valid JSON is a `SCHEMA_INVALID` error at its line and column, and with a site it stops `pd build`.
+: A JSON Schema for the component's data, checked against the merged data on every render. A name in the top-level `required` that is missing or `null` is an `UNFILLED_REQUIRED` error. A property whose value doesn't match its `type` is a `SHAPE_MISMATCH` warning, inside an object or a list's items too ([Diagnostics](/reference/diagnostics/#kinds)). Every variant is checked against the base component's schema. A schema that isn't valid JSON is a `SCHEMA_INVALID` error at its line and column, and with a site it stops `pd build`.
 
 A render's data is read-only: a helper that changes it throws.
 
