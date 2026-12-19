@@ -96,6 +96,9 @@ Each failing check stops the build with a message that ends `so nothing was writ
 A component schema that isn't valid JSON
 : `pd build: a component schema isn't valid JSON, so nothing was written:`, with or without a site.
 
+A stylesheet or theme that doesn't compile
+: `pd build: a stylesheet doesn't compile, so nothing was written:`, or `<n> stylesheets don't compile`, with or without a site. Each line names the file and the compiler's first line of the error. Before 1.1.1, the build wrote the pages without that CSS and exited with 0.
+
 A symbol image that can't be used
 : `pd build: a symbol image can't be used, so nothing was written:`, for a source no page shows too. Each symbol is then written as `_pd/symbols/<name>.svg` into both outputs.
 
