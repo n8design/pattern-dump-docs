@@ -59,6 +59,9 @@ An accessibility error
 A component schema that isn't valid JSON
 : `pd build: a component schema isn't valid JSON, so nothing was written:`, with or without a site.
 
+A stylesheet that doesn't compile
+: `pd build: a stylesheet doesn't compile, so nothing was written:`, with each stylesheet or theme that fails and the compiler's error.
+
 A class on a page that no component of the style guide owns is a warning, and the build goes on, unless `site.checks.classes` is `"error"`.
 
 A layout that shows dates from git needs the whole history. In a shallow clone, the build stops and says to check out with `fetch-depth: 0`.
