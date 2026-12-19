@@ -46,13 +46,11 @@ It does not cover the workbench's view parameters (`?vp=`, `?layout=` and `?cvd=
 
 ### Sass is your project's
 
-Pattern Dump 1.1 compiles your styles with the project's own `sass`, 1.72.0 or a later 1.x, so installing Pattern Dump no longer changes the project's `sass` version. npm installs `sass` with `pattern-dump` when the project has none. A project on an older one updates it first, to the newest 1.x:
+Pattern Dump 1.1 compiles your styles with the project's own `sass`, so installing Pattern Dump no longer changes the project's `sass` version. From 1.1.1, that is any version from 1.72.0 to 2.x; 1.1.0 takes only 1.72.0 or a later 1.x. npm installs `sass` with `pattern-dump` when the project has none. A project on an older one updates it first, within that range:
 
 ```sh
-npm install --save-dev "sass@^1.72.0"
+npm install --save-dev "sass@>=1.72.0 <3"
 ```
-
-Not `sass@latest`: that installs sass 2, which Pattern Dump 1.1.0 doesn't accept.
 
 ### Social images, once more
 
