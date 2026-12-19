@@ -96,7 +96,7 @@ This site's note promises a `heading` and a `text`, both strings, the text as ma
 Pattern Dump holds a component to its contract wherever it is used:
 
 Its own data, at every render
-: A name in the top-level `required` that is missing or `null` is an `UNFILLED_REQUIRED` error. A top-level value that doesn't match its `type` is a `SHAPE_MISMATCH` warning; nested properties aren't type-checked. Every variant's data is checked against the base's schema.
+: A name in the top-level `required` that is missing or `null` is an `UNFILLED_REQUIRED` error. A value that doesn't match its `type` is a `SHAPE_MISMATCH` warning, at any depth of the data. Every variant's data is checked against the base's schema.
 
 A component placed on a page
 : A page that places `<pd-components-note>` is checked against the schema, and each problem is named with its file, line and column: a key the schema doesn't declare (with a did-you-mean), a key set twice, a required key missing, a wrong type, a value its `enum` doesn't allow. A key the page leaves unset is `null`, so the sample data never fills it on a page. A variant's tag, such as `<pd-components-note~warning>`, is checked against the variant's own schema, else the base's.
