@@ -15,7 +15,8 @@ A diagnostic is what Pattern Dump finds in a component when it renders it: a kin
 : An error, source `schema`: `Required field "<key>" is absent in the merged data`, at `#/properties/<key>`.
 
 `SHAPE_MISMATCH`
-: A warning, source `schema`: `Field "<key>" expected <types> but got <type>`.
+: A warning, source `schema`: `Field "<field>" expected <types> but got <type>`, at the field's place in the schema, such as `#/properties/items/items/properties/title`. `<field>` is the field's path in the data, at any depth: `title`, `author.name`, `items[1].title`. `<types>` is what the schema allows, joined with ` | `, and `<type>` the value's type.
+: The same mismatch in several items of a list is one warning, at the first item, ending in `(and in <n> more items of the list)`, or `item` for one more. A value of the wrong type isn't looked into further. `$ref`, the combinators and a list of schemas in `items` aren't followed.
 : An error, source `render`, when a template reads `{{label}}` and the like of tags the sample data gives as strings: `{{#each tags}} reads {{label}}, but the tags in the sample data are strings: …`.
 
 `HTML_INVALID`
