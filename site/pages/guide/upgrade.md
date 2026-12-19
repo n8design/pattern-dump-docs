@@ -1,6 +1,6 @@
 ---
 title: Upgrade
-description: Move Pattern Dump to a new version: the exact npm version your project pins, what to read first, and what changed in 1.1, 1.0, 0.10, 0.9, 0.8.2, 0.8.1, 0.8 and 0.7.
+description: Move Pattern Dump to a new version: the exact version your project pins, what to read first, and what changed in 1.1, 1.0, 0.10, 0.9, 0.8.2, 0.8.1, 0.8 and 0.7.
 layout: doc
 order: 10
 ---
