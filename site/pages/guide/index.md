@@ -16,11 +16,11 @@ This guide takes you from there, one step per page. Read it in order: each step 
 ## What you need
 
 - **Node.js 22.22 or later.** The `pattern-dump` package requires it.
-- **Sass 1.72.0 or a later 1.x.** Pattern Dump compiles your styles with the project's own `sass`, which npm installs with `pattern-dump` when the project has none.
+- **Sass 1.72.0 to 2.x.** Pattern Dump compiles your styles with the project's own `sass`, which npm installs with `pattern-dump` when the project has none.
 - **npm.** `pd init` runs `npm install` for you, unless you tell it not to.
 - **git, if you want a repository.** Outside an existing repository, `pd init` offers to create one. If `git init` fails, Pattern Dump says so and sets the project up anyway.
 
-Pattern Dump is tested on macOS and Linux. It works on Windows, but isn't tested there.
+Pattern Dump works on macOS, Linux and Windows. It is tested on macOS and Linux. On Windows, its tests set up new projects, then build and audit them.
 
 ## The commands
 
