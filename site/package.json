@@ -13,7 +13,7 @@
   "devDependencies": {
     "@pattern-dump-docs/styleguide": "file:../styleguide",
     "pagefind": "^1.6.0",
-    "pattern-dump": "1.1.1",
+    "pattern-dump": "1.1.3",
     "sass": "1.109.0"
   }
 }
