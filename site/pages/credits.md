@@ -49,8 +49,8 @@ Self-hosted from `@fontsource-variable` 5.3.0, Latin only.
 
 ### Pattern Dump
 
-- Version 0.9.0, [MIT licence](https://github.com/n8design/pattern-dump/blob/main/LICENSE)
-- Source: [Pattern Dump on GitHub](https://github.com/n8design/pattern-dump)
+- Version 0.9.0, [MIT licence](https://github.com/pattern-dump/pattern-dump/blob/main/LICENSE)
+- Source: [Pattern Dump on GitHub](https://github.com/pattern-dump/pattern-dump)
 - Here: builds this site and the style guide's workbench.
 
 ### Stylelint

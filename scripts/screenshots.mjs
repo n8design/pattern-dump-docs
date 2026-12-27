@@ -180,19 +180,19 @@ const SHOTS = [
   // index tells it: the landing page, the articles, one article.
   {
     name: "demo-home",
-    demoPage: "/pattern-dump-demo/",
+    demoPage: "/",
     window: { width: 1280, height: 800 },
     setup: async () => {},
   },
   {
     name: "demo-articles",
-    demoPage: "/pattern-dump-demo/articles/",
+    demoPage: "/articles/",
     window: { width: 1280, height: 800 },
     setup: async () => {},
   },
   {
     name: "demo-article",
-    demoPage: "/pattern-dump-demo/articles/why-style-guides-matter/",
+    demoPage: "/articles/why-style-guides-matter/",
     window: { width: 1280, height: 800 },
     setup: async () => {},
   },
@@ -213,7 +213,7 @@ const SHOTS = [
   // The landing page as a video, the deck's tour from the cover to the last card (recordTour). Only when named.
   {
     name: "demo-tour",
-    demoTour: "/pattern-dump-demo/",
+    demoTour: "/",
     named: true,
   },
 ];

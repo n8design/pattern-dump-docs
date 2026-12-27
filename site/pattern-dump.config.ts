@@ -54,7 +54,7 @@ export default defineConfig({
     organization: {
       name: "Pattern Dump",
       logo: "/assets/apple-touch-icon.png",
-      profiles: ["https://github.com/n8design/pattern-dump", "https://www.npmjs.com/package/pattern-dump"],
+      profiles: ["https://github.com/pattern-dump/pattern-dump", "https://www.npmjs.com/package/pattern-dump"],
     },
     // Every page without an image of its own gets a link-preview card rendered from this component (the style guide's
     // partials/social-image), once site.url is set. Cloudflare's build has no Chromium, so the cards are rendered
@@ -82,7 +82,7 @@ export default defineConfig({
     },
     // Search: pd build indexes every page with Pagefind once this workspace has it (npm install --save-dev pagefind
     // -w @pattern-dump-docs/site); organisms/search, from the style guide, is the search field.
-    globals: { title: "Pattern Dump", footer: "Built with Pattern Dump.", author: { name: "Stefan Bauer", href: "https://n8d.at/", location: "Vienna, Austria" }, repository: { href: "https://github.com/n8design/pattern-dump" }, sponsor: { href: "https://github.com/sponsors/StfBauer" }, patternDumpVersion: patternDumpPackage.version, ...(patternDumpReleased ? { patternDumpReleased } : {}), ...(analyticsKey ? { analyticsKey } : {}) },
+    globals: { title: "Pattern Dump", footer: "Built with Pattern Dump.", author: { name: "Stefan Bauer", href: "https://n8d.at/", location: "Vienna, Austria" }, repository: { href: "https://github.com/pattern-dump/pattern-dump" }, sponsor: { href: "https://github.com/sponsors/StfBauer" }, patternDumpVersion: patternDumpPackage.version, ...(patternDumpReleased ? { patternDumpReleased } : {}), ...(analyticsKey ? { analyticsKey } : {}) },
   },
   // The site only: its pages link into the style guide's own workbench at site.workbenchUrl.
   build: { workbench: false },

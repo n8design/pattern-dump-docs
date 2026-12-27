@@ -19,7 +19,7 @@ const packageFile = require.resolve("pattern-dump/package.json");
 const { version } = JSON.parse(readFileSync(packageFile, "utf8"));
 const changelog = readFileSync(join(dirname(packageFile), "CHANGELOG.md"), "utf8");
 
-const repository = `https://github.com/n8design/pattern-dump/blob/v${version}/`;
+const repository = `https://github.com/pattern-dump/pattern-dump/blob/v${version}/`;
 const body = changelog
   .replace(/^# Changelog\s*\n/, "")
   .replace(/\]\((?![a-z][a-z0-9+.-]*:|\/|#)([^)\s]+)/gi, (_, path) => `](${repository}${path}`);

@@ -3,12 +3,12 @@ title: The demo
 description: The first website built with Pattern Dump, read as a visitor would: its landing page, its articles and the style guide behind them, with a recorded tour.
 layout: doc
 order: -3
-liveSite: https://lab.n8d.studio/pattern-dump-demo/
-repository: https://github.com/n8design/pattern-dump-demo
-styleGuide: https://lab.n8d.studio/pattern-dump-demo/styleguide/
+liveSite: https://demo.pattern-dump.design/
+repository: https://github.com/pattern-dump/pattern-dump-demo
+styleGuide: https://demo.pattern-dump.design/styleguide/
 ---
 
-[The demo](https://lab.n8d.studio/pattern-dump-demo/) is a short tour of what Pattern Dump is, and the first website built with it. Its site holds pages and images only: how it looks comes from its style guide, a pattern package the site names in its config. Read it in the order a visitor would, from the landing page to the style guide behind it.
+[The demo](https://demo.pattern-dump.design/) is a short tour of what Pattern Dump is, and the first website built with it. Its site holds pages and images only: how it looks comes from its style guide, a pattern package the site names in its config. Read it in the order a visitor would, from the landing page to the style guide behind it.
 
 ## The landing page
 
@@ -32,7 +32,7 @@ The player is a component of this site's style guide, [`components/video`](patte
 
 ## The style guide behind it
 
-The demo's style guide is [published beside it](https://lab.n8d.studio/pattern-dump-demo/styleguide/), in a workbench of its own. The `deck` layout of the landing page is a component there like any other, shown with its sample data and documented in the Inspector. The Sunset palette, under `foundations/colors`, holds the colours of every page: the waves, the cream and night text, and the colours of highlighted code.
+The demo's style guide is [published beside it](https://demo.pattern-dump.design/styleguide/), in a workbench of its own. The `deck` layout of the landing page is a component there like any other, shown with its sample data and documented in the Inspector. The Sunset palette, under `foundations/colors`, holds the colours of every page: the waves, the cream and night text, and the colours of highlighted code.
 
 ![The demo's workbench with Deck selected under Layouts: the landing page's cover on the Stage, its Handlebars template below it, and its documentation in the Inspector.](/assets/screenshots/demo-layout-deck.webp "The landing page's layout as a component: the same cover, from sample data, with the documentation that says how a page uses it.")
 

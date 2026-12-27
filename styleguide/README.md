@@ -38,7 +38,7 @@ If Safari can't open them, add this line to `/etc/hosts`: `127.0.0.1  live.local
 component's schema before the page is shown. With the website open, delete `heading="Note"` (a note needs
 one) and save: the page shows what is wrong, with the file, line and column. Change it back and the page
 returns by itself. How `pd-` tags work:
-[placing components](https://github.com/n8design/pattern-dump/blob/main/docs/guide/storefront.md#placing-components).
+[placing components](https://github.com/pattern-dump/pattern-dump/blob/main/docs/guide/storefront.md#placing-components).
 
 ### Where it lives
 
@@ -73,7 +73,7 @@ and changed per page under the query's name (`related:`, with `limit: 5` indente
 
 A page that doesn't exist shows a built-in 404 page; write `site/pages/404.md` to change it. A page that moved
 can forward from its old address (`redirectFrom: [/old/]`), and `index: false` keeps a page out of search
-engines. All of it is in the [site guide](https://github.com/n8design/pattern-dump/blob/main/docs/guide/storefront.md).
+engines. All of it is in the [site guide](https://github.com/pattern-dump/pattern-dump/blob/main/docs/guide/storefront.md).
 
 ### Build it
 
